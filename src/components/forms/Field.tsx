@@ -1,0 +1,54 @@
+import type { ReactNode } from "react";
+
+export const inputCls =
+  "h-12 w-full border border-forest/25 bg-white/70 px-4 text-[0.95rem] text-charcoal placeholder:text-charcoal/40 focus:border-gold focus:outline-none aria-[invalid=true]:border-[#9b2c2c]";
+
+export function Field({
+  label,
+  error,
+  required,
+  hint,
+  className = "",
+  children,
+}: {
+  label: string;
+  error?: string;
+  required?: boolean;
+  hint?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className={`block ${className}`}>
+      <span className="eyebrow !text-forest/80">
+        {label}
+        {required && <span aria-hidden className="text-gold"> *</span>}
+      </span>
+      <span className="mt-2 block">{children}</span>
+      {hint && !error && <span className="mt-1.5 block text-xs text-charcoal/70">{hint}</span>}
+      {error && (
+        <span role="alert" className="mt-1.5 block text-xs text-[#9b2c2c]">
+          {error}
+        </span>
+      )}
+    </label>
+  );
+}
+
+export function FormSuccess({ onReset, children }: { onReset: () => void; children: ReactNode }) {
+  return (
+    <div role="status" className="border border-gold/50 bg-white/60 p-8 text-center">
+      <p className="font-heading text-3xl text-forest">Thank you!</p>
+      <div className="mt-3 text-sm leading-relaxed text-charcoal/75">{children}</div>
+      <button onClick={onReset} className="btn btn-outline-forest mt-6">
+        Send another enquiry
+      </button>
+    </div>
+  );
+}
+
+export function openWhatsApp(url: string) {
+  const w = window.open(url, "_blank", "noopener,noreferrer");
+  // Popup blocked (e.g. some in-app browsers) — fall back to same-tab navigation.
+  if (!w) window.location.href = url;
+}

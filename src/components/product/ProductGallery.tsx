@@ -1,0 +1,77 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { Expand, X } from "lucide-react";
+import type { Product } from "@/types/product";
+import { ProductImage } from "./ProductImage";
+
+export function ProductGallery({ product }: { product: Product }) {
+  const [active, setActive] = useState(0);
+  const has = product.images.length > 0;
+
+  return (
+    <div>
+      <div className="relative" style={{ viewTransitionName: `p-${product.code}` }}>
+        <div className="group hairline">
+          <ProductImage product={product} index={active} priority sizes="(min-width:1024px) 50vw, 100vw" />
+        </div>
+
+        {has && (
+          <Dialog.Root>
+            <Dialog.Trigger
+              className="absolute right-3 bottom-3 grid h-11 w-11 place-items-center bg-forest-deep/85 text-gold-light transition hover:bg-gold hover:text-forest-deep"
+              aria-label="Expand image"
+            >
+              <Expand size={18} />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/85" />
+              <Dialog.Content
+                className="fixed inset-4 z-[90] grid place-items-center sm:inset-10"
+                aria-describedby={undefined}
+              >
+                <Dialog.Title className="sr-only">{product.name} — enlarged photo</Dialog.Title>
+                <div className="relative h-full w-full">
+                  <Image
+                    src={product.images[active]}
+                    alt={`${product.name} (${product.code}) enlarged`}
+                    fill
+                    sizes="100vw"
+                    className="object-contain"
+                  />
+                </div>
+                <Dialog.Close
+                  className="absolute top-0 right-0 grid h-12 w-12 place-items-center bg-forest-deep text-gold-light"
+                  aria-label="Close"
+                >
+                  <X size={22} />
+                </Dialog.Close>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        )}
+      </div>
+
+      {product.images.length > 1 && (
+        <ul className="mt-3 grid grid-cols-5 gap-2" aria-label="Product photos">
+          {product.images.map((src, i) => (
+            <li key={src}>
+              <button
+                onClick={() => setActive(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-current={i === active}
+                className={`relative block aspect-square w-full overflow-hidden border ${
+                  i === active ? "border-gold" : "border-forest/20 opacity-70 hover:opacity-100"
+                }`}
+              >
+                <Image src={src} alt="" fill sizes="96px" className="object-cover" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "@/components/layout/PageHero";
+import { Reveal } from "@/components/motion/Reveal";
+import { BotanicalLine } from "@/components/svg/BotanicalLine";
+import { CandleStage } from "@/components/three/CandleStage";
+
+export const metadata: Metadata = {
+  title: "Our Story",
+  description:
+    "Shades of Soy began in 2020 with a little dream — discovering bubble candles, learning candle-making on YouTube and pouring a first experiment into a passion.",
+};
+
+// Taken directly from the brand catalogue. Do not add dates or facts that are not in it.
+const chapters = [
+  { when: "2020", title: "A little dream", text: "We had a little dream — to create something of our own." },
+  { when: "The spark", title: "Bubble candles", text: "It started with discovering bubble candles." },
+  { when: "Learning", title: "YouTube lessons", text: "We learned candle-making on YouTube." },
+  { when: "The first step", title: "Our first kit", text: "We ordered our very first candle-making kit." },
+  { when: "A passion", title: "Shades of Soy", text: "One little experiment became a passion. That passion became Shades of Soy." },
+  {
+    when: "In memory",
+    title: "Mojjo",
+    text: "Our logo was designed to honour our beloved family member, Mojjo — a reminder that he will always be remembered and remain a part of our story.",
+  },
+  {
+    when: "Together",
+    title: "Family & you",
+    text: "With the love and support of our family, countless experiments and lots of creativity, we turned a simple idea into a brand that creates handmade candles with love.",
+  },
+];
+
+export default function OurStoryPage() {
+  return (
+    <>
+      <PageHero eyebrow="Our story" title="A little dream, poured with love." />
+
+      <section className="section relative overflow-hidden bg-ivory">
+        <BotanicalLine className="pointer-events-none absolute -left-10 top-10 hidden h-[420px] opacity-40 lg:block" />
+        <div className="container-x grid gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+          <ol className="relative border-l border-gold/50 pl-8 sm:pl-12">
+            {chapters.map((c) => (
+              <li key={c.title} className="relative pb-14 last:pb-0">
+                <span className="absolute top-2 -left-[calc(2rem+5px)] h-2.5 w-2.5 rotate-45 bg-gold sm:-left-[calc(3rem+5px)]" aria-hidden />
+                <Reveal>
+                  <p className="eyebrow">{c.when}</p>
+                  <h2 className="mt-2 text-[clamp(1.8rem,3vw,2.5rem)] text-forest">{c.title}</h2>
+                  <p className="mt-3 max-w-xl leading-relaxed text-charcoal/80">{c.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="relative mx-auto h-[360px] max-w-[360px] bg-forest-deep hairline">
+              <CandleStage variant="flame" className="h-full w-full" />
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section bg-forest-deep text-center text-ivory grain">
+        <div className="container-x relative max-w-2xl">
+          <Reveal>
+            <p className="font-heading text-[clamp(1.6rem,3vw,2.3rem)] leading-snug text-gold-light">
+              &ldquo;Today, every candle we pour carries a little piece of that original dream.&rdquo;
+            </p>
+            <p className="mt-8 leading-relaxed text-ivory/75">
+              To everyone who has ordered, supported, shared, or simply visited our page — thank you for being a part
+              of our journey. This dream continues because of you.
+            </p>
+            <Link href="/shop" className="btn btn-gold mt-9">Explore the collection</Link>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

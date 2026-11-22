@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #073b29;
+  --color-forest-deep: #052719;
+  --color-gold: #c9a64a;
+  --color-gold-light: #e4c66a;
+  /* Darker gold for small text on ivory (WCAG AA contrast). Brand gold stays #C9A64A. */
+  --color-gold-deep: #7d6119;
+  --color-ivory: #f5f0e5;
+  --color-charcoal: #171c17;
+  --font-heading: var(--font-cormorant), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --animate-flicker: flicker 3.2s ease-in-out infinite;
+  --animate-glow: glow 5s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-rise: rise 7s ease-in infinite;
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+:root {
+  --header-h: 76px;
+}
+
+@layer base {
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-forest-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+}
+
+/* Component classes live in the components layer so Tailwind utilities can override them. */
+@layer components {
+/* ---------- Type helpers ---------- */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+  font-weight: 500;
+}
+:is(.grain, .bg-forest-gradient, .bg-forest-deep, .bg-forest) .eyebrow {
+  color: var(--color-gold);
+}
+.display {
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  line-height: 1.02;
+  font-weight: 300;
+}
+.h2 {
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1.1;
+  font-weight: 400;
+}
+.container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+.section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* ---------- Surfaces ---------- */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.bg-forest-gradient {
+  background:
+    radial-gradient(60% 60% at 70% 45%, rgb(201 166 74 / 0.16), transparent 70%),
+    linear-gradient(160deg, var(--color-forest) 0%, var(--color-forest-deep) 100%);
+}
+.hairline {
+  border: 1px solid rgb(201 166 74 / 0.45);
+}
+.shadow-soft {
+  box-shadow: 0 18px 40px -22px rgb(5 39 25 / 0.35);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.8rem 1.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.35s;
+  cursor: pointer;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+  color: var(--color-forest-deep);
+}
+.btn-gold:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-1px);
+}
+.btn-outline-gold {
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-light);
+}
+.btn-outline-gold:hover {
+  background: var(--color-gold);
+  color: var(--color-forest-deep);
+}
+.btn-forest {
+  background: var(--color-forest);
+  color: var(--color-ivory);
+}
+.btn-forest:hover {
+  background: var(--color-forest-deep);
+}
+.btn-outline-forest {
+  border: 1px solid var(--color-forest);
+  color: var(--color-forest);
+}
+.btn-outline-forest:hover {
+  background: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+/* gold sweep on text links */
+.link-sweep {
+  background: linear-gradient(90deg, var(--color-gold) 0 100%) left bottom / 0 1px no-repeat;
+  transition: background-size 0.45s;
+}
+.link-sweep:hover {
+  background-size: 100% 1px;
+}
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  18% { transform: scale(0.96, 1.05) rotate(-1.4deg); opacity: 0.92; }
+  36% { transform: scale(1.03, 0.97) rotate(1deg); opacity: 1; }
+  58% { transform: scale(0.97, 1.04) rotate(-0.8deg); opacity: 0.94; }
+  78% { transform: scale(1.02, 0.99) rotate(1.2deg); opacity: 1; }
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-120px) scale(1.1); opacity: 0; }
+}
+/* CSS-only entrance animations so above-the-fold text never waits for JS hydration */
+@keyframes split-up {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.split-word {
+  animation: split-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes scale-in {
+  from { transform: scale(1.12); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Modern CSS: scroll-driven image reveal (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  .scroll-scale {
+    animation: scale-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+
+/* Modern CSS: view transitions between pages */
+@supports (view-transition-name: none) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+  }
+}
+
+/* Filter chips */
+@layer components {
+.chip {
+  border: 1px solid rgb(7 59 41 / 0.25);
+  padding: 0.5rem 1rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--color-gold);
+}
+.chip[aria-pressed="true"] {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
