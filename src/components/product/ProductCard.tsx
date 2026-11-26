@@ -3,6 +3,7 @@ import { MessageCircle } from "lucide-react";
 import { categoryLabel } from "@/data/categories";
 import { productQuickLink } from "@/lib/whatsapp";
 import type { Product } from "@/types/product";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { PriceBlock } from "./PriceBlock";
 import { ProductImage } from "./ProductImage";
 
@@ -32,18 +33,20 @@ export function ProductCard({ product, priority = false }: { product: Product; p
 
         <div className="mt-auto">
           <PriceBlock product={product} compact />
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            <Link href={`/shop/${product.slug}`} className="btn btn-outline-forest !px-3 !text-[0.68rem]">
+          <AddToCartButton product={product} className="mt-4 w-full" />
+          <div className="mt-2 flex gap-2">
+            <Link href={`/shop/${product.slug}`} className="btn btn-outline-forest flex-1 !px-3 !text-[0.66rem]">
               View
             </Link>
             <a
               href={productQuickLink(product)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-forest !px-3 !text-[0.68rem]"
-              aria-label={`Enquire about ${product.name} on WhatsApp`}
+              className="grid min-h-[46px] w-12 shrink-0 place-items-center border border-forest text-forest transition-colors hover:bg-forest hover:text-ivory"
+              aria-label={`Ask about ${product.name} on WhatsApp`}
+              title="Ask on WhatsApp"
             >
-              <MessageCircle size={14} aria-hidden /> Enquire
+              <MessageCircle size={17} aria-hidden />
             </a>
           </div>
         </div>

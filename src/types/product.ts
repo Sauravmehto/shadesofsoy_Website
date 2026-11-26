@@ -37,13 +37,8 @@ export interface Product {
   /** Public paths, e.g. "/images/products/sos-002.jpg". [] => placeholder. */
   images: string[];
   instagramUrl?: string;
-  featured?: boolean;
-}
-
-export interface Category {
-  id: CategoryId;
-  label: string;
-  blurb: string;
+  /** Part of the "Festive Picks" collection (the product also stays in its own category). */
+  festive?: boolean;
 }
 
 export const isQuote = (b: Product["bulk"]): b is QuoteOnly => "quote" in b;

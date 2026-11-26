@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { CartProvider } from "@/lib/cart";
+import { CartDrawer } from "@/components/cart/CartDrawer";
 import "./globals.css";
 import { site } from "@/config/site";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
@@ -14,7 +16,7 @@ const heading = Cormorant_Garamond({
   style: ["normal", "italic"],
   display: "swap",
 });
-const body = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const body = Montserrat({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#073B29" };
+export const viewport: Viewport = { themeColor: "#064B3C" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -45,11 +47,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <AnnouncementBar />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
+        <CartProvider>
+          <AnnouncementBar />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <FloatingWhatsApp />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

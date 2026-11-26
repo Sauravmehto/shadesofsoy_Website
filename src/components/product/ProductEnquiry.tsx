@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Minus, Plus, MessageCircle } from "lucide-react";
+import { Check, Minus, Plus, MessageCircle, ShoppingBag } from "lucide-react";
+import { useCart } from "@/lib/cart";
 import { formatQty } from "@/lib/format";
 import { buildProductMessage, waLink, type OrderType } from "@/lib/whatsapp";
 import { isQuote, type Product } from "@/types/product";
 
-export function ProductEnquiry({ product }: { product: Product }) {
+/** Retail goes to the cart; bulk stays a WhatsApp enquiry with the minimum quantity enforced. */
+export function ProductEnquiry({ product, onAdded }: { product: Product; onAdded?: () => void }) {
+  const { add, openCart } = useCart();
   const quote = isQuote(product.bulk);
   const [orderType, setOrderType] = useState<OrderType>("Retail");
   const [qty, setQty] = useState(1);
@@ -95,12 +98,37 @@ export function ProductEnquiry({ product }: { product: Product }) {
         <p className="text-sm text-charcoal/65">Customization is not available for this product.</p>
       )}
 
-      <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-gold w-full">
-        <MessageCircle size={16} aria-hidden /> Enquire on WhatsApp
-      </a>
-      <p className="text-center text-xs text-charcoal/70">
-        Opens WhatsApp with your {orderType.toLowerCase()} enquiry for {formatQty(effective, product.retail.unit)} pre-filled.
-      </p>
+      {bulk ? (
+        <>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-gold w-full">
+            <MessageCircle size={16} aria-hidden /> Send bulk enquiry on WhatsApp
+          </a>
+          <p className="text-center text-xs text-charcoal/70">
+            Opens WhatsApp with your bulk enquiry for {formatQty(effective, product.retail.unit)} pre-filled.
+          </p>
+        </>
+      ) : (
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              add(product.code, effective, custom);
+              onAdded?.();
+              openCart();
+            }}
+            className="btn btn-forest w-full"
+          >
+            <ShoppingBag size={16} aria-hidden /> Add to cart
+          </button>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest w-full">
+            <MessageCircle size={16} aria-hidden /> Ask on WhatsApp
+          </a>
+          <p className="text-center text-xs text-charcoal/70">
+            Delivery charges and payment are confirmed on WhatsApp.
+            {custom && " We'll confirm your customization (and any price change) there too."}
+          </p>
+        </>
+      )}
     </div>
   );
 }

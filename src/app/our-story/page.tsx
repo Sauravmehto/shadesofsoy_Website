@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { StoryPhotoGrid } from "@/components/home/StoryPhotoGrid";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { BotanicalLine } from "@/components/svg/BotanicalLine";
-import { CandleStage } from "@/components/three/CandleStage";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -52,10 +53,26 @@ export default function OurStoryPage() {
           </ol>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="relative mx-auto h-[360px] max-w-[360px] bg-forest-deep hairline">
-              <CandleStage variant="flame" className="h-full w-full" />
-            </div>
+            <Image
+              src="/images/brand/logo.jpg"
+              alt="Shades of Soy logo, honouring Mojjo"
+              width={420}
+              height={420}
+              className="mx-auto w-full max-w-[420px] shadow-soft"
+            />
           </aside>
+        </div>
+      </section>
+
+      <section className="section bg-champagne" aria-labelledby="bts-h">
+        <div className="container-x max-w-4xl">
+          <Reveal className="mb-10 text-center">
+            <p className="eyebrow">Behind the scenes</p>
+            <h2 id="bts-h" className="h2 mt-4 text-forest">How it all began</h2>
+          </Reveal>
+          <div className="pb-8">
+            <StoryPhotoGrid />
+          </div>
         </div>
       </section>
 

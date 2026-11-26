@@ -1,9 +1,13 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { generalEnquiry } from "@/lib/whatsapp";
 
 export function FloatingWhatsApp() {
+  const pathname = usePathname();
+  // Hidden at checkout so it never covers the cart controls on small screens.
+  if (pathname === "/cart") return null;
   return (
     <a
       href={generalEnquiry()}

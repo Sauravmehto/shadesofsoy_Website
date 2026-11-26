@@ -24,7 +24,7 @@ export function ProductImage({
   if (!src) {
     return (
       <div
-        className={`relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden bg-[#ece5d3] ${className}`}
+        className={`relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden bg-champagne ${className}`}
         role="img"
         aria-label={`${product.name} — photo coming soon`}
       >
@@ -40,7 +40,7 @@ export function ProductImage({
   const poster = src.includes("infographic");
 
   return (
-    <div className={`relative aspect-[4/5] overflow-hidden bg-[#ece5d3] ${className}`}>
+    <div className={`relative aspect-[4/5] overflow-hidden bg-champagne ${className}`}>
       <Image
         src={src}
         alt={

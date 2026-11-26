@@ -48,7 +48,10 @@ export function FormSuccess({ onReset, children }: { onReset: () => void; childr
 }
 
 export function openWhatsApp(url: string) {
-  const w = window.open(url, "_blank", "noopener,noreferrer");
+  // Do not pass "noopener" here: window.open would then always return null, even on success,
+  // and the fallback below would also navigate this tab away. Detach the opener manually instead.
+  const w = window.open(url, "_blank");
+  if (w) w.opener = null;
   // Popup blocked (e.g. some in-app browsers) — fall back to same-tab navigation.
-  if (!w) window.location.href = url;
+  else window.location.href = url;
 }

@@ -12,7 +12,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`flex items-center gap-3 ${className}`}>
       {LOGO_SRC ? (
-        <Image src={LOGO_SRC} alt="" width={48} height={48} className="h-11 w-11 object-contain" priority />
+        <Image src={LOGO_SRC} alt="" width={64} height={64} className="h-12 w-12 shrink-0 object-contain sm:h-16 sm:w-16" priority />
       ) : (
         <span className="grid h-11 w-11 place-items-center border border-gold/70 text-gold" aria-hidden>
           <svg width="16" height="22" viewBox="0 0 14 18" fill="none">
@@ -21,10 +21,10 @@ export function Logo({ className = "" }: { className?: string }) {
         </span>
       )}
       <span className="leading-none">
-        <span className="block font-heading text-[1.05rem] tracking-[0.1em] whitespace-nowrap text-gold-light uppercase sm:text-[1.35rem] sm:tracking-[0.12em]">
+        <span className="block font-heading text-[1.05rem] tracking-[0.1em] whitespace-nowrap text-gold-light uppercase sm:text-[1.25rem]">
           Shades of Soy
         </span>
-        <span className="mt-1 block text-[0.5rem] tracking-[0.36em] whitespace-nowrap text-gold uppercase sm:text-[0.56rem] sm:tracking-[0.42em]">
+        <span className="mt-1 block text-[0.5rem] tracking-[0.3em] whitespace-nowrap text-gold-light uppercase sm:text-[0.54rem]">
           Organic Candles
         </span>
       </span>

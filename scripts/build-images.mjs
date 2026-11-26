@@ -34,6 +34,13 @@ for (const p of products) {
   console.log("product", p.code);
 }
 
+// Hero banner: full original frames (the banner crops them with object-fit, so nothing is upscaled from a 4:5 crop).
+mkdirSync(out("hero"), { recursive: true });
+for (const [name, n] of [["bowls", 2], ["urli", 3], ["lavender", 7], ["surprise", 8], ["daisy", 9]]) {
+  await sharp(src(n)).resize({ width: 1600, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(out("hero", `${name}.jpg`));
+  console.log("hero", name);
+}
+
 // Full infographics from the catalogue, kept as a second gallery image (shown uncropped).
 for (const [code, n] of [["sos-004", 5], ["sos-005", 6]]) {
   await sharp(src(n)).jpeg({ quality: 85, mozjpeg: true }).toFile(out("products", `${code}-infographic.jpg`));
@@ -47,7 +54,7 @@ await sharp(src(1)).resize(180).png().toFile(path.join(root, "src", "app", "appl
 
 // Open Graph card 1200x630: brand-green canvas with the logo centred.
 const logo = await sharp(src(1)).resize(560).toBuffer();
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#052719" } })
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#043529" } })
   .composite([{ input: logo, gravity: "center" }])
   .jpeg({ quality: 88 })
   .toFile(path.join(root, "src", "app", "opengraph-image.jpg"));

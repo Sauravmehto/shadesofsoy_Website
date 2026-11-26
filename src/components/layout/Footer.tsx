@@ -1,8 +1,20 @@
 import Link from "next/link";
 import { AtSign, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/config/site";
+import { shopCategories } from "@/data/categories";
 import { generalEnquiry } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
+
+const explore = [
+  ["Home", "/"],
+  ["Our Story", "/our-story"],
+  ["Shop", "/shop"],
+  ["Find Your Candle", "/shop/find-your-candle"],
+  ["Bulk Gifting", "/bulk-gifting"],
+  ["Custom Gifting", "/custom-orders"],
+  ["Cart", "/cart"],
+  ["Contact", "/contact"],
+] as const;
 
 export function Footer() {
   return (
@@ -18,10 +30,10 @@ export function Footer() {
         <nav aria-label="Footer">
           <h2 className="eyebrow !font-sans">Explore</h2>
           <ul className="mt-5 space-y-3 text-sm">
-            {site.nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="link-sweep pb-0.5 hover:text-gold-light">
-                  {n.label}
+            {explore.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="link-sweep pb-0.5 hover:text-gold-light">
+                  {label}
                 </Link>
               </li>
             ))}
@@ -31,16 +43,10 @@ export function Footer() {
         <div>
           <h2 className="eyebrow !font-sans">Collection</h2>
           <ul className="mt-5 space-y-3 text-sm">
-            {[
-              ["Jar Candles", "jar"],
-              ["Decorative Candles", "decorative"],
-              ["Custom Orders", "custom"],
-              ["Wax Melts", "wax-melt"],
-              ["Diyas", "diya"],
-            ].map(([l, id]) => (
-              <li key={id}>
-                <Link href={`/shop?category=${id}`} className="link-sweep pb-0.5 hover:text-gold-light">
-                  {l}
+            {shopCategories.map((c) => (
+              <li key={c.id}>
+                <Link href={c.href} className="link-sweep pb-0.5 hover:text-gold-light">
+                  {c.label}
                 </Link>
               </li>
             ))}

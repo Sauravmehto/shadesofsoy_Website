@@ -1,12 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { categories } from "@/data/categories";
+import { shopCategories } from "@/data/categories";
 import { products } from "@/data/products";
-import type { CategoryId } from "@/types/product";
 import { ProductCard } from "./ProductCard";
 
 type Sort = "code" | "price-asc" | "price-desc";
@@ -16,7 +16,8 @@ export function ShopBrowser() {
   const pathname = usePathname();
   const params = useSearchParams();
 
-  const category = (params.get("category") as CategoryId | null) ?? null;
+  const categoryParam = params.get("category");
+  const category = shopCategories.find((c) => c.match && c.id === categoryParam) ?? null;
   const sort = (params.get("sort") as Sort | null) ?? "code";
   const [q, setQ] = useState(params.get("q") ?? "");
 
@@ -30,7 +31,7 @@ export function ShopBrowser() {
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     return products
-      .filter((p) => !category || p.category === category)
+      .filter((p) => !category?.match || category.match(p))
       .filter((p) => !term || p.name.toLowerCase().includes(term) || p.code.toLowerCase().includes(term))
       .sort((a, b) =>
         sort === "price-asc"
@@ -61,16 +62,22 @@ export function ShopBrowser() {
           <button className="chip" aria-pressed={!category} onClick={() => setParam("category", null)}>
             All
           </button>
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              className="chip"
-              aria-pressed={category === c.id}
-              onClick={() => setParam("category", category === c.id ? null : c.id)}
-            >
-              {c.label}
-            </button>
-          ))}
+          {shopCategories.map((c) =>
+            c.match ? (
+              <button
+                key={c.id}
+                className="chip"
+                aria-pressed={category?.id === c.id}
+                onClick={() => setParam("category", category?.id === c.id ? null : c.id)}
+              >
+                {c.label}
+              </button>
+            ) : (
+              <Link key={c.id} href={c.href} className="chip">
+                {c.label} →
+              </Link>
+            ),
+          )}
         </div>
 
         <label className="flex items-center gap-3 text-sm">

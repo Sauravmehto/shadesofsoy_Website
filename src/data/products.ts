@@ -21,10 +21,10 @@ export const products: Product[] = [
     moq: { qty: 10, unit: "piece" },
     customizable: true,
     priceVariesByDesign: true,
+    festive: true,
     description:
       "Beautifully handcrafted in rustic wooden bowls, these elegant candles are adorned with delicate wax roses in vibrant colours. The design and colour combinations can be customized to suit your preference, occasion or theme.",
     images: ["/images/products/sos-001.jpg"],
-    featured: true,
   },
   {
     code: "SOS-002",
@@ -36,11 +36,11 @@ export const products: Product[] = [
     moq: { qty: 10, unit: "piece" },
     customizable: true,
     priceVariesByDesign: true,
+    festive: true,
     description:
       "Inspired by the beauty and serenity of blooming flowers, these handcrafted decorative candles feature vibrant floral designs, delicate details and elegant golden trays. A perfect addition to festive décor, gifting and special occasions. Colours and designs can be customized to suit your occasion.",
     images: ["/images/products/sos-002.jpg"],
     instagramUrl: "https://www.instagram.com/p/DdV7B3dTaND/",
-    featured: true,
   },
   {
     code: "SOS-003",
@@ -52,11 +52,11 @@ export const products: Product[] = [
     moq: { qty: 10, unit: "piece" },
     customizable: true,
     priceVariesByDesign: true,
+    festive: true,
     description:
       "A stunning handcrafted candle featuring vibrant colour and delicate floral and botanical details. Set in a beautiful glass bowl, this elegant creation brings warmth, beauty and serenity to any space. Perfect for festive décor, thoughtful gifting and special occasions. Colours and designs can be customized.",
     images: ["/images/products/sos-003.jpg"],
     instagramUrl: "https://www.instagram.com/p/DNlOajIzYKF/",
-    featured: true,
   },
   {
     code: "SOS-004",
@@ -108,7 +108,6 @@ export const products: Product[] = [
     description: SHARED_JAR_COPY,
     images: ["/images/products/sos-007.jpg"],
     instagramUrl: "https://www.instagram.com/p/DUYtSjyjLog/",
-    featured: true,
   },
   {
     code: "SOS-008",
@@ -128,7 +127,6 @@ export const products: Product[] = [
     ],
     images: ["/images/products/sos-008.jpg"],
     instagramUrl: "https://www.instagram.com/p/DDJLRfbybkH/",
-    featured: true,
   },
   {
     code: "SOS-009",
@@ -144,7 +142,6 @@ export const products: Product[] = [
     images: ["/images/products/sos-009.jpg"],
     // NOTE: URL as extracted from the PDF (line-wrapped) — verify it opens.
     instagramUrl: "https://www.instagram.com/p/CqYuTRSa_g/",
-    featured: true,
   },
   {
     code: "SOS-010",
@@ -254,6 +251,7 @@ export const products: Product[] = [
     bulk: { amount: 250, unit: "box" },
     moq: { qty: 50, unit: "box" },
     customizable: false,
+    festive: true,
     description: null,
     images: [],
   },
@@ -272,6 +270,5 @@ export const products: Product[] = [
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
-export const getFeatured = () => products.filter((p) => p.featured);
 export const getRelated = (p: Product, n = 4) =>
   products.filter((x) => x.category === p.category && x.code !== p.code).slice(0, n);

@@ -85,7 +85,7 @@ export default function BulkGiftingPage() {
         </div>
       </section>
 
-      <section id="enquiry" className="section scroll-mt-24 bg-[#ece5d3]" aria-labelledby="enq-h">
+      <section id="enquiry" className="section scroll-mt-24 bg-champagne" aria-labelledby="enq-h">
         <div className="container-x max-w-3xl">
           <Reveal className="text-center">
             <p className="eyebrow">Bulk enquiry</p>

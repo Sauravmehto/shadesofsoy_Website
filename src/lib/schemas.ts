@@ -35,6 +35,16 @@ export const customSchema = z.object({
 });
 export type CustomValues = z.infer<typeof customSchema>;
 
+export const orderSchema = z.object({
+  fullName: name,
+  whatsapp: phone,
+  address: z.string().trim().min(8, "Please enter your full delivery address").max(300),
+  city: z.string().trim().min(2, "Please enter your city"),
+  pincode: z.string().trim().regex(/^\d{6}$/, "Enter a 6-digit PIN code"),
+  notes: z.string().trim().max(500).optional(),
+});
+export type OrderValues = z.infer<typeof orderSchema>;
+
 export const contactSchema = z.object({
   fullName: name,
   whatsapp: phone,

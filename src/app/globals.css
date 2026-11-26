@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-forest: #073b29;
-  --color-forest-deep: #052719;
-  --color-gold: #c9a64a;
-  --color-gold-light: #e4c66a;
-  /* Darker gold for small text on ivory (WCAG AA contrast). Brand gold stays #C9A64A. */
-  --color-gold-deep: #7d6119;
-  --color-ivory: #f5f0e5;
+  /* Approved brand palette (Final Design Brief) */
+  --color-forest: #064b3c; /* deep emerald */
+  --color-gold: #c6a04a; /* rich gold */
+  --color-champagne: #f1e2c9; /* soft champagne */
+  --color-ivory: #fffff0; /* ivory white */
+  /* Derived shades only: depth/hover, a light gold tint, and AA-contrast gold for small text on light surfaces */
+  --color-forest-deep: #043529;
+  --color-gold-light: #ddbf77;
+  --color-gold-deep: #73561a;
   --color-charcoal: #171c17;
   --font-heading: var(--font-cormorant), "Playfair Display", Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
   --animate-flicker: flicker 3.2s ease-in-out infinite;
   --animate-glow: glow 5s ease-in-out infinite;
   --animate-marquee: marquee 28s linear infinite;
@@ -19,7 +21,7 @@
 }
 
 :root {
-  --header-h: 76px;
+  --header-h: 84px;
 }
 
 @layer base {
@@ -56,14 +58,15 @@ h1, h2, h3, h4 {
 /* ---------- Type helpers ---------- */
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--color-gold-deep);
   font-weight: 500;
 }
+/* On emerald, small text uses the light gold tint: brand gold alone is only 4.1:1 there. */
 :is(.grain, .bg-forest-gradient, .bg-forest-deep, .bg-forest) .eyebrow {
-  color: var(--color-gold);
+  color: var(--color-gold-light);
 }
 .display {
   font-size: clamp(2.6rem, 6.2vw, 5.4rem);
@@ -96,14 +99,14 @@ h1, h2, h3, h4 {
 }
 .bg-forest-gradient {
   background:
-    radial-gradient(60% 60% at 70% 45%, rgb(201 166 74 / 0.16), transparent 70%),
+    radial-gradient(60% 60% at 70% 45%, rgb(198 160 74 / 0.16), transparent 70%),
     linear-gradient(160deg, var(--color-forest) 0%, var(--color-forest-deep) 100%);
 }
 .hairline {
-  border: 1px solid rgb(201 166 74 / 0.45);
+  border: 1px solid rgb(198 160 74 / 0.45);
 }
 .shadow-soft {
-  box-shadow: 0 18px 40px -22px rgb(5 39 25 / 0.35);
+  box-shadow: 0 18px 40px -22px rgb(4 53 41 / 0.35);
 }
 
 /* ---------- Buttons ---------- */
@@ -114,9 +117,9 @@ h1, h2, h3, h4 {
   gap: 0.6rem;
   min-height: 46px;
   padding: 0.8rem 1.7rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   border-radius: 2px;
   transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.35s;
@@ -231,7 +234,7 @@ h1, h2, h3, h4 {
 /* Filter chips */
 @layer components {
 .chip {
-  border: 1px solid rgb(7 59 41 / 0.25);
+  border: 1px solid rgb(6 75 60 / 0.25);
   padding: 0.5rem 1rem;
   font-size: 0.74rem;
   letter-spacing: 0.14em;

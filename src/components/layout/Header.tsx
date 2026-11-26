@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
 import { site, type NavItem } from "@/config/site";
-import { generalEnquiry } from "@/lib/whatsapp";
+import { useCart } from "@/lib/cart";
 import { Logo } from "./Logo";
 
 const linkCls = (active: boolean) =>
-  `link-sweep pb-1 text-[0.74rem] tracking-[0.2em] uppercase transition-colors ${
-    active ? "text-gold-light" : "text-ivory/80 hover:text-gold-light"
+  `link-sweep pb-1 text-[0.72rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase transition-colors ${
+    active ? "text-gold-light" : "text-ivory/85 hover:text-gold-light"
   }`;
 
 /** Desktop nav item with a hover / focus / click dropdown. */
@@ -46,7 +46,7 @@ function NavDropdown({ item, active, pathname }: { item: NavItem; active: boolea
       </Link>
       <button
         type="button"
-        aria-label={`${item.label} pages`}
+        aria-label={`${item.label} menu`}
         aria-expanded={open}
         aria-haspopup="true"
         onPointerDown={(e) => (pointer.current = e.pointerType)}
@@ -56,29 +56,30 @@ function NavDropdown({ item, active, pathname }: { item: NavItem; active: boolea
           else setOpen((o) => !o);
           pointer.current = "";
         }}
-        className={`grid h-6 w-6 place-items-center transition-colors ${active ? "text-gold-light" : "text-ivory/80 hover:text-gold-light"}`}
+        className={`grid h-6 w-6 place-items-center transition-colors ${active ? "text-gold-light" : "text-ivory/85 hover:text-gold-light"}`}
       >
         <ChevronDown size={14} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
 
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-1/2 z-50 min-w-[180px] -translate-x-1/2 pt-4"
+            className="absolute top-full left-1/2 z-50 min-w-[210px] -translate-x-1/2 pt-4"
           >
-            <div className="border border-gold/40 bg-forest-deep/95 py-2 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)] backdrop-blur-md">
+            <ul className="border border-gold/40 bg-forest-deep py-2 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)]">
               {item.children!.map((c) => {
                 const here = pathname === c.href;
                 return (
                   <li key={c.href}>
                     <Link
                       href={c.href}
+                      onClick={() => setOpen(false)}
                       aria-current={here ? "page" : undefined}
-                      className={`block px-5 py-3 text-[0.72rem] tracking-[0.2em] uppercase transition-colors hover:bg-forest hover:text-gold-light ${
+                      className={`block px-5 py-3 text-[0.7rem] font-medium tracking-[0.14em] whitespace-nowrap uppercase transition-colors hover:bg-forest hover:text-gold-light ${
                         here ? "text-gold-light" : "text-ivory/85"
                       }`}
                     >
@@ -87,11 +88,34 @@ function NavDropdown({ item, active, pathname }: { item: NavItem; active: boolea
                   </li>
                 );
               })}
-            </div>
-          </motion.ul>
+            </ul>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function CartButton() {
+  const { count, openCart } = useCart();
+  return (
+    <button
+      type="button"
+      onClick={openCart}
+      aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
+      className="relative grid h-11 w-11 place-items-center border border-gold/50 text-gold-light transition-colors hover:bg-gold hover:text-forest-deep"
+    >
+      <ShoppingBag size={19} strokeWidth={1.6} aria-hidden />
+      {count > 0 && (
+        <span
+          data-testid="cart-count"
+          className="absolute -top-2 -right-2 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.65rem] font-semibold text-forest-deep"
+          aria-hidden
+        >
+          {count > 99 ? "99+" : count}
+        </span>
+      )}
+    </button>
   );
 }
 
@@ -109,50 +133,38 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const isActive = (item: NavItem) =>
-    item.children
-      ? item.children.some((c) => c.href === pathname)
-      : item.href === "/"
-        ? pathname === "/"
-        : pathname.startsWith(item.href);
+  const isActive = (item: NavItem) => (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href));
 
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-all duration-500 ${
         scrolled
-          ? "border-gold/25 bg-forest-deep/90 backdrop-blur-md shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)]"
-          : "border-transparent bg-forest"
+          ? "border-gold/25 bg-forest-deep/95 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)] backdrop-blur-md"
+          : "border-gold/15 bg-forest"
       }`}
     >
-      <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
+      <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
         <Logo />
 
-        <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
-          {site.nav.map((n) =>
-            n.children ? (
-              <NavDropdown key={n.label} item={n} active={isActive(n)} pathname={pathname} />
-            ) : (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={isActive(n) ? "page" : undefined}
-                className={linkCls(isActive(n))}
-              >
-                {n.label}
-              </Link>
-            ),
-          )}
-        </nav>
+        <div className="flex items-center gap-3 lg:gap-8">
+          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-9">
+            {site.nav.map((n) =>
+              n.children ? (
+                <NavDropdown key={n.label} item={n} active={isActive(n)} pathname={pathname} />
+              ) : (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={isActive(n) ? "page" : undefined}
+                  className={linkCls(isActive(n))}
+                >
+                  {n.label}
+                </Link>
+              ),
+            )}
+          </nav>
 
-        <div className="flex items-center gap-3">
-          <a
-            href={generalEnquiry()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-outline-gold hidden !min-h-[40px] !px-5 md:inline-flex"
-          >
-            <MessageCircle size={15} aria-hidden /> Enquire
-          </a>
+          <CartButton />
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger
@@ -173,7 +185,7 @@ export function Header() {
                     <X size={22} />
                   </Dialog.Close>
                 </div>
-                <nav aria-label="Mobile" className="mt-8 flex flex-1 flex-col">
+                <nav aria-label="Mobile" className="mt-6 flex flex-1 flex-col">
                   {site.nav.map((n, i) => (
                     <motion.div
                       key={n.label}
@@ -194,8 +206,8 @@ export function Header() {
                                   href={c.href}
                                   onClick={() => setOpen(false)}
                                   aria-current={pathname === c.href ? "page" : undefined}
-                                  className={`block py-2 pl-4 text-[0.8rem] tracking-[0.2em] uppercase ${
-                                    pathname === c.href ? "text-gold-light" : "text-ivory/75"
+                                  className={`block py-2.5 pl-4 text-[0.76rem] font-medium tracking-[0.14em] uppercase ${
+                                    pathname === c.href ? "text-gold-light" : "text-ivory/80"
                                   }`}
                                 >
                                   — {c.label}
@@ -216,14 +228,9 @@ export function Header() {
                     </motion.div>
                   ))}
                 </nav>
-                <a
-                  href={generalEnquiry()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-gold mt-8"
-                >
-                  <MessageCircle size={16} aria-hidden /> WhatsApp Enquiry
-                </a>
+                <Link href="/cart" onClick={() => setOpen(false)} className="btn btn-gold mt-8">
+                  <ShoppingBag size={16} aria-hidden /> View cart
+                </Link>
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>

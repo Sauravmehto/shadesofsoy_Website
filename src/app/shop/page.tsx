@@ -16,7 +16,7 @@ export default function ShopPage() {
       <PageHero
         eyebrow="Shop"
         title="The Candle Collection"
-        text="Handcrafted candles for every mood and occasion. Compare retail and bulk prices, check minimum quantities, and enquire on WhatsApp."
+        text="Handcrafted candles for every mood and occasion. Add retail pieces to your cart, or compare bulk prices and send a gifting enquiry."
       />
       <section className="section bg-ivory pt-12">
         <div className="container-x">

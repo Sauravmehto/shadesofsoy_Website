@@ -1,21 +1,24 @@
-import { Hero } from "@/components/home/Hero";
 import { BrandHighlights } from "@/components/home/BrandHighlights";
-import { FeaturedCollection } from "@/components/home/FeaturedCollection";
+import { BulkIntro } from "@/components/home/BulkIntro";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
-import { StoryTeaser } from "@/components/home/StoryTeaser";
-import { SignatureCreations } from "@/components/home/SignatureCreations";
 import { GiftingBanner } from "@/components/home/GiftingBanner";
+import { HeroSlider } from "@/components/home/HeroSlider";
+import { HowToOrder } from "@/components/home/HowToOrder";
 import { InstagramGallery } from "@/components/home/InstagramGallery";
+import { StorySection } from "@/components/home/StorySection";
+import { Testimonials } from "@/components/home/Testimonials";
 
+/** Section order follows the Final Website Design Brief. */
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <HeroSlider />
       <BrandHighlights />
-      <FeaturedCollection />
+      <Testimonials />
       <CategoryTiles />
-      <StoryTeaser />
-      <SignatureCreations />
+      <BulkIntro />
+      <StorySection />
+      <HowToOrder />
       <GiftingBanner />
       <InstagramGallery />
     </>

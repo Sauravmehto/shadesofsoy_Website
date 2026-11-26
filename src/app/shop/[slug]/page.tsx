@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="text-xs tracking-wider text-charcoal/70">
             <Link href="/shop" className="hover:text-forest">Shop</Link>
             <span className="mx-2">/</span>
-            <Link href={`/shop?category=${p.category}`} className="hover:text-forest">{categoryLabel(p.category)}</Link>
+            <Link href={`/shop?category=${p.category === "diya" ? "festive" : p.category}`} className="hover:text-forest">{categoryLabel(p.category)}</Link>
             <span className="mx-2">/</span>
             <span aria-current="page" className="text-forest">{p.name}</span>
           </nav>
@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: Props) {
         </section>
 
         {related.length > 0 && (
-          <section className="bg-[#ece5d3] py-16 md:py-20" aria-labelledby="rel-h">
+          <section className="bg-champagne py-16 md:py-20" aria-labelledby="rel-h">
             <div className="container-x">
               <h2 id="rel-h" className="h2 text-center text-forest">You may also like</h2>
               <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

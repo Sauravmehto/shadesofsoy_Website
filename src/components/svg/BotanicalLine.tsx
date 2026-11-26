@@ -30,7 +30,7 @@ export function BotanicalLine({
     <motion.svg
       viewBox="0 0 200 340"
       fill="none"
-      stroke="#C9A64A"
+      stroke="#C6A04A"
       strokeWidth="1.1"
       strokeLinecap="round"
       className={className}

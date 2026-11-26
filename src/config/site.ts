@@ -4,21 +4,27 @@ export interface NavItem {
   children?: { label: string; href: string }[];
 }
 
+/** Header order is fixed by the Final Design Brief. The cart icon follows these. */
 const nav: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Our Story", href: "/our-story" },
   {
-    label: "Home",
-    href: "/",
+    label: "Shop",
+    href: "/shop",
     children: [
-      { label: "Home 1", href: "/" },
-      { label: "Home 2", href: "/home-2" },
-      { label: "Home 3", href: "/home-3" },
+      { label: "All Products", href: "/shop" },
+      { label: "Find Your Candle", href: "/shop/find-your-candle" },
     ],
   },
-  { label: "Shop", href: "/shop" },
-  { label: "Our Story", href: "/our-story" },
   { label: "Bulk Gifting", href: "/bulk-gifting" },
-  { label: "Custom Orders", href: "/custom-orders" },
-  { label: "Contact", href: "/contact" },
+  {
+    label: "Custom Gifting",
+    href: "/custom-orders",
+    children: [
+      { label: "Custom Enquiry", href: "/custom-orders" },
+      { label: "Make It Yours", href: "/custom-orders#make-it-yours" },
+    ],
+  },
 ];
 
 /**

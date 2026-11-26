@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { formatQty } from "@/lib/format";
+import { formatAmount, formatQty } from "@/lib/format";
 import { isQuote, type Product } from "@/types/product";
 
 export type OrderType = "Retail" | "Bulk";
@@ -51,6 +51,41 @@ export const productQuickLink = (product: Product) =>
       customization: false,
     }),
   );
+
+/** Retail cart order, sent to the owner on WhatsApp. Delivery and payment are agreed in the chat. */
+export function buildOrderMessage(
+  lines: { product: Product; qty: number; customize: boolean; lineTotal: number }[],
+  subtotal: number,
+  customer: { fullName: string; whatsapp: string; address: string; city: string; pincode: string; notes?: string },
+) {
+  const items = lines.map((l, i) =>
+    [
+      `${i + 1}. ${l.product.name} (${l.product.code})`,
+      `   ${formatQty(l.qty, l.product.retail.unit)} x ${formatAmount(l.product.retail.amount)} = ${formatAmount(l.lineTotal)}`,
+      l.customize ? "   Customization requested" : "",
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  );
+  return [
+    "Hello Shades of Soy!",
+    "",
+    "I would like to place a retail order:",
+    "",
+    ...items,
+    "",
+    `Subtotal (retail): ${formatAmount(subtotal)}`,
+    "",
+    `Name: ${customer.fullName}`,
+    `WhatsApp: ${customer.whatsapp}`,
+    `Delivery address: ${customer.address}`,
+    `City: ${customer.city}`,
+    `PIN code: ${customer.pincode}`,
+    ...(customer.notes?.trim() ? [`Notes: ${customer.notes.trim()}`] : []),
+    "",
+    "Please confirm availability, delivery charges and payment details.",
+  ].join("\n");
+}
 
 /** Generic "label: value" builder for the enquiry forms. */
 export function buildFormMessage(
