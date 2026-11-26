@@ -2,7 +2,8 @@
 // Run: node scripts/verify-catalogue.mjs
 import { readFileSync } from "node:fs";
 
-const src = readFileSync(new URL("../src/data/products.ts", import.meta.url), "utf8");
+// Normalise Windows (CRLF) line endings so the check works on any checkout.
+const src = readFileSync(new URL("../src/data/products.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 // code, retail, bulk (null = quote), moq, customizable
 const expected = [
