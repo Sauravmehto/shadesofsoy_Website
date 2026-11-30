@@ -51,10 +51,13 @@ for (const [code, n] of [["sos-004", 5], ["sos-005", 6]]) {
 await sharp(src(1)).resize(512).jpeg({ quality: 90 }).toFile(out("brand", "logo.jpg"));
 await sharp(src(1)).resize(256).png().toFile(path.join(root, "src", "app", "icon.png"));
 await sharp(src(1)).resize(180).png().toFile(path.join(root, "src", "app", "apple-icon.png"));
+// Same logo artwork without its decorative gold frame (the frame lines sit 25–51px in from each edge
+// of the 1254px original), for the first hero slide. The artwork itself is untouched.
+await sharp(src(1)).extract({ left: 60, top: 60, width: 1134, height: 1134 }).resize(900).jpeg({ quality: 90 }).toFile(out("brand", "logo-borderless.jpg"));
 
 // Open Graph card 1200x630: brand-green canvas with the logo centred.
 const logo = await sharp(src(1)).resize(560).toBuffer();
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#043529" } })
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#023A1B" } })
   .composite([{ input: logo, gravity: "center" }])
   .jpeg({ quality: 88 })
   .toFile(path.join(root, "src", "app", "opengraph-image.jpg"));

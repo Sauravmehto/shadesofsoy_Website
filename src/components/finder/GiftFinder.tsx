@@ -122,7 +122,7 @@ export function GiftFinder() {
               {step === 2 && (
                 <motion.div key="results" {...slide}>
                   <h2 className="text-[1.9rem]">
-                    {who === "bulk" ? "Great picks for bulk gifting" : who === "gift" ? "Lovely gift ideas" : "Candles for your home"}
+                    {who === "bulk" ? "Great picks for bulk orders" : who === "gift" ? "Lovely gift ideas" : "Candles for your home"}
                   </h2>
                   <div className="mt-5 grid gap-3 min-[420px]:grid-cols-2 sm:gap-5 md:grid-cols-3">
                     {results.map(
@@ -145,8 +145,8 @@ export function GiftFinder() {
                     )}
                     {who === "gift" && (
                       <>
-                        <span>Many designs can be customized with your colours.</span>
-                        <Link href="/custom-orders#make-it-yours" className="btn btn-outline-gold">Customize a gift</Link>
+                        <span>Make it personal: build a gift box with extras and a message.</span>
+                        <Link href="/custom-orders#gift-box" className="btn btn-outline-gold">Create a gift box</Link>
                       </>
                     )}
                     {who === "home" && <Link href="/shop" className="btn btn-outline-gold">Browse everything</Link>}

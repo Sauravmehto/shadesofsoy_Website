@@ -1,28 +1,32 @@
+import { shopCategories } from "@/data/categories";
+
 export interface NavItem {
   label: string;
   href: string;
   children?: { label: string; href: string }[];
 }
 
-/** Header order is fixed by the Final Design Brief. The cart icon follows these. */
+/** Header order is fixed by the Final Design Brief (Bulk Gifting renamed Bulk Orders per client). The cart icon follows these. */
 const nav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Our Story", href: "/our-story" },
   {
     label: "Shop",
     href: "/shop",
+    // Shop All → product categories (from the category data, so links never drift) → Find Your Candle.
     children: [
-      { label: "All Products", href: "/shop" },
+      { label: "Shop All", href: "/shop" },
+      ...shopCategories.filter((c) => c.match).map((c) => ({ label: c.label, href: c.href })),
       { label: "Find Your Candle", href: "/shop/find-your-candle" },
     ],
   },
-  { label: "Bulk Gifting", href: "/bulk-gifting" },
+  { label: "Bulk Orders", href: "/bulk-gifting" },
   {
     label: "Custom Gifting",
     href: "/custom-orders",
     children: [
-      { label: "Custom Enquiry", href: "/custom-orders" },
-      { label: "Make It Yours", href: "/custom-orders#make-it-yours" },
+      { label: "Create Your Own Gift Box", href: "/custom-orders#gift-box" },
+      { label: "Custom Enquiry", href: "/custom-orders#custom-enquiry" },
     ],
   },
 ];
@@ -60,7 +64,7 @@ export const site = {
   /** The catalogue's email field is blank. Leave null until supplied. */
   email: null as string | null,
 
-  announcement: "Handcrafted with love  |  Custom creations  |  Bulk & corporate gifting",
+  announcement: "Hand-poured candles  |  Custom gifting  |  Bulk & Corporate orders",
 
   nav,
 } as const;

@@ -103,7 +103,7 @@ function CartButton() {
       type="button"
       onClick={openCart}
       aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
-      className="relative grid h-11 w-11 place-items-center border border-gold/50 text-gold-light transition-colors hover:bg-gold hover:text-forest-deep"
+      className="relative grid h-11 w-11 place-items-center rounded-full text-gold-light transition-colors hover:bg-forest-deep hover:text-gold"
     >
       <ShoppingBag size={19} strokeWidth={1.6} aria-hidden />
       {count > 0 && (
@@ -146,7 +146,7 @@ export function Header() {
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
         <Logo />
 
-        <div className="flex items-center gap-3 lg:gap-8">
+        <div className="flex flex-1 items-center justify-end gap-3 lg:justify-between lg:pl-12 xl:pl-16">
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-9">
             {site.nav.map((n) =>
               n.children ? (

@@ -13,7 +13,7 @@ import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { CartLines } from "./CartLines";
 
 export function CheckoutView() {
-  const { ready, lines, subtotal, clear } = useCart();
+  const { ready, lines, boxes, subtotal, clear } = useCart();
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const {
     register,
@@ -33,7 +33,8 @@ export function CheckoutView() {
     );
 
   const place = (v: OrderValues) => {
-    const url = waLink(buildOrderMessage(lines, subtotal, v));
+    const notes = Object.fromEntries(boxes.map((b) => [b.id, b.note]));
+    const url = waLink(buildOrderMessage(lines, subtotal, v, notes));
     setSentUrl(url);
     openWhatsApp(url);
   };
@@ -57,7 +58,7 @@ export function CheckoutView() {
             Buying in quantity or need custom gifting?{" "}
             <Link href="/bulk-gifting#enquiry" className="font-semibold text-forest underline underline-offset-2">Bulk enquiry</Link>
             {" · "}
-            <Link href="/custom-orders#request" className="font-semibold text-forest underline underline-offset-2">Custom enquiry</Link>
+            <Link href="/custom-orders#custom-enquiry" className="font-semibold text-forest underline underline-offset-2">Custom enquiry</Link>
           </p>
         </div>
       </section>

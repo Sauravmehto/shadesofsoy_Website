@@ -2,7 +2,7 @@
 
 Candle and gifting brand site built to the Final Website Design Brief. Next.js 15 (App Router) · TypeScript · Tailwind v4 · Framer Motion · React Hook Form + Zod. No backend, database or payment gateway.
 
-**Ordering (hybrid):** retail pieces go into a cart and the order is sent on WhatsApp (payment and delivery are agreed there). Bulk and custom gifting are WhatsApp enquiries.
+**Ordering (hybrid):** retail pieces and Create-Your-Own gift boxes go into a cart and the order is sent on WhatsApp (payment, delivery and gift-box packaging are agreed there). Bulk orders and custom requests are WhatsApp enquiries.
 
 ```bash
 pnpm install
@@ -30,6 +30,7 @@ Requires Node 20.9+ (`.nvmrc` says 22) and pnpm 9.
 | Our Story photos | `src/data/story.ts` | Founder, YouTube learning, notes, development |
 | Instagram reels / posts | `src/data/instagram.ts` | Add to `manual`, with a cover image |
 | Make It Yours colours | `src/data/customization.ts` | Curated set only |
+| Gift box candles and add-ons | `src/data/giftBox.ts` | Product codes only; prices come from `products.ts` |
 | Products and prices | `src/data/products.ts` | Single source of truth; `festive: true` = Festive Picks |
 | Shop categories | `src/data/categories.ts` | |
 | Phone, WhatsApp, currency, Instagram, email, menu | `src/config/site.ts` | |
@@ -39,15 +40,15 @@ Requires Node 20.9+ (`.nvmrc` says 22) and pnpm 9.
 - Home page sections: `src/components/home/` (order set in `src/app/page.tsx`)
 - Cart: `src/lib/cart.tsx`, `src/components/cart/`, `/cart`
 - WhatsApp messages: `src/lib/whatsapp.ts` · form validation: `src/lib/schemas.ts`
-- Find Your Candle: `/shop/find-your-candle` · Make It Yours: `/custom-orders#make-it-yours`
+- Find Your Candle: `/shop/find-your-candle` · Custom Gifting: `/custom-orders` (`#gift-box` builder, `#custom-enquiry` incl. Make It Yours and the "Describe Your Candle" form) · Bulk Orders: `/bulk-gifting`
 
 ## Brand
 
-Emerald `#064B3C`, gold `#C6A04A`, champagne `#F1E2C9`, ivory `#FFFFF0` (tokens in `src/app/globals.css`). Cormorant Garamond for headings, Montserrat for everything else. The logo is used exactly as supplied.
+Brand green `#023A1B` (sampled from the official logo background, so the site matches the logo), gold `#C6A04A`, champagne `#F1E2C9`, ivory `#FFFFF0` (tokens in `src/app/globals.css`). Cormorant Garamond for headings, Montserrat for everything else. The logo is used exactly as supplied.
 
 ## Cart notes
 
-The cart keeps only product codes, quantities and the customize flag in the visitor's browser. Prices always come from `products.ts`, and delivery details are never stored. To add online payment later (e.g. Razorpay), add a server route that recalculates the amount from `products.ts` — never trust a price sent by the browser.
+The cart keeps only product codes, quantities, the customize flag and gift-box grouping (with the optional gift message) in the visitor's browser. Prices always come from `products.ts`, and delivery details are never stored. To add online payment later (e.g. Razorpay), add a server route that recalculates the amount from `products.ts` — never trust a price sent by the browser.
 
 ## Before launch — confirm
 

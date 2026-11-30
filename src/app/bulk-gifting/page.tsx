@@ -7,9 +7,9 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { getProduct } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Bulk & Corporate Gifting",
+  title: "Bulk & Corporate Orders",
   description:
-    "Thoughtfully designed, handcrafted candles for festive, corporate and event gifting. See bulk prices and minimum quantities, and send a bulk enquiry on WhatsApp.",
+    "Bulk and corporate candle orders from Shades of Soy — festive, corporate and event gifting. See bulk prices and minimum quantities, and send a bulk enquiry on WhatsApp.",
 };
 
 const why = [
@@ -28,11 +28,11 @@ const featured = ["golden-urli-bowl-candle", "the-wooden-bowl-candle", "daisy-bl
   .map(getProduct)
   .filter((p) => !!p);
 
-export default function BulkGiftingPage() {
+export default function BulkOrdersPage() {
   return (
     <>
       <PageHero
-        eyebrow="Bulk & corporate gifting"
+        eyebrow="Bulk & corporate orders"
         title="Thoughtful gifting. Beautifully handcrafted."
         text="Make your celebrations more memorable with thoughtfully designed candles and personalized gifting options."
       >
@@ -89,7 +89,7 @@ export default function BulkGiftingPage() {
         <div className="container-x max-w-3xl">
           <Reveal className="text-center">
             <p className="eyebrow">Bulk enquiry</p>
-            <h2 id="enq-h" className="h2 mt-4 text-forest">Tell us about your gifting plans</h2>
+            <h2 id="enq-h" className="h2 mt-4 text-forest">Tell us about your bulk order</h2>
             <p className="mt-3 text-sm text-charcoal/70">We&apos;ll continue the conversation with you on WhatsApp.</p>
           </Reveal>
           <div className="mt-10">

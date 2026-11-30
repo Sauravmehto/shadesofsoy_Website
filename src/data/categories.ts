@@ -4,7 +4,7 @@ import type { CategoryId, Product } from "@/types/product";
 const labels: Record<CategoryId, string> = {
   jar: "Jar Candles",
   decorative: "Decorative Candles",
-  custom: "Custom Gifting",
+  custom: "Custom Gifting Candles",
   "wax-melt": "Wax Melts",
   diya: "Festive Picks",
   other: "Other Candles",
@@ -21,7 +21,7 @@ export interface ShopCategory {
   icon: CategoryId;
   /** Real catalogue photo representing the category. Omit => "Photo coming soon". */
   image?: string;
-  /** Products shown when filtering the shop. Omit => the tile is only a link (Bulk Gifting). */
+  /** Products shown when filtering the shop. Omit => the tile is only a link (Bulk Orders). */
   match?: (p: Product) => boolean;
 }
 
@@ -47,7 +47,7 @@ export const shopCategories: ShopCategory[] = [
   },
   {
     id: "custom",
-    label: "Custom Gifting",
+    label: "Custom Gifting Candles",
     blurb: "Designed around your occasion.",
     href: "/shop?category=custom",
     icon: "custom",
@@ -81,7 +81,7 @@ export const shopCategories: ShopCategory[] = [
   },
   {
     id: "bulk",
-    label: "Bulk Gifting",
+    label: "Bulk Orders",
     blurb: "For festivals, events and teams.",
     href: "/bulk-gifting",
     icon: "other",

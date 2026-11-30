@@ -8,7 +8,7 @@ import { generalEnquiry } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Shades of Soy on WhatsApp, phone or Instagram for orders, custom candles and bulk gifting.",
+  description: "Contact Shades of Soy on WhatsApp, phone or Instagram for orders, custom gifting and bulk orders.",
 };
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's talk candles" text="Orders, custom designs or bulk gifting — message us and we'll be happy to help." />
+      <PageHero eyebrow="Contact" title="Let's talk candles" text="Orders, custom gifting or bulk orders — message us and we'll be happy to help." />
       <section className="section bg-ivory">
         <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>

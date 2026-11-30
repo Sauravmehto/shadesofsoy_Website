@@ -26,7 +26,7 @@ export function BulkIntro() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="eyebrow">Bulk gifting</p>
+          <p className="eyebrow">Bulk orders</p>
           <h2 id="bi-h" className="h2 mt-4 text-forest">Gifting for many, made by hand.</h2>
           <p className="mt-5 max-w-lg leading-relaxed text-charcoal/80">
             From festive hampers to celebrations and team gifts, choose candles in quantity for the people you want to thank.
@@ -41,7 +41,7 @@ export function BulkIntro() {
               </li>
             ))}
           </ul>
-          <Link href="/bulk-gifting" className="btn btn-forest mt-8">Plan bulk gifting</Link>
+          <Link href="/bulk-gifting" className="btn btn-forest mt-8">Plan a bulk order</Link>
         </Reveal>
       </div>
     </section>

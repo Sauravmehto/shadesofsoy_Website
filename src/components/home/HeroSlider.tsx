@@ -32,7 +32,16 @@ function Media({ media, active, priority }: { media: HeroMedia; active: boolean;
       />
     );
 
-  const contain = media.fit === "contain";
+  if (media.fit === "contain")
+    // Whole picture on the brand-green panel; its edges fade out so no box or frame shows.
+    return (
+      <div className="absolute inset-0 grid place-items-center">
+        <div className="relative aspect-square h-full max-w-full [mask-image:radial-gradient(closest-side,#000_68%,transparent)]">
+          <Image src={media.src} alt={media.alt} fill priority={priority} sizes="(min-width:1024px) 660px, 100vw" draggable={false} className="object-cover" />
+        </div>
+      </div>
+    );
+
   return (
     <Image
       src={media.src}
@@ -41,13 +50,13 @@ function Media({ media, active, priority }: { media: HeroMedia; active: boolean;
       priority={priority}
       sizes="(min-width:1024px) 68vw, 100vw"
       draggable={false}
-      className={contain ? "object-contain p-4" : "object-cover"}
+      className="object-cover"
       style={media.position ? { objectPosition: media.position } : undefined}
     />
   );
 }
 
-/** Full-width banner: emerald text panel beside large brand photography (video-ready). */
+/** Full-width banner: brand-green text panel beside large brand photography (video-ready). */
 export function HeroSlider() {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -136,7 +145,11 @@ export function HeroSlider() {
                     </div>
                   </div>
                 </div>
-                <div className="relative order-1 aspect-[4/3] bg-forest-deep sm:aspect-[16/9] lg:order-2 lg:aspect-auto">
+                <div
+                  className={`relative order-1 aspect-[4/3] sm:aspect-[16/9] lg:order-2 lg:aspect-auto ${
+                    s.media.type === "image" && s.media.fit === "contain" ? "bg-forest" : "bg-forest-deep"
+                  }`}
+                >
                   <Media media={s.media} active={active} priority={idx === 0} />
                 </div>
               </div>

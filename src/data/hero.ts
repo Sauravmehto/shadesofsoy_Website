@@ -1,10 +1,17 @@
 /**
- * Home hero slides. Use ORIGINAL brand photos / video only.
- * To add the founder making candles, add a slide, e.g.:
+ * Home hero slides. Use ORIGINAL brand photos / video only, and keep each slide's words about
+ * what its own picture shows. To add the founder making candles, add a slide, e.g.:
  *   media: { type: "video", src: "/videos/making.mp4", poster: "/images/hero/making.jpg", alt: "Pouring a candle" }
  */
 export type HeroMedia =
-  | { type: "image"; src: string; alt: string; position?: string; fit?: "cover" | "contain" }
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+      position?: string;
+      /** "contain" = show the whole picture on the brand-green panel (used for the logo). */
+      fit?: "cover" | "contain";
+    }
   | { type: "video"; src: string; poster: string; alt: string };
 
 export interface HeroSlide {
@@ -19,21 +26,31 @@ export interface HeroSlide {
 
 export const heroSlides: HeroSlide[] = [
   {
-    id: "gifting",
-    eyebrow: "Candles & gifting",
-    title: "Handcrafted candles, made for gifting.",
-    text: "Thoughtfully handcrafted candles for your home, your celebrations and the people you care about.",
+    // Client: "Keep this as 1st slide" — the logo, shown without its decorative frame.
+    id: "brand",
+    eyebrow: "Shades of Soy · Organic candles",
+    title: "A little dream, poured with love.",
+    text: "Hand-poured candles and thoughtful gifts. Our logo honours our beloved family member, Mojjo.",
     primary: { label: "Shop Candles", href: "/shop" },
-    secondary: { label: "Explore Gifting", href: "/bulk-gifting" },
+    secondary: { label: "Our Story", href: "/our-story" },
+    media: { type: "image", src: "/images/brand/logo-borderless.jpg", alt: "Shades of Soy Organic Candles logo", fit: "contain" },
+  },
+  {
+    id: "bowls",
+    eyebrow: "Wooden bowl candles",
+    title: "Handcrafted candles, made for gifting.",
+    text: "Rustic wooden bowls adorned with delicate wax roses — colours can be customized for your occasion.",
+    primary: { label: "Shop Candles", href: "/shop" },
+    secondary: { label: "Custom Gifting", href: "/custom-orders" },
     media: { type: "image", src: "/images/hero/bowls.jpg", alt: "Shades of Soy wooden bowl candles with wax roses", position: "50% 76%" },
   },
   {
-    id: "brand",
-    eyebrow: "Shades of Soy",
-    title: "A little dream, poured with love.",
-    text: "Our logo honours our beloved family member, Mojjo — and every candle carries a piece of our story.",
-    primary: { label: "Our Story", href: "/our-story" },
-    media: { type: "image", src: "/images/brand/logo.jpg", alt: "Shades of Soy Organic Candles logo", fit: "contain" },
+    id: "surprise",
+    eyebrow: "The Surprise Jar",
+    title: "No two are ever the same.",
+    text: "Each jar is hand-poured and decorated, making every candle a delightful surprise.",
+    primary: { label: "View the Surprise Jar", href: "/shop/surprise-jar" },
+    media: { type: "image", src: "/images/hero/surprise.jpg", alt: "Surprise Jar candle with yellow and white wax flowers", position: "50% 46%" },
   },
   {
     id: "jars",
@@ -57,15 +74,7 @@ export const heroSlides: HeroSlide[] = [
     title: "Gifting that blooms.",
     text: "Floral designs, delicate details and golden trays for festive décor and special occasions.",
     primary: { label: "Shop Festive Picks", href: "/shop?category=festive" },
-    secondary: { label: "Custom Gifting", href: "/custom-orders" },
+    secondary: { label: "Bulk Orders", href: "/bulk-gifting" },
     media: { type: "image", src: "/images/hero/urli.jpg", alt: "Golden Urli bowl candles with pink lotus flowers", position: "50% 88%" },
-  },
-  {
-    id: "surprise",
-    eyebrow: "The Surprise Jar",
-    title: "No two are ever the same.",
-    text: "Each jar is hand-poured and decorated, making every candle a delightful surprise.",
-    primary: { label: "View the Surprise Jar", href: "/shop/surprise-jar" },
-    media: { type: "image", src: "/images/hero/surprise.jpg", alt: "Surprise Jar candle with yellow and white wax flowers", position: "50% 46%" },
   },
 ];

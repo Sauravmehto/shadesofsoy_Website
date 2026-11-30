@@ -52,27 +52,45 @@ export const productQuickLink = (product: Product) =>
     }),
   );
 
-/** Retail cart order, sent to the owner on WhatsApp. Delivery and payment are agreed in the chat. */
+type OrderLine = { product: Product; qty: number; customize: boolean; lineTotal: number; box?: string };
+
+/**
+ * Retail cart order, sent to the owner on WhatsApp. Delivery and payment are agreed in the chat.
+ * Gift-box items are listed under their own heading so they are packed together, with the gift message.
+ */
 export function buildOrderMessage(
-  lines: { product: Product; qty: number; customize: boolean; lineTotal: number }[],
+  lines: OrderLine[],
   subtotal: number,
   customer: { fullName: string; whatsapp: string; address: string; city: string; pincode: string; notes?: string },
+  boxNotes: Record<string, string> = {},
 ) {
-  const items = lines.map((l, i) =>
+  let n = 0;
+  const item = (l: OrderLine) =>
     [
-      `${i + 1}. ${l.product.name} (${l.product.code})`,
+      `${++n}. ${l.product.name} (${l.product.code})`,
       `   ${formatQty(l.qty, l.product.retail.unit)} x ${formatAmount(l.product.retail.amount)} = ${formatAmount(l.lineTotal)}`,
       l.customize ? "   Customization requested" : "",
     ]
       .filter(Boolean)
-      .join("\n"),
-  );
+      .join("\n");
+
+  const loose = lines.filter((l) => !l.box).map(item);
+  const boxIds = [...new Set(lines.map((l) => l.box).filter((b): b is string => !!b))];
+  const boxes = boxIds.flatMap((id, i) => [
+    "",
+    `Gift box${boxIds.length > 1 ? ` ${i + 1}` : ""} (please pack these together):`,
+    ...lines.filter((l) => l.box === id).map(item),
+    ...(boxNotes[id] ? [`   Gift message: ${boxNotes[id]}`] : []),
+  ]);
+
   return [
     "Hello Shades of Soy!",
     "",
     "I would like to place a retail order:",
     "",
-    ...items,
+    ...loose,
+    ...boxes,
+    ...(boxIds.length ? ["", "Gift box packaging and any charges to be confirmed on WhatsApp."] : []),
     "",
     `Subtotal (retail): ${formatAmount(subtotal)}`,
     "",

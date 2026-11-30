@@ -10,7 +10,7 @@ const explore = [
   ["Our Story", "/our-story"],
   ["Shop", "/shop"],
   ["Find Your Candle", "/shop/find-your-candle"],
-  ["Bulk Gifting", "/bulk-gifting"],
+  ["Bulk Orders", "/bulk-gifting"],
   ["Custom Gifting", "/custom-orders"],
   ["Cart", "/cart"],
   ["Contact", "/contact"],
