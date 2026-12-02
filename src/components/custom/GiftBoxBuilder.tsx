@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { Check, Gift, ShoppingBag } from "lucide-react";
 import { CategoryIcon } from "@/components/svg/CategoryIcon";
-import { boxAddOns, boxCandles, MAX_ADD_ONS } from "@/data/giftBox";
+import { site } from "@/config/site";
+import { boxAddOns, boxCandles, MAX_ADD_ONS, MAX_CANDLES } from "@/data/giftBox";
 import { MAX_NOTE, useCart } from "@/lib/cart";
 import { formatAmount } from "@/lib/format";
 import type { Product } from "@/types/product";
@@ -35,27 +36,29 @@ function StepHeading({ n, title, hint }: { n: number; title: string; hint: strin
   );
 }
 
-/** Choose a candle → pick add-ons → add a gift message → add the whole box to the cart (packed together). */
+/** Choose one or more candles → pick add-ons → add a gift message → add the whole box to the cart (packed together). */
 export function GiftBoxBuilder() {
   const { addBox, openCart } = useCart();
-  const [candle, setCandle] = useState<string | null>(null);
+  const [candles, setCandles] = useState<string[]>([]);
   const [addOns, setAddOns] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const [added, setAdded] = useState(false);
 
-  const chosen = boxCandles.find((p) => p.code === candle) ?? null;
+  const chosen = boxCandles.filter((p) => candles.includes(p.code));
   const extras = boxAddOns.filter((p) => addOns.includes(p.code));
-  const total = (chosen?.retail.amount ?? 0) + extras.reduce((n, p) => n + p.retail.amount, 0);
+  const total = [...chosen, ...extras].reduce((n, p) => n + p.retail.amount, 0);
 
-  const toggle = (code: string) => {
+  const toggleIn = (set: typeof setAddOns, max: number) => (code: string) => {
     setAdded(false);
-    setAddOns((cur) => (cur.includes(code) ? cur.filter((c) => c !== code) : cur.length < MAX_ADD_ONS ? [...cur, code] : cur));
+    set((cur) => (cur.includes(code) ? cur.filter((c) => c !== code) : cur.length < max ? [...cur, code] : cur));
   };
+  const toggle = toggleIn(setAddOns, MAX_ADD_ONS);
+  const toggleCandle = toggleIn(setCandles, MAX_CANDLES);
 
   const submit = () => {
-    if (!chosen) return;
-    addBox([{ code: chosen.code, qty: 1 }, ...extras.map((p) => ({ code: p.code, qty: 1 }))], note);
-    setCandle(null);
+    if (!chosen.length) return;
+    addBox([...chosen, ...extras].map((p) => ({ code: p.code, qty: 1 })), note);
+    setCandles([]);
     setAddOns([]);
     setNote("");
     setAdded(true);
@@ -73,22 +76,20 @@ export function GiftBoxBuilder() {
         {/* Step 1 */}
         <section aria-labelledby="gb-s1">
           <div id="gb-s1">
-            <StepHeading n={1} title="Choose Your Candle" hint="Find your favourite candle — pick one centrepiece." />
+            <StepHeading n={1} title="Choose Your Candle" hint={`Find your favourite candles — pick one or more (up to ${MAX_CANDLES}).`} />
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-labelledby="gb-s1">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" role="group" aria-labelledby="gb-s1">
             {boxCandles.map((p) => {
-              const on = candle === p.code;
+              const on = candles.includes(p.code);
+              const full = !on && candles.length >= MAX_CANDLES;
               return (
                 <button
                   key={p.code}
                   type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => {
-                    setCandle(p.code);
-                    setAdded(false);
-                  }}
-                  className={card(on)}
+                  aria-pressed={on}
+                  disabled={full}
+                  onClick={() => toggleCandle(p.code)}
+                  className={`${card(on)} disabled:opacity-45`}
                 >
                   <Thumb p={p} className="aspect-[4/5]" />
                   {on && (
@@ -174,12 +175,14 @@ export function GiftBoxBuilder() {
             <StepHeading n={4} title="Add to Cart" hint="Ready to gift." />
           </div>
           <div className="mt-5 border-t border-gold/50 pt-4" aria-live="polite">
-            {chosen ? (
+            {chosen.length ? (
               <ul className="space-y-2 text-sm" data-testid="box-summary">
-                <li className="flex justify-between gap-3">
-                  <span>{chosen.name}</span>
-                  <span className="font-semibold">{formatAmount(chosen.retail.amount)}</span>
-                </li>
+                {chosen.map((p) => (
+                  <li key={p.code} className="flex justify-between gap-3">
+                    <span>{p.name}</span>
+                    <span className="font-semibold">{formatAmount(p.retail.amount)}</span>
+                  </li>
+                ))}
                 {extras.map((p) => (
                   <li key={p.code} className="flex justify-between gap-3 text-charcoal/85">
                     <span>+ {p.name}</span>
@@ -189,15 +192,17 @@ export function GiftBoxBuilder() {
                 {note.trim() && <li className="text-xs text-charcoal/75">Gift message: &ldquo;{note.trim()}&rdquo;</li>}
               </ul>
             ) : (
-              <p className="text-sm text-charcoal/75">Choose a candle to start your box.</p>
+              <p className="text-sm text-charcoal/75">Choose one or more candles to start your box.</p>
             )}
             <p className="mt-4 flex items-baseline justify-between border-t border-gold/50 pt-4">
               <span className="eyebrow">Box total (retail)</span>
               <span className="font-heading text-3xl text-forest" data-testid="box-total">{formatAmount(total)}</span>
             </p>
-            <p className="mt-1 text-xs text-charcoal/75">Gift box packaging and any charges are confirmed on WhatsApp.</p>
+            <p className="mt-1 text-xs text-charcoal/75" data-testid="box-delivery-note">
+              {site.deliveryChargeNote}. Gift box packaging and any charges are confirmed on WhatsApp. Delivery: {site.delivery.toLowerCase()}.
+            </p>
           </div>
-          <button type="button" onClick={submit} disabled={!chosen} className="btn btn-forest mt-5 w-full disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="button" onClick={submit} disabled={!chosen.length} className="btn btn-forest mt-5 w-full disabled:cursor-not-allowed disabled:opacity-50">
             <ShoppingBag size={16} aria-hidden /> Add gift box to cart
           </button>
           {added && (

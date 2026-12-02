@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Minus, Plus, MessageCircle, ShoppingBag } from "lucide-react";
+import { site } from "@/config/site";
 import { useCart } from "@/lib/cart";
 import { formatQty } from "@/lib/format";
 import { buildProductMessage, waLink, type OrderType } from "@/lib/whatsapp";
@@ -124,7 +125,7 @@ export function ProductEnquiry({ product, onAdded }: { product: Product; onAdded
             <MessageCircle size={16} aria-hidden /> Ask on WhatsApp
           </a>
           <p className="text-center text-xs text-charcoal/70">
-            Delivery charges and payment are confirmed on WhatsApp.
+            Price {site.deliveryChargeNote}. Delivery: {site.delivery.toLowerCase()}.
             {custom && " We'll confirm your customization (and any price change) there too."}
           </p>
         </>

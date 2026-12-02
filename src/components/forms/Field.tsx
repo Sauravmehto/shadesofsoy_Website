@@ -55,3 +55,16 @@ export function openWhatsApp(url: string) {
   // Popup blocked (e.g. some in-app browsers) — fall back to same-tab navigation.
   else window.location.href = url;
 }
+
+/**
+ * For a link that needs a moment to prepare (the order id): the tab is opened right away, during the
+ * click, so pop-up blockers allow it, and pointed at WhatsApp once the link is ready.
+ */
+export async function openWhatsAppWhenReady(getUrl: Promise<string>) {
+  const w = window.open("", "_blank");
+  if (w) w.opener = null;
+  const url = await getUrl;
+  if (w && !w.closed) w.location.href = url;
+  else window.location.href = url;
+  return url;
+}

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ShoppingBag, X } from "lucide-react";
+import { site } from "@/config/site";
 import { useCart } from "@/lib/cart";
 import { formatAmount } from "@/lib/format";
 import { CartLines } from "./CartLines";
@@ -46,7 +47,9 @@ export function CartDrawer() {
                   <span className="eyebrow">Subtotal (retail)</span>
                   <span className="font-heading text-3xl text-forest">{formatAmount(subtotal)}</span>
                 </p>
-                <p className="mt-1 text-xs text-charcoal/75">Delivery charges and payment are confirmed on WhatsApp.</p>
+                <p className="mt-1 text-xs text-charcoal/75">
+                  Subtotal {site.deliveryChargeNote}. Delivery: {site.delivery.toLowerCase()}.
+                </p>
                 <Link href="/cart" onClick={closeCart} className="btn btn-forest mt-4 w-full">Checkout</Link>
                 <button onClick={closeCart} className="link-sweep mx-auto mt-3 block pb-0.5 text-xs text-forest">
                   Continue shopping

@@ -16,6 +16,11 @@ export function CategoryTiles() {
         <Stagger className="mt-12 flex flex-wrap justify-center gap-x-3 gap-y-8 sm:gap-x-5">
           {shopCategories.map((c) => {
             const count = c.match ? products.filter(c.match).length : 0;
+            const sub = c.soon
+              ? "Launching soon"
+              : c.match
+                ? `${count} ${count === 1 ? "design" : "designs"}`
+                : c.blurb;
             return (
               <StaggerItem
                 key={c.id}
@@ -35,16 +40,16 @@ export function CategoryTiles() {
                       <div className="grid h-full place-items-center">
                         <div>
                           <CategoryIcon id={c.icon} className="mx-auto h-16 w-16 text-gold-deep" />
-                          <p className="mt-3 text-[0.6rem] tracking-[0.18em] text-gold-deep uppercase">Photo coming soon</p>
+                          <p className="mt-3 text-[0.6rem] tracking-[0.18em] text-gold-deep uppercase">
+                            {c.soon ? "Launching soon" : "Photo coming soon"}
+                          </p>
                         </div>
                       </div>
                     )}
                     <span className="absolute inset-0 bg-forest-deep/0 transition-colors duration-500 group-hover:bg-forest-deep/20" aria-hidden />
                   </div>
                   <h3 className="mt-4 text-[1.35rem] leading-tight text-forest sm:text-[1.55rem]">{c.label}</h3>
-                  <p className="mt-1 text-[0.62rem] tracking-[0.18em] text-gold-deep uppercase">
-                    {c.match ? `${count} ${count === 1 ? "design" : "designs"}` : "Send an enquiry"}
-                  </p>
+                  <p className="mt-1 text-[0.62rem] tracking-[0.18em] text-gold-deep uppercase">{sub}</p>
                 </Link>
               </StaggerItem>
             );

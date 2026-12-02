@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { CheckCircle2, MessageCircle, Search, ShoppingBag } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { site } from "@/config/site";
 
 const steps = [
   { icon: Search, title: "Choose your candle", text: "Browse the collection, or find your candle with our two-question guide." },
   { icon: ShoppingBag, title: "Add to cart or enquire", text: "Add retail pieces to your cart. For bulk or custom gifting, send an enquiry." },
   { icon: MessageCircle, title: "Send it on WhatsApp", text: "Your order or enquiry arrives pre-filled with products, quantities and details." },
-  { icon: CheckCircle2, title: "We confirm", text: "We confirm availability, delivery charges and payment with you." },
+  { icon: CheckCircle2, title: "We confirm", text: `We confirm availability, delivery charges and payment. Delivery takes ${site.delivery.toLowerCase()}.` },
 ];
 
 export function HowToOrder() {

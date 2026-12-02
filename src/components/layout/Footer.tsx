@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AtSign, MessageCircle, Phone } from "lucide-react";
+import { AtSign, Clock, MessageCircle, Phone, Truck } from "lucide-react";
 import { site } from "@/config/site";
 import { shopCategories } from "@/data/categories";
 import { generalEnquiry } from "@/lib/whatsapp";
@@ -47,6 +47,7 @@ export function Footer() {
               <li key={c.id}>
                 <Link href={c.href} className="link-sweep pb-0.5 hover:text-gold-light">
                   {c.label}
+                  {c.soon && <span className="text-ivory/60"> (Launching Soon)</span>}
                 </Link>
               </li>
             ))}
@@ -72,6 +73,22 @@ export function Footer() {
               </a>
             </li>
           </ul>
+          <dl className="mt-7 space-y-4 border-t border-gold/20 pt-6 text-sm" data-testid="footer-hours">
+            <div className="flex gap-3">
+              <Clock size={16} className="mt-0.5 shrink-0 text-gold" aria-hidden />
+              <div>
+                <dt className="eyebrow !font-sans !text-[0.6rem]">Working hours</dt>
+                <dd className="mt-1">{site.hours}</dd>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <Truck size={16} className="mt-0.5 shrink-0 text-gold" aria-hidden />
+              <div>
+                <dt className="eyebrow !font-sans !text-[0.6rem]">Delivery &amp; shipping</dt>
+                <dd className="mt-1">{site.delivery}</dd>
+              </div>
+            </div>
+          </dl>
         </div>
       </div>
       <div className="relative border-t border-gold/20">

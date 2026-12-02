@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import { formatAmount, formatQty } from "@/lib/format";
 import { isQuote, type Product } from "@/types/product";
 
@@ -35,7 +36,7 @@ export function PriceBlock({ product, compact = false }: { product: Product; com
           </dd>
         </div>
       </dl>
-      <p className="border-t border-gold/30 py-2 text-xs text-charcoal/70">Bulk from {moqText}</p>
+      <p className="border-t border-gold/30 py-2 text-xs text-charcoal/70">Bulk from {moqText} · + delivery</p>
       </div>
     );
   }
@@ -49,6 +50,7 @@ export function PriceBlock({ product, compact = false }: { product: Product; com
             {formatAmount(product.retail.amount)}
             <span className="font-sans text-sm text-charcoal/70"> per {product.retail.unit}</span>
           </dd>
+          <dd className="mt-1 text-xs text-charcoal/70">+ delivery charges</dd>
         </div>
         <div className="bg-ivory p-5">
           <dt className="eyebrow">Bulk price</dt>
@@ -66,6 +68,9 @@ export function PriceBlock({ product, compact = false }: { product: Product; com
       </dl>
       <p className="mt-3 text-sm text-charcoal/75">
         Minimum for bulk pricing: <strong className="font-medium text-charcoal">{moqText}</strong>
+      </p>
+      <p className="mt-1 text-sm text-charcoal/75" data-testid="pdp-delivery">
+        Price {site.deliveryChargeNote}. Delivery &amp; shipping: <strong className="font-medium text-charcoal">{site.delivery.toLowerCase()}</strong>.
       </p>
       {product.priceVariesByDesign && (
         <p className="mt-1 text-sm text-charcoal/65">Bulk price is subject to change based on the design.</p>

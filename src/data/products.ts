@@ -52,7 +52,6 @@ export const products: Product[] = [
     moq: { qty: 10, unit: "piece" },
     customizable: true,
     priceVariesByDesign: true,
-    festive: true,
     description:
       "A stunning handcrafted candle featuring vibrant colour and delicate floral and botanical details. Set in a beautiful glass bowl, this elegant creation brings warmth, beauty and serenity to any space. Perfect for festive décor, thoughtful gifting and special occasions. Colours and designs can be customized.",
     images: ["/images/products/sos-003.jpg"],
@@ -198,7 +197,8 @@ export const products: Product[] = [
     code: "SOS-014",
     slug: "grid-glass-jar",
     name: "Grid Glass Jar",
-    category: "jar",
+    // Client, 1 Dec 2026: Jar Candles = amber jar candles only; all other candles are Decorative.
+    category: "decorative",
     retail: { amount: 1050, unit: "piece" },
     bulk: { amount: 420, unit: "piece" },
     moq: { qty: 10, unit: "piece" },
@@ -210,7 +210,8 @@ export const products: Product[] = [
     code: "SOS-015",
     slug: "the-floating-peony",
     name: "The Floating Peony",
-    category: "other",
+    // Client, 1 Dec 2026: "Other Candles" is Launching Soon; these stay on sale under Decorative.
+    category: "decorative",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
@@ -222,7 +223,8 @@ export const products: Product[] = [
     code: "SOS-016",
     slug: "the-floating-snowflake",
     name: "The Floating Snowflake",
-    category: "other",
+    // Client, 1 Dec 2026: "Other Candles" is Launching Soon; these stay on sale under Decorative.
+    category: "decorative",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
@@ -234,7 +236,8 @@ export const products: Product[] = [
     code: "SOS-017",
     slug: "pillar-candle",
     name: "Pillar Candle",
-    category: "other",
+    // Client, 1 Dec 2026: "Other Candles" is Launching Soon; these stay on sale under Decorative.
+    category: "decorative",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },

@@ -16,8 +16,7 @@ const nav: NavItem[] = [
     // Shop All → product categories (from the category data, so links never drift) → Find Your Candle.
     children: [
       { label: "Shop All", href: "/shop" },
-      ...shopCategories.filter((c) => c.match).map((c) => ({ label: c.label, href: c.href })),
-      { label: "Find Your Candle", href: "/shop/find-your-candle" },
+      ...shopCategories.map((c) => ({ label: c.soon ? `${c.label} (Launching Soon)` : c.label, href: c.href })),
     ],
   },
   { label: "Bulk Orders", href: "/bulk-gifting" },
@@ -65,6 +64,18 @@ export const site = {
   email: null as string | null,
 
   announcement: "Hand-poured candles  |  Custom gifting  |  Bulk & Corporate orders",
+
+  /** Client, 1 Dec 2026: working timings shown at the bottom of every page. */
+  hours: "Monday – Friday, 9:00 a.m. – 9:00 p.m.",
+
+  /** Client, 1 Dec 2026: minimum delivery & shipping timeline. */
+  delivery: "Minimum 4–5 working days",
+
+  /** Delivery charges are not fixed yet, so prices are shown "+ delivery charges" and confirmed on WhatsApp. */
+  deliveryChargeNote: "+ delivery charges (confirmed on WhatsApp as per your PIN code)",
+
+  /** WhatsApp order ids: SOS-WA-<year>-001, -002 … (restarts at 001 each year). */
+  orderIdPrefix: "SOS-WA",
 
   nav,
 } as const;

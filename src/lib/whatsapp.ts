@@ -63,6 +63,7 @@ export function buildOrderMessage(
   subtotal: number,
   customer: { fullName: string; whatsapp: string; address: string; city: string; pincode: string; notes?: string },
   boxNotes: Record<string, string> = {},
+  orderId?: string,
 ) {
   let n = 0;
   const item = (l: OrderLine) =>
@@ -87,12 +88,14 @@ export function buildOrderMessage(
     "Hello Shades of Soy!",
     "",
     "I would like to place a retail order:",
+    ...(orderId ? ["", `Order ID: ${orderId}`] : []),
     "",
     ...loose,
     ...boxes,
     ...(boxIds.length ? ["", "Gift box packaging and any charges to be confirmed on WhatsApp."] : []),
     "",
-    `Subtotal (retail): ${formatAmount(subtotal)}`,
+    `Subtotal (retail): ${formatAmount(subtotal)} + delivery charges`,
+    `Delivery time: ${site.delivery.toLowerCase()}`,
     "",
     `Name: ${customer.fullName}`,
     `WhatsApp: ${customer.whatsapp}`,

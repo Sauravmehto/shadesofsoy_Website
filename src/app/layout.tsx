@@ -35,7 +35,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#023A1B" };
+// Brand green for the mobile browser bar (iPhone and Android), and light colours only on every device.
+export const viewport: Viewport = { themeColor: "#023A1B", colorScheme: "only light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { GiftBoxVisual } from "@/components/custom/GiftBoxVisual";
 import { heroSlides, type HeroMedia } from "@/data/hero";
 
 const INTERVAL = 6000;
@@ -16,6 +17,38 @@ function Media({ media, active, priority }: { media: HeroMedia; active: boolean;
     if (active && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) void v.play().catch(() => {});
     else v.pause();
   }, [active]);
+
+  if (media.type === "giftbox")
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-champagne p-6 sm:p-10">
+        <div className="h-full max-h-full aspect-square max-w-full">
+          <GiftBoxVisual />
+        </div>
+      </div>
+    );
+
+  if (media.type === "collage")
+    return (
+      <div className="absolute inset-0 grid grid-cols-3 gap-1 bg-forest-deep sm:gap-1.5" data-testid="hero-collage">
+        {media.items.map((m, k) => (
+          <Link key={m.src} href={m.href} className="group relative overflow-hidden" draggable={false}>
+            <Image
+              src={m.src}
+              alt={m.alt}
+              fill
+              priority={priority && k === 0}
+              sizes="(min-width:1024px) 22vw, 34vw"
+              draggable={false}
+              className="object-cover transition-transform duration-[900ms] group-hover:scale-[1.05]"
+              style={m.position ? { objectPosition: m.position } : undefined}
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-deep/90 to-transparent px-2 pt-10 pb-3 text-center font-heading text-[0.95rem] leading-tight text-ivory sm:text-xl">
+              {m.label}
+            </span>
+          </Link>
+        ))}
+      </div>
+    );
 
   if (media.type === "video")
     return (

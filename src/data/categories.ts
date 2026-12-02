@@ -12,8 +12,13 @@ const labels: Record<CategoryId, string> = {
 
 export const categoryLabel = (id: CategoryId) => labels[id];
 
+/** Wax melts are home fragrance, not candles. */
+export const isCandle = (p: Product) => p.category !== "wax-melt";
+/** Amber jar candles (SOS-004 to SOS-007). */
+export const isAmberJar = (p: Product) => p.category === "jar";
+
 export interface ShopCategory {
-  id: "jar" | "decorative" | "custom" | "wax-melt" | "festive" | "other" | "bulk";
+  id: "jar" | "decorative" | "custom" | "festive" | "other" | "finder" | "wax-melt";
   label: string;
   blurb: string;
   href: string;
@@ -21,51 +26,48 @@ export interface ShopCategory {
   icon: CategoryId;
   /** Real catalogue photo representing the category. Omit => "Photo coming soon". */
   image?: string;
-  /** Products shown when filtering the shop. Omit => the tile is only a link (Bulk Orders). */
+  /** Products shown when filtering the shop. Omit => the tile is only a link (Find Your Candle) or launching soon. */
   match?: (p: Product) => boolean;
+  /** Shown as "Launching Soon" (no products yet). */
+  soon?: boolean;
 }
 
-/** "Shop by Category" — the seven categories and their order come from the Final Design Brief. */
+/**
+ * "Shop by Category" — the categories, their order and their placement rules come from the client's
+ * change notes of 1 December 2026.
+ */
 export const shopCategories: ShopCategory[] = [
   {
     id: "jar",
     label: "Jar Candles",
-    blurb: "Hand-poured soy wax in glass jars.",
+    blurb: "Hand-poured soy wax in amber jars.",
     href: "/shop?category=jar",
     icon: "jar",
     image: "/images/products/sos-007.jpg",
-    match: (p) => p.category === "jar",
+    match: isAmberJar,
   },
   {
     id: "decorative",
     label: "Decorative Candles",
-    blurb: "Floral and sculpted pieces.",
+    blurb: "Floral, sculpted and bowl candles.",
     href: "/shop?category=decorative",
     icon: "decorative",
     image: "/images/products/sos-009.jpg",
-    match: (p) => p.category === "decorative",
+    match: (p) => isCandle(p) && !isAmberJar(p),
   },
   {
     id: "custom",
     label: "Custom Gifting Candles",
-    blurb: "Designed around your occasion.",
+    blurb: "Every candle, made around your occasion.",
     href: "/shop?category=custom",
     icon: "custom",
     image: "/images/products/sos-012.jpg",
-    match: (p) => p.category === "custom",
-  },
-  {
-    id: "wax-melt",
-    label: "Wax Melts",
-    blurb: "Heart-shaped home fragrance.",
-    href: "/shop?category=wax-melt",
-    icon: "wax-melt",
-    match: (p) => p.category === "wax-melt",
+    match: isCandle,
   },
   {
     id: "festive",
     label: "Festive Picks",
-    blurb: "Diyas and bowls for festive décor.",
+    blurb: "Diyas, metal urli and wooden-bowl candles.",
     href: "/shop?category=festive",
     icon: "diya",
     image: "/images/products/sos-002.jpg",
@@ -74,17 +76,25 @@ export const shopCategories: ShopCategory[] = [
   {
     id: "other",
     label: "Other Candles",
-    blurb: "Floating and pillar candles.",
+    blurb: "New designs on the way.",
     href: "/shop?category=other",
     icon: "other",
-    match: (p) => p.category === "other",
+    soon: true,
   },
   {
-    id: "bulk",
-    label: "Bulk Orders",
-    blurb: "For festivals, events and teams.",
-    href: "/bulk-gifting",
-    icon: "other",
-    image: "/images/products/sos-001.jpg",
+    id: "finder",
+    label: "Find Your Candle",
+    blurb: "Two quick questions, three picks.",
+    href: "/shop/find-your-candle",
+    icon: "decorative",
+    image: "/images/products/sos-008.jpg",
+  },
+  {
+    id: "wax-melt",
+    label: "Wax Melts",
+    blurb: "Heart-shaped home fragrance.",
+    href: "/shop?category=wax-melt",
+    icon: "wax-melt",
+    match: (p) => p.category === "wax-melt",
   },
 ];

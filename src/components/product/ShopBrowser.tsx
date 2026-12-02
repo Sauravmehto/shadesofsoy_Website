@@ -18,6 +18,7 @@ export function ShopBrowser() {
 
   const categoryParam = params.get("category");
   const category = shopCategories.find((c) => c.match && c.id === categoryParam) ?? null;
+  const soon = shopCategories.find((c) => c.soon && c.id === categoryParam) ?? null;
   const sort = (params.get("sort") as Sort | null) ?? "code";
   const [q, setQ] = useState(params.get("q") ?? "");
 
@@ -31,7 +32,7 @@ export function ShopBrowser() {
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     return products
-      .filter((p) => !category?.match || category.match(p))
+      .filter((p) => !soon && (!category?.match || category.match(p)))
       .filter((p) => !term || p.name.toLowerCase().includes(term) || p.code.toLowerCase().includes(term))
       .sort((a, b) =>
         sort === "price-asc"
@@ -40,7 +41,7 @@ export function ShopBrowser() {
             ? b.retail.amount - a.retail.amount
             : a.code.localeCompare(b.code),
       );
-  }, [q, category, sort]);
+  }, [q, category, soon, sort]);
 
   return (
     <div>
@@ -63,7 +64,16 @@ export function ShopBrowser() {
             All
           </button>
           {shopCategories.map((c) =>
-            c.match ? (
+            c.soon ? (
+              <button
+                key={c.id}
+                className="chip"
+                aria-pressed={soon?.id === c.id}
+                onClick={() => setParam("category", soon?.id === c.id ? null : c.id)}
+              >
+                {c.label} · Launching Soon
+              </button>
+            ) : c.match ? (
               <button
                 key={c.id}
                 className="chip"
@@ -116,7 +126,18 @@ export function ShopBrowser() {
         </AnimatePresence>
       </motion.div>
 
-      {list.length === 0 && (
+      {soon && (
+        <div className="mt-16 text-center" data-testid="launching-soon">
+          <p className="eyebrow">Launching soon</p>
+          <p className="mt-3 font-heading text-3xl text-forest">{soon.label} are on the way.</p>
+          <p className="mt-2 text-sm text-charcoal/75">New designs are coming soon. Meanwhile, explore the rest of the collection.</p>
+          <button className="btn btn-outline-forest mt-6" onClick={() => setParam("category", null)}>
+            Shop all candles
+          </button>
+        </div>
+      )}
+
+      {!soon && list.length === 0 && (
         <div className="mt-16 text-center">
           <p className="font-heading text-2xl text-forest">No candles match your search.</p>
           <button

@@ -5,16 +5,19 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MessageCircle, ShoppingBag } from "lucide-react";
-import { Field, inputCls, openWhatsApp } from "@/components/forms/Field";
+import { Field, inputCls, openWhatsAppWhenReady } from "@/components/forms/Field";
+import { site } from "@/config/site";
 import { useCart } from "@/lib/cart";
 import { formatAmount } from "@/lib/format";
+import { requestOrderId } from "@/lib/orderId";
 import { orderSchema, type OrderValues } from "@/lib/schemas";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { CartLines } from "./CartLines";
 
 export function CheckoutView() {
   const { ready, lines, boxes, subtotal, clear } = useCart();
-  const [sentUrl, setSentUrl] = useState<string | null>(null);
+  const [sent, setSent] = useState<{ url: string; id: string } | null>(null);
+  const [placing, setPlacing] = useState(false);
   const {
     register,
     handleSubmit,
@@ -32,11 +35,18 @@ export function CheckoutView() {
       </div>
     );
 
-  const place = (v: OrderValues) => {
+  const place = async (v: OrderValues) => {
+    if (placing) return;
+    setPlacing(true);
     const notes = Object.fromEntries(boxes.map((b) => [b.id, b.note]));
-    const url = waLink(buildOrderMessage(lines, subtotal, v, notes));
-    setSentUrl(url);
-    openWhatsApp(url);
+    // Re-sending the same order (e.g. "Open WhatsApp again") keeps its id.
+    const idPromise = sent ? Promise.resolve(sent.id) : requestOrderId();
+    try {
+      const url = await openWhatsAppWhenReady(idPromise.then((id) => waLink(buildOrderMessage(lines, subtotal, v, notes, id))));
+      setSent({ url, id: await idPromise });
+    } finally {
+      setPlacing(false);
+    }
   };
 
   return (
@@ -52,7 +62,8 @@ export function CheckoutView() {
             <span className="font-heading text-4xl text-forest" data-testid="subtotal">{formatAmount(subtotal)}</span>
           </p>
           <p className="mt-2 text-sm text-charcoal/75">
-            Delivery charges and payment are confirmed with you on WhatsApp. Nothing is charged on this website.
+            Prices {site.deliveryChargeNote}. Delivery &amp; shipping: {site.delivery.toLowerCase()}. Payment is
+            confirmed with you on WhatsApp — nothing is charged on this website.
           </p>
           <p className="mt-2 text-sm text-charcoal/75">
             Buying in quantity or need custom gifting?{" "}
@@ -66,20 +77,23 @@ export function CheckoutView() {
       <section aria-labelledby="details-h" className="border border-gold/60 bg-champagne/40 p-5 sm:p-7">
         <h2 id="details-h" className="h2 !text-[2rem] text-forest">Delivery details</h2>
 
-        {sentUrl && (
+        {sent && (
           <div role="status" className="mt-5 border border-forest/30 bg-ivory p-4 text-sm leading-relaxed">
             <p className="font-heading text-xl text-forest">Almost done!</p>
             <p className="mt-1">
               Your order has been opened in WhatsApp. Please press <strong>Send</strong> there so we receive it.
             </p>
+            <p className="mt-2">
+              Your order ID: <strong className="font-semibold text-forest" data-testid="order-id">{sent.id}</strong>
+            </p>
             <div className="mt-3 flex flex-wrap gap-3">
-              <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest !min-h-[40px]">
+              <a href={sent.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest !min-h-[40px]">
                 Open WhatsApp again
               </a>
               <button
                 onClick={() => {
                   clear();
-                  setSentUrl(null);
+                  setSent(null);
                 }}
                 className="btn btn-forest !min-h-[40px]"
               >
@@ -109,8 +123,8 @@ export function CheckoutView() {
             <textarea {...register("notes")} rows={3} className={`${inputCls} h-auto py-3`} />
           </Field>
           <div className="sm:col-span-2">
-            <button type="submit" className="btn btn-forest w-full">
-              <MessageCircle size={16} aria-hidden /> Place order on WhatsApp
+            <button type="submit" disabled={placing} className="btn btn-forest w-full disabled:opacity-60">
+              <MessageCircle size={16} aria-hidden /> {placing ? "Preparing your order…" : "Place order on WhatsApp"}
             </button>
             <p className="mt-3 text-center text-xs text-charcoal/75">
               Your details are only added to your WhatsApp message. This website does not store them.

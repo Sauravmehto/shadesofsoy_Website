@@ -27,6 +27,11 @@
 @layer base {
 html {
   scroll-behavior: smooth;
+  /* The brand is designed in light colours only. This stops phone browsers (Android / Samsung "dark mode
+     for websites", iOS) from re-colouring the green, gold and ivory, so they look the same on every device. */
+  color-scheme: only light;
+  background-color: var(--color-ivory);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {

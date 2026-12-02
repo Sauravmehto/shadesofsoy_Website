@@ -15,7 +15,7 @@ import { products } from "@/data/products";
 export const metadata: Metadata = {
   title: "Custom Gifting",
   description:
-    "Create your own Shades of Soy gift box — choose a candle, add thoughtful extras and a gift message — or send a custom enquiry for a candle made around your occasion.",
+    "Create your own Shades of Soy gift box — choose your candles, add thoughtful extras and a gift message — or send a custom enquiry for a candle made around your occasion.",
 };
 
 const ideas = ["Festive décor", "Gifting", "Special occasions", "Your own theme"];
@@ -43,11 +43,11 @@ export default function CustomGiftingPage() {
             <p className="eyebrow">Personalised gifting</p>
             <h2 id="gb-h" className="h2 mt-4 text-forest">Create Your Own Gift Box</h2>
             <p className="mt-5 max-w-lg leading-relaxed text-charcoal/80">
-              A handcrafted gift, put together by you. Choose a candle as the centrepiece, add a few thoughtful extras
+              A handcrafted gift, put together by you. Choose one or more candles, add a few thoughtful extras
               and a personal message — we pack everything together in one box.
             </p>
             <ul className="mt-6 space-y-2 text-sm leading-relaxed text-charcoal/85">
-              <li><strong className="font-semibold text-forest">Candle selection</strong> — pick from our jar, decorative and bowl candles.</li>
+              <li><strong className="font-semibold text-forest">Candle selection</strong> — pick one or more candles from our whole collection.</li>
               <li><strong className="font-semibold text-forest">Add-on selection</strong> — wax melts, floating candles, diyas and more.</li>
               <li><strong className="font-semibold text-forest">Your message</strong> — we add your words to the box.</li>
             </ul>

@@ -12,7 +12,11 @@ export type HeroMedia =
       /** "contain" = show the whole picture on the brand-green panel (used for the logo). */
       fit?: "cover" | "contain";
     }
-  | { type: "video"; src: string; poster: string; alt: string };
+  | { type: "video"; src: string; poster: string; alt: string }
+  /** The Create-Your-Own gift box illustration (original logo + real candle photos). */
+  | { type: "giftbox" }
+  /** Several real photos side by side, each linking to its collection. */
+  | { type: "collage"; items: { src: string; alt: string; label: string; href: string; position?: string }[] };
 
 export interface HeroSlide {
   id: string;
@@ -24,9 +28,10 @@ export interface HeroSlide {
   media: HeroMedia;
 }
 
+/** Five slides, in the order set by the client (change notes, 1 December 2026). */
 export const heroSlides: HeroSlide[] = [
   {
-    // Client: "Keep this as 1st slide" — the logo, shown without its decorative frame.
+    // Slide 1 — approved by the client, no changes.
     id: "brand",
     eyebrow: "Shades of Soy · Organic candles",
     title: "A little dream, poured with love.",
@@ -36,45 +41,48 @@ export const heroSlides: HeroSlide[] = [
     media: { type: "image", src: "/images/brand/logo-borderless.jpg", alt: "Shades of Soy Organic Candles logo", fit: "contain" },
   },
   {
-    id: "bowls",
-    eyebrow: "Wooden bowl candles",
-    title: "Handcrafted candles, made for gifting.",
-    text: "Rustic wooden bowls adorned with delicate wax roses — colours can be customized for your occasion.",
-    primary: { label: "Shop Candles", href: "/shop" },
+    // Slide 2 — Build Your Box (Custom Gifting).
+    id: "build-your-box",
+    eyebrow: "Custom gifting",
+    title: "Build Your Box.",
+    text: "Choose your candles, add thoughtful extras and a gift message — we pack it all together in one box.",
+    primary: { label: "Build Your Box", href: "/custom-orders#build" },
     secondary: { label: "Custom Gifting", href: "/custom-orders" },
+    media: { type: "giftbox" },
+  },
+  {
+    // Slide 3 — Bulk & Corporate Orders.
+    id: "bulk",
+    eyebrow: "Bulk & corporate orders",
+    title: "Gifting in quantity, handcrafted with care.",
+    text: "Candles for festivals, corporate gifting and events — with bulk prices and minimum quantities.",
+    primary: { label: "Explore Bulk Orders", href: "/bulk-gifting" },
+    secondary: { label: "Send an enquiry", href: "/bulk-gifting#enquiry" },
     media: { type: "image", src: "/images/hero/bowls.jpg", alt: "Shades of Soy wooden bowl candles with wax roses", position: "50% 76%" },
   },
   {
-    id: "surprise",
-    eyebrow: "The Surprise Jar",
-    title: "No two are ever the same.",
-    text: "Each jar is hand-poured and decorated, making every candle a delightful surprise.",
-    primary: { label: "View the Surprise Jar", href: "/shop/surprise-jar" },
-    media: { type: "image", src: "/images/hero/surprise.jpg", alt: "Surprise Jar candle with yellow and white wax flowers", position: "50% 46%" },
+    // Slide 4 — Featured Candle Collection: Surprise Jar, Festive Picks and Amber Jar photos.
+    id: "featured",
+    eyebrow: "Featured candle collection",
+    title: "Our favourite collections.",
+    text: "The Surprise Jar, our Festive Picks and the Amber Jar candles — hand-poured with natural soy wax.",
+    primary: { label: "Shop the collection", href: "/shop" },
+    media: {
+      type: "collage",
+      items: [
+        { src: "/images/hero/surprise.jpg", alt: "Surprise Jar candle with yellow and white wax flowers", label: "Surprise Jar Collection", href: "/shop/surprise-jar", position: "50% 46%" },
+        { src: "/images/hero/urli.jpg", alt: "Golden Urli bowl candles with pink lotus flowers", label: "Festive Picks", href: "/shop?category=festive", position: "50% 88%" },
+        { src: "/images/hero/lavender.jpg", alt: "Lavender Wellness amber jar candle", label: "Amber Jar Collection", href: "/shop?category=jar", position: "50% 51%" },
+      ],
+    },
   },
   {
-    id: "jars",
-    eyebrow: "Jar candles",
-    title: "Hand-poured with natural soy wax.",
-    text: "Light that's better for you, better for the planet. Made with love in India.",
-    primary: { label: "Shop Jar Candles", href: "/shop?category=jar" },
-    media: { type: "image", src: "/images/hero/lavender.jpg", alt: "Lavender Wellness amber jar candle", position: "50% 51%" },
-  },
-  {
-    id: "decorative",
-    eyebrow: "Decorative candles",
-    title: "Florals, handcrafted.",
-    text: "Daisy-inspired blooms — a blend of art, fragrance and warmth for gifting and home décor.",
-    primary: { label: "Shop Decorative", href: "/shop?category=decorative" },
+    // Slide 5 — Find Your Candle.
+    id: "find-your-candle",
+    eyebrow: "Find your candle",
+    title: "Not sure where to start?",
+    text: "Answer two quick questions and we will suggest three candles that suit you.",
+    primary: { label: "Find Your Candle", href: "/shop/find-your-candle" },
     media: { type: "image", src: "/images/hero/daisy.jpg", alt: "Daisy Blossom candles in colourful jars" },
-  },
-  {
-    id: "festive",
-    eyebrow: "Festive picks",
-    title: "Gifting that blooms.",
-    text: "Floral designs, delicate details and golden trays for festive décor and special occasions.",
-    primary: { label: "Shop Festive Picks", href: "/shop?category=festive" },
-    secondary: { label: "Bulk Orders", href: "/bulk-gifting" },
-    media: { type: "image", src: "/images/hero/urli.jpg", alt: "Golden Urli bowl candles with pink lotus flowers", position: "50% 88%" },
   },
 ];
