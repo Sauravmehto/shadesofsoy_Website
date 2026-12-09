@@ -4,9 +4,9 @@ import { Check } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 
 const points = [
-  "Bulk price and minimum quantity shown on every design",
+  "Tell us what you need and how many",
   "Colours and designs can be customized on selected candles",
-  "Share your requirement and we'll reply on WhatsApp",
+  "Send your enquiry — we reply on WhatsApp with details and pricing",
 ];
 
 export function BulkIntro() {
@@ -26,7 +26,7 @@ export function BulkIntro() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="eyebrow">Bulk orders</p>
+          <p className="eyebrow eyebrow-lg">Bulk Orders</p>
           <h2 id="bi-h" className="h2 mt-4 text-forest">Gifting for many, made by hand.</h2>
           <p className="mt-5 max-w-lg leading-relaxed text-charcoal/80">
             From festive hampers to celebrations and team gifts, choose candles in quantity for the people you want to thank.

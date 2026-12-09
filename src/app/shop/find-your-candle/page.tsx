@@ -4,13 +4,13 @@ import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: "Find Your Candle",
-  description: "Answer two quick questions and discover the Shades of Soy candles that suit your home, gift or bulk order.",
+  description: "Choose who it is for and a style, and discover the Shades of Soy candles that suit you.",
 };
 
 export default function FindYourCandlePage() {
   return (
     <>
-      <PageHero eyebrow="Know your candle" title="Find Your Candle" text="Two quick questions and we'll suggest a few designs." />
+      <PageHero eyebrow="Know your candle" title="Find Your Candle" text="Two quick questions and we'll show you the candles that suit you." />
       <GiftFinder />
     </>
   );

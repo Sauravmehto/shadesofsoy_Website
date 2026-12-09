@@ -7,7 +7,7 @@ import { ShopBrowser } from "@/components/product/ShopBrowser";
 export const metadata: Metadata = {
   title: "The Candle Collection",
   description:
-    "Browse Shades of Soy handcrafted candles — jar candles, bowl candles, decorative florals, wax melts and diyas — with retail and bulk pricing.",
+    "Browse Shades of Soy handcrafted candles — jar candles, bowl candles, decorative florals, wax melts and diyas.",
 };
 
 export default function ShopPage() {
@@ -16,7 +16,7 @@ export default function ShopPage() {
       <PageHero
         eyebrow="Shop"
         title="The Candle Collection"
-        text="Handcrafted candles for every mood and occasion. Add retail pieces to your cart, or compare bulk prices and send a gifting enquiry."
+        text="Handcrafted candles for every mood and occasion. Add pieces to your cart, or send a bulk enquiry for larger orders."
       />
       <section className="section bg-ivory pt-12">
         <div className="container-x">
@@ -24,7 +24,7 @@ export default function ShopPage() {
             <ShopBrowser />
           </Suspense>
           <p className="mt-14 text-center text-xs text-charcoal/70">
-            All prices are in {site.currency.code} ({site.currency.symbol}). Bulk prices apply from the minimum quantity shown and may change based on design.
+            All prices are in {site.currency.code} ({site.currency.symbol}). For bulk orders, use the Bulk Orders page and we will quote on WhatsApp.
           </p>
         </div>
       </section>

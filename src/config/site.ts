@@ -74,7 +74,7 @@ export const site = {
   /** Delivery charges are not fixed yet, so prices are shown "+ delivery charges" and confirmed on WhatsApp. */
   deliveryChargeNote: "+ delivery charges (confirmed on WhatsApp as per your PIN code)",
 
-  /** WhatsApp order ids: SOS-WA-<year>-001, -002 … (restarts at 001 each year). */
+  /** WhatsApp order ids: SOS-WA-<year>-00001, -00002 … (five digits, restarts at 00001 each year). */
   orderIdPrefix: "SOS-WA",
 
   nav,

@@ -5,8 +5,7 @@ import Link from "next/link";
 import { Gift, Minus, Plus, Trash2 } from "lucide-react";
 import { CategoryIcon } from "@/components/svg/CategoryIcon";
 import { MAX_QTY, useCart, type CartLine } from "@/lib/cart";
-import { formatAmount, formatQty } from "@/lib/format";
-import { buildProductMessage, waLink } from "@/lib/whatsapp";
+import { formatAmount } from "@/lib/format";
 
 function Thumb({ line }: { line: CartLine }) {
   const src = line.product.images[0];
@@ -26,8 +25,6 @@ function Thumb({ line }: { line: CartLine }) {
 function Line({ l, onNavigate }: { l: CartLine; onNavigate?: () => void }) {
   const { setQty, remove } = useCart();
   const step = "grid h-9 w-9 place-items-center hover:bg-forest/10 disabled:opacity-35";
-  // Bulk pricing hints only apply to loose retail lines, not to the pieces inside a gift box.
-  const bulkEligible = !l.box && l.qty >= l.product.moq.qty;
 
   return (
     <li data-testid="cart-line" className="flex gap-4 py-4">
@@ -60,20 +57,6 @@ function Line({ l, onNavigate }: { l: CartLine; onNavigate?: () => void }) {
             <Trash2 size={16} />
           </button>
         </div>
-
-        {bulkEligible && (
-          <p className="mt-2 border border-gold/60 bg-champagne/60 px-3 py-2 text-xs leading-relaxed">
-            {formatQty(l.qty, l.product.retail.unit)} may qualify for bulk pricing.{" "}
-            <a
-              href={waLink(buildProductMessage(l.product, { quantity: l.qty, orderType: "Bulk", customization: l.customize }))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-forest underline underline-offset-2"
-            >
-              Send a bulk enquiry
-            </a>
-          </p>
-        )}
       </div>
     </li>
   );

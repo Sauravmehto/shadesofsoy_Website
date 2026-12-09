@@ -19,7 +19,8 @@ export function ShopBrowser() {
   const categoryParam = params.get("category");
   const category = shopCategories.find((c) => c.match && c.id === categoryParam) ?? null;
   const soon = shopCategories.find((c) => c.soon && c.id === categoryParam) ?? null;
-  const sort = (params.get("sort") as Sort | null) ?? "code";
+  const sortParam = params.get("sort");
+  const sort: Sort = sortParam === "price-asc" || sortParam === "price-desc" ? sortParam : "code";
   const [q, setQ] = useState(params.get("q") ?? "");
 
   const setParam = (key: string, value: string | null) => {
@@ -36,9 +37,9 @@ export function ShopBrowser() {
       .filter((p) => !term || p.name.toLowerCase().includes(term) || p.code.toLowerCase().includes(term))
       .sort((a, b) =>
         sort === "price-asc"
-          ? a.retail.amount - b.retail.amount
+          ? (a.retail?.amount ?? Infinity) - (b.retail?.amount ?? Infinity)
           : sort === "price-desc"
-            ? b.retail.amount - a.retail.amount
+            ? (b.retail?.amount ?? -Infinity) - (a.retail?.amount ?? -Infinity)
             : a.code.localeCompare(b.code),
       );
   }, [q, category, soon, sort]);
@@ -55,7 +56,7 @@ export function ShopBrowser() {
             onChange={(e) => setQ(e.target.value)}
             onBlur={() => setParam("q", q.trim() || null)}
             placeholder="Search name or code (e.g. SOS-002)"
-            className="h-12 w-full border border-forest/25 bg-white/60 pr-4 pl-11 text-sm placeholder:text-charcoal/45 focus:border-gold focus:outline-none"
+            className="h-12 w-full border border-forest/25 bg-white/60 pr-4 pl-11 text-base sm:text-sm placeholder:text-charcoal/45 focus:border-gold focus:outline-none"
           />
         </label>
 
@@ -95,7 +96,7 @@ export function ShopBrowser() {
           <select
             value={sort}
             onChange={(e) => setParam("sort", e.target.value === "code" ? null : e.target.value)}
-            className="h-12 border border-forest/25 bg-white/60 px-3 text-sm focus:border-gold focus:outline-none"
+            className="h-12 border border-forest/25 bg-white/60 px-3 text-base sm:text-sm focus:border-gold focus:outline-none"
           >
             <option value="code">Product code</option>
             <option value="price-asc">Retail price: low to high</option>
@@ -104,7 +105,7 @@ export function ShopBrowser() {
         </label>
       </div>
 
-      <h2 className="sr-only">All candles</h2>
+      <h2 className="sr-only">Products</h2>
       <p className="mt-6 text-sm text-charcoal/70" aria-live="polite">
         Showing {list.length} of {products.length} designs
       </p>

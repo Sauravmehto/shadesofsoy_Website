@@ -12,8 +12,8 @@ import { ProductEnquiry } from "./ProductEnquiry";
 import { ProductImage } from "./ProductImage";
 
 /**
- * Standard product card plus a "Quick view" popup: photo, separate retail / bulk prices,
- * minimum quantity, add to cart and bulk enquiry — without leaving the page.
+ * Standard product card plus a "Quick view" popup: photo, price, add to cart and WhatsApp enquiry —
+ * without leaving the page.
  */
 export function QuickViewCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const [open, setOpen] = useState(false);

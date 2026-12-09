@@ -23,10 +23,14 @@ export interface Product {
   slug: string;
   name: string;
   category: CategoryId;
-  retail: Price;
-  bulk: Price | QuoteOnly;
-  /** Minimum quantity to qualify for the bulk price. */
-  moq: { qty: number; unit: Unit };
+  /** null => the client has not supplied a price yet ("Price coming soon"); such a product cannot be bought. */
+  retail: Price | null;
+  /**
+   * Catalogue bulk figures. Kept as reference data only: the website no longer shows bulk prices
+   * (client, Dec 2026 — bulk is quoted on WhatsApp through the Bulk Orders page).
+   */
+  bulk?: Price | QuoteOnly;
+  moq?: { qty: number; unit: Unit };
   customizable: boolean;
   /** Catalogue states "Price subject to change based on the designs". */
   priceVariesByDesign?: boolean;
@@ -39,6 +43,12 @@ export interface Product {
   instagramUrl?: string;
   /** Part of the "Festive Picks" collection (the product also stays in its own category). */
   festive?: boolean;
+  /** Shown but not purchasable ("Launching Soon"). */
+  launchingSoon?: boolean;
+  /** Wax-melt sub-categories (Skull / Ghost wax melts). */
+  group?: "skull" | "ghost";
 }
 
-export const isQuote = (b: Product["bulk"]): b is QuoteOnly => "quote" in b;
+/** Can be added to the cart / a gift box: it has a price and is not "Launching Soon". */
+export const isBuyable = (p: Product): p is Product & { retail: Price } => p.retail !== null && !p.launchingSoon;
+

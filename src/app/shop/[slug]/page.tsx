@@ -9,8 +9,6 @@ import { Accordion } from "@/components/ui/Accordion";
 import { site } from "@/config/site";
 import { categoryLabel } from "@/data/categories";
 import { getProduct, getRelated, products } from "@/data/products";
-import { formatQty } from "@/lib/format";
-import { isQuote } from "@/types/product";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const desc =
     p.description?.slice(0, 155) ??
-    `${p.name} (${p.code}) — handcrafted by Shades of Soy. View retail and bulk pricing.`;
+    `${p.name} (${p.code}) — handcrafted by Shades of Soy. View price and details.`;
   return {
     title: `${p.name} (${p.code})`,
     description: desc,
@@ -48,14 +46,18 @@ export default async function ProductPage({ params }: Props) {
     sku: p.code,
     brand: { "@type": "Brand", name: site.name },
     description: p.description ?? undefined,
-    image: p.images.map((i) => `${site.url}${i}`),
+    image: p.images.length ? p.images.map((i) => `${site.url}${i}`) : undefined,
     category: categoryLabel(p.category),
-    offers: {
-      "@type": "Offer",
-      price: p.retail.amount,
-      priceCurrency: site.currency.code,
-      url: `${site.url}/shop/${p.slug}`,
-    },
+    ...(p.retail && !p.launchingSoon
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: p.retail.amount,
+            priceCurrency: site.currency.code,
+            url: `${site.url}/shop/${p.slug}`,
+          },
+        }
+      : {}),
   };
 
   return (
@@ -66,7 +68,7 @@ export default async function ProductPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="text-xs tracking-wider text-charcoal/70">
             <Link href="/shop" className="hover:text-forest">Shop</Link>
             <span className="mx-2">/</span>
-            <Link href={`/shop?category=${p.category === "diya" ? "festive" : p.category}`} className="hover:text-forest">{categoryLabel(p.category)}</Link>
+            <Link href={`/shop?category=${p.category === "diya" ? "festive" : p.category === "wax-melt" && p.group ? `${p.group}-melt` : p.category}`} className="hover:text-forest">{categoryLabel(p.category)}</Link>
             <span className="mx-2">/</span>
             <span aria-current="page" className="text-forest">{p.name}</span>
           </nav>
@@ -117,8 +119,9 @@ export default async function ProductPage({ params }: Props) {
                     <ul className="list-disc space-y-1.5 pl-5">
                       <li>Product code: {p.code}</li>
                       <li>Category: {categoryLabel(p.category)}</li>
-                      <li>Bulk pricing from: {formatQty(p.moq.qty, p.moq.unit)}</li>
-                      {isQuote(p.bulk) && <li>Bulk price: quote on request</li>}
+                      <li>
+                        Bulk orders: <Link href="/bulk-gifting#enquiry" className="underline decoration-gold underline-offset-2">send a bulk enquiry</Link>
+                      </li>
                       {p.details?.map((d) => <li key={d}>{d}</li>)}
                     </ul>
                   ),

@@ -96,14 +96,14 @@ function NavDropdown({ item, active, pathname }: { item: NavItem; active: boolea
   );
 }
 
-function CartButton() {
+function CartButton({ className = "" }: { className?: string }) {
   const { count, openCart } = useCart();
   return (
     <button
       type="button"
       onClick={openCart}
       aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
-      className="relative grid h-11 w-11 place-items-center rounded-full text-gold-light transition-colors hover:bg-forest-deep hover:text-gold"
+      className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-full text-gold-light transition-colors hover:bg-forest-deep hover:text-gold ${className}`}
     >
       <ShoppingBag size={19} strokeWidth={1.6} aria-hidden />
       {count > 0 && (
@@ -143,11 +143,12 @@ export function Header() {
           : "border-gold/15 bg-forest"
       }`}
     >
-      <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
-        <Logo />
+      <div className="container-x flex h-[var(--header-h)] items-center gap-4 lg:gap-8">
+        <Logo className="shrink-0" />
 
-        <div className="flex flex-1 items-center justify-end gap-3 lg:justify-between lg:pl-12 xl:pl-16">
-          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-9">
+        {/* Nav sits in the middle with the same gap to the logo (left) and the cart icon (right). */}
+        <div className="flex flex-1 items-center gap-3 lg:gap-8">
+          <nav aria-label="Primary" className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-10">
             {site.nav.map((n) =>
               n.children ? (
                 <NavDropdown key={n.label} item={n} active={isActive(n)} pathname={pathname} />
@@ -164,7 +165,7 @@ export function Header() {
             )}
           </nav>
 
-          <CartButton />
+          <CartButton className="ml-auto lg:ml-0" />
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const inputCls =
-  "h-12 w-full border border-forest/25 bg-white/70 px-4 text-[0.95rem] text-charcoal placeholder:text-charcoal/40 focus:border-gold focus:outline-none aria-[invalid=true]:border-[#9b2c2c]";
+  "h-12 w-full border border-forest/25 bg-white/70 px-4 text-base text-charcoal sm:text-[0.95rem] placeholder:text-charcoal/40 focus:border-gold focus:outline-none aria-[invalid=true]:border-[#9b2c2c]";
 
 export function Field({
   label,
@@ -58,12 +58,19 @@ export function openWhatsApp(url: string) {
 
 /**
  * For a link that needs a moment to prepare (the order id): the tab is opened right away, during the
- * click, so pop-up blockers allow it, and pointed at WhatsApp once the link is ready.
+ * click, so pop-up blockers allow it, and pointed at WhatsApp once the link is ready. If the link cannot
+ * be prepared (the promise rejects) the empty tab is closed again and the error is passed on.
  */
 export async function openWhatsAppWhenReady(getUrl: Promise<string>) {
   const w = window.open("", "_blank");
   if (w) w.opener = null;
-  const url = await getUrl;
+  let url: string;
+  try {
+    url = await getUrl;
+  } catch (e) {
+    if (w && !w.closed) w.close();
+    throw e;
+  }
   if (w && !w.closed) w.location.href = url;
   else window.location.href = url;
   return url;

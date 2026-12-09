@@ -43,7 +43,7 @@ export const heroSlides: HeroSlide[] = [
   {
     // Slide 2 — Build Your Box (Custom Gifting).
     id: "build-your-box",
-    eyebrow: "Custom gifting",
+    eyebrow: "Custom Gifting",
     title: "Build Your Box.",
     text: "Choose your candles, add thoughtful extras and a gift message — we pack it all together in one box.",
     primary: { label: "Build Your Box", href: "/custom-orders#build" },
@@ -53,9 +53,9 @@ export const heroSlides: HeroSlide[] = [
   {
     // Slide 3 — Bulk & Corporate Orders.
     id: "bulk",
-    eyebrow: "Bulk & corporate orders",
+    eyebrow: "Bulk & Corporate Orders",
     title: "Gifting in quantity, handcrafted with care.",
-    text: "Candles for festivals, corporate gifting and events — with bulk prices and minimum quantities.",
+    text: "Candles for festivals, corporate gifting and events. Send us a bulk enquiry on WhatsApp and we will share the details.",
     primary: { label: "Explore Bulk Orders", href: "/bulk-gifting" },
     secondary: { label: "Send an enquiry", href: "/bulk-gifting#enquiry" },
     media: { type: "image", src: "/images/hero/bowls.jpg", alt: "Shades of Soy wooden bowl candles with wax roses", position: "50% 76%" },
@@ -63,7 +63,7 @@ export const heroSlides: HeroSlide[] = [
   {
     // Slide 4 — Featured Candle Collection: Surprise Jar, Festive Picks and Amber Jar photos.
     id: "featured",
-    eyebrow: "Featured candle collection",
+    eyebrow: "Featured Candle Collection",
     title: "Our favourite collections.",
     text: "The Surprise Jar, our Festive Picks and the Amber Jar candles — hand-poured with natural soy wax.",
     primary: { label: "Shop the collection", href: "/shop" },
@@ -79,9 +79,9 @@ export const heroSlides: HeroSlide[] = [
   {
     // Slide 5 — Find Your Candle.
     id: "find-your-candle",
-    eyebrow: "Find your candle",
+    eyebrow: "Find Your Candle",
     title: "Not sure where to start?",
-    text: "Answer two quick questions and we will suggest three candles that suit you.",
+    text: "Pick a style — Floral & Decorative, Classic Jar, Statement Bowl or Surprise Jar — and see the candles that suit it.",
     primary: { label: "Find Your Candle", href: "/shop/find-your-candle" },
     media: { type: "image", src: "/images/hero/daisy.jpg", alt: "Daisy Blossom candles in colourful jars" },
   },

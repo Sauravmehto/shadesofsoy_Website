@@ -2,7 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { products } from "@/data/products";
-import type { Product } from "@/types/product";
+import { isBuyable, type Price, type Product } from "@/types/product";
+
+/** Only products with a price that are not "Launching Soon" can be in the cart. */
+type BuyableProduct = Product & { retail: Price };
 
 /**
  * Retail-only shopping cart. Only product codes, quantities, the customize flag, gift-box grouping and
@@ -20,7 +23,7 @@ export interface CartItem {
 
 export interface CartLine extends CartItem {
   key: string;
-  product: Product;
+  product: BuyableProduct;
   lineTotal: number;
 }
 
@@ -41,7 +44,10 @@ const cleanNote = (s: unknown) =>
   typeof s === "string" ? s.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_NOTE) : "";
 export const lineKey = (i: Pick<CartItem, "code" | "customize" | "box">) =>
   `${i.code}:${i.customize ? 1 : 0}:${i.box ?? ""}`;
-const findProduct = (code: string) => products.find((p) => p.code === code);
+const findProduct = (code: string): BuyableProduct | undefined => {
+  const p = products.find((x) => x.code === code);
+  return p && isBuyable(p) ? p : undefined;
+};
 
 interface Stored {
   items: CartItem[];

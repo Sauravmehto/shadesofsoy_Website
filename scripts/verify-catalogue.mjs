@@ -32,13 +32,14 @@ let bad = 0;
 const fail = (m) => (console.error("FAIL", m), bad++);
 
 const blocks = src.split(/\n  \{\n    code:/).slice(1);
-if (blocks.length !== 19) fail(`expected 19 products, found ${blocks.length}`);
+if (blocks.length !== 24) fail(`expected 24 products, found ${blocks.length}`);
 
 for (const [code, retail, bulk, moq, custom] of expected) {
   const b = blocks.find((x) => x.trimStart().startsWith(`"${code}"`));
   if (!b) { fail(`${code} missing`); continue; }
   const num = (re) => Number(b.match(re)?.[1]);
   if (num(/retail: \{ amount: (\d+)/) !== retail) fail(`${code} retail`);
+  // Bulk figures are kept as reference data only (not displayed on the site).
   if (bulk === null ? !/bulk: \{ quote: true \}/.test(b) : num(/bulk: \{ amount: (\d+)/) !== bulk) fail(`${code} bulk`);
   if (num(/moq: \{ qty: (\d+)/) !== moq) fail(`${code} moq`);
   if (!new RegExp(`customizable: ${custom}`).test(b)) fail(`${code} customizable`);
@@ -47,5 +48,5 @@ for (const [code, retail, bulk, moq, custom] of expected) {
 const slugs = [...src.matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
 if (new Set(slugs).size !== slugs.length) fail("duplicate slugs");
 
-console.log(bad ? `\n${bad} problem(s)` : "OK — all 19 products match the catalogue.");
+console.log(bad ? `\n${bad} problem(s)` : "OK — all 19 catalogue products match; 24 products in total.");
 process.exit(bad ? 1 : 0);

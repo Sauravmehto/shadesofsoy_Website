@@ -1,68 +1,50 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Check, Minus, Plus, MessageCircle, ShoppingBag } from "lucide-react";
 import { site } from "@/config/site";
 import { useCart } from "@/lib/cart";
-import { formatQty } from "@/lib/format";
-import { buildProductMessage, waLink, type OrderType } from "@/lib/whatsapp";
-import { isQuote, type Product } from "@/types/product";
+import { unitLabel } from "@/lib/format";
+import { buildProductMessage, waLink } from "@/lib/whatsapp";
+import { isBuyable, type Product } from "@/types/product";
 
-/** Retail goes to the cart; bulk stays a WhatsApp enquiry with the minimum quantity enforced. */
+/** Retail only: add to cart, or ask on WhatsApp. Bulk orders are handled on the Bulk Orders page. */
 export function ProductEnquiry({ product, onAdded }: { product: Product; onAdded?: () => void }) {
   const { add, openCart } = useCart();
-  const quote = isQuote(product.bulk);
-  const [orderType, setOrderType] = useState<OrderType>("Retail");
   const [qty, setQty] = useState(1);
   const [custom, setCustom] = useState(false);
 
-  const bulk = orderType === "Bulk";
-  const min = bulk ? product.moq.qty : 1;
-  const effective = Math.max(qty, min);
-  const belowMoq = bulk && qty < product.moq.qty;
+  if (product.launchingSoon)
+    return (
+      <div className="space-y-3 border border-gold/40 bg-white/50 p-5 sm:p-6" data-testid="launching-soon-note">
+        <button type="button" disabled className="btn btn-forest w-full cursor-not-allowed opacity-60">
+          Launching Soon
+        </button>
+        <p className="text-center text-xs text-charcoal/70">This design is not available to order yet.</p>
+      </div>
+    );
 
-  const choose = (t: OrderType) => {
-    setOrderType(t);
-    setQty(t === "Bulk" ? product.moq.qty : 1);
-  };
+  const href = waLink(buildProductMessage(product, { quantity: qty, customization: custom }));
+  const unit = product.retail?.unit ?? "piece";
 
-  const href = waLink(
-    buildProductMessage(product, { quantity: effective, orderType, customization: custom }),
-  );
+  if (!isBuyable(product))
+    return (
+      <div className="space-y-3 border border-gold/40 bg-white/50 p-5 sm:p-6">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest w-full">
+          <MessageCircle size={16} aria-hidden /> Ask on WhatsApp
+        </a>
+        <p className="text-center text-xs text-charcoal/70">Price coming soon. Message us for details.</p>
+      </div>
+    );
 
   return (
     <div className="space-y-6 border border-gold/40 bg-white/50 p-5 sm:p-6">
-      <fieldset>
-        <legend className="eyebrow mb-3">Order type</legend>
-        <div className="grid grid-cols-2 gap-2" role="radiogroup">
-          {(["Retail", "Bulk"] as const).map((t) => (
-            <button
-              key={t}
-              role="radio"
-              aria-checked={orderType === t}
-              onClick={() => choose(t)}
-              className={`h-12 border text-[0.74rem] tracking-[0.2em] uppercase transition ${
-                orderType === t
-                  ? "border-forest bg-forest text-ivory"
-                  : "border-forest/25 hover:border-gold"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-        {bulk && quote && (
-          <p className="mt-3 text-sm text-charcoal/70">
-            Bulk pricing for this design depends on customization — we&apos;ll share a quote on WhatsApp.
-          </p>
-        )}
-      </fieldset>
-
       <div>
-        <p className="eyebrow mb-3" id="qty-l">Quantity ({product.retail.unit}s)</p>
+        <p className="eyebrow mb-3" id="qty-l">Quantity ({unitLabel(unit, 2)})</p>
         <div className="inline-flex h-12 items-stretch border border-forest/25" role="group" aria-labelledby="qty-l">
           <button
-            onClick={() => setQty(Math.max(min, qty - 1))}
+            onClick={() => setQty(Math.max(1, qty - 1))}
             className="grid w-12 place-items-center hover:bg-forest/10"
             aria-label="Decrease quantity"
           >
@@ -72,19 +54,13 @@ export function ProductEnquiry({ product, onAdded }: { product: Product; onAdded
             inputMode="numeric"
             value={qty}
             onChange={(e) => setQty(Math.max(1, parseInt(e.target.value.replace(/\D/g, "") || "1", 10)))}
-            onBlur={() => setQty(effective)}
             aria-label="Quantity"
-            className="w-16 border-x border-forest/25 bg-transparent text-center focus:outline-none"
+            className="w-16 border-x border-forest/25 bg-transparent text-center text-base focus:outline-none"
           />
           <button onClick={() => setQty(qty + 1)} className="grid w-12 place-items-center hover:bg-forest/10" aria-label="Increase quantity">
             <Plus size={16} />
           </button>
         </div>
-        {belowMoq && (
-          <p className="mt-2 text-sm text-[#8a4b0f]" role="status">
-            Bulk pricing starts at {formatQty(product.moq.qty, product.moq.unit)}.
-          </p>
-        )}
       </div>
 
       {product.customizable ? (
@@ -99,37 +75,27 @@ export function ProductEnquiry({ product, onAdded }: { product: Product; onAdded
         <p className="text-sm text-charcoal/65">Customization is not available for this product.</p>
       )}
 
-      {bulk ? (
-        <>
-          <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-gold w-full">
-            <MessageCircle size={16} aria-hidden /> Send bulk enquiry on WhatsApp
-          </a>
-          <p className="text-center text-xs text-charcoal/70">
-            Opens WhatsApp with your bulk enquiry for {formatQty(effective, product.retail.unit)} pre-filled.
-          </p>
-        </>
-      ) : (
-        <>
-          <button
-            type="button"
-            onClick={() => {
-              add(product.code, effective, custom);
-              onAdded?.();
-              openCart();
-            }}
-            className="btn btn-forest w-full"
-          >
-            <ShoppingBag size={16} aria-hidden /> Add to cart
-          </button>
-          <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest w-full">
-            <MessageCircle size={16} aria-hidden /> Ask on WhatsApp
-          </a>
-          <p className="text-center text-xs text-charcoal/70">
-            Price {site.deliveryChargeNote}. Delivery: {site.delivery.toLowerCase()}.
-            {custom && " We'll confirm your customization (and any price change) there too."}
-          </p>
-        </>
-      )}
+      <button
+        type="button"
+        onClick={() => {
+          add(product.code, qty, custom);
+          onAdded?.();
+          openCart();
+        }}
+        className="btn btn-forest w-full"
+      >
+        <ShoppingBag size={16} aria-hidden /> Add to cart
+      </button>
+      <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest w-full">
+        <MessageCircle size={16} aria-hidden /> Ask on WhatsApp
+      </a>
+      <p className="text-center text-xs text-charcoal/70">
+        Price {site.deliveryChargeNote}. Delivery: {site.delivery.toLowerCase()}.
+        {custom && " We'll confirm your customization (and any price change) there too."}
+      </p>
+      <p className="text-center text-xs text-charcoal/70">
+        Ordering in quantity? <Link href="/bulk-gifting#enquiry" className="font-semibold text-forest underline underline-offset-2">Send a bulk enquiry</Link>.
+      </p>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const why = [
   { t: "Handcrafted, hand-poured", d: "Every candle is made by hand with care." },
-  { t: "Bulk pricing on every design", d: "Clear minimum quantities and bulk prices on each product page." },
+  { t: "Pricing made for you", d: "Send a bulk enquiry and we share the details and pricing on WhatsApp." },
   { t: "Customizable designs", d: "Colours and designs can be tailored on selected products." },
 ];
 

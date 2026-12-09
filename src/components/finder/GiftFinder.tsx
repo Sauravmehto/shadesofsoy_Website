@@ -5,10 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { QuickViewCard } from "@/components/product/QuickViewCard";
-import { getProduct } from "@/data/products";
+import { candleGroups, productsInGroup, type CandleGroupId } from "@/data/categories";
 
 type Who = "home" | "gift" | "bulk";
-type Style = "floral" | "jar" | "bowl" | "surprise";
+type Style = Exclude<CandleGroupId, "festive">;
 
 const whoOptions: { id: Who; label: string; hint: string }[] = [
   { id: "home", label: "For my home", hint: "A little warmth for your own space" },
@@ -16,23 +16,8 @@ const whoOptions: { id: Who; label: string; hint: string }[] = [
   { id: "bulk", label: "Bulk or corporate gifting", hint: "Festive, events and teams" },
 ];
 
-const styleOptions: { id: Style; label: string; hint: string }[] = [
-  { id: "floral", label: "Floral & decorative", hint: "Blooms and botanical details" },
-  { id: "jar", label: "Classic jar", hint: "Hand-poured soy wax in amber jars" },
-  { id: "bowl", label: "Statement bowl", hint: "Wooden, golden and glass bowls" },
-  { id: "surprise", label: "Surprise me", hint: "A little mix to explore" },
-];
-
-/**
- * Matching rules use only catalogue facts (category + descriptions).
- * Floral: urli / glass garden are described as floral; daisy blossom is a floral jar.
- */
-const picks: Record<Style, string[]> = {
-  floral: ["daisy-blossom-jar", "golden-urli-bowl-candle", "the-glass-garden-bowl-candle"],
-  jar: ["lavender-wellness-amber-jar", "coffee-at-its-best-amber-jar", "ocean-mist-amber-jar"],
-  bowl: ["the-wooden-bowl-candle", "golden-urli-bowl-candle", "heart-garden-wooden-candle"],
-  surprise: ["surprise-jar", "daisy-blossom-jar", "lavender-wellness-amber-jar"],
-};
+/** The four Find Your Candle categories (client, Dec 2026). Each shows every candle in that category. */
+const styleOptions = candleGroups.filter((g): g is (typeof candleGroups)[number] & { id: Style } => g.id !== "festive");
 
 const slide = {
   initial: { opacity: 0, x: 24 },
@@ -47,7 +32,10 @@ export function GiftFinder() {
 
   const step = !who ? 0 : !style ? 1 : 2;
   const results = useMemo(
-    () => (style ? picks[style].map((s) => getProduct(s)).filter((p) => !!p) : []),
+    () => {
+      const g = styleOptions.find((o) => o.id === style);
+      return g ? productsInGroup(g) : [];
+    },
     [style],
   );
   const reset = () => {
@@ -139,7 +127,7 @@ export function GiftFinder() {
                   <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-ivory/85">
                     {who === "bulk" && (
                       <>
-                        <span>Bulk prices apply from the minimum quantity shown on each candle.</span>
+                        <span>Buying in quantity? Tell us what you need and we will quote on WhatsApp.</span>
                         <Link href="/bulk-gifting#enquiry" className="btn btn-gold">Send a bulk enquiry</Link>
                       </>
                     )}

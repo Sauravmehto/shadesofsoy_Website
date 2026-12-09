@@ -1,8 +1,6 @@
 import { site } from "@/config/site";
 import { formatAmount, formatQty } from "@/lib/format";
-import { isQuote, type Product } from "@/types/product";
-
-export type OrderType = "Retail" | "Bulk";
+import type { Price, Product } from "@/types/product";
 
 /** Standard WhatsApp click-to-chat URL with the message URL-encoded. */
 export const waLink = (text?: string) =>
@@ -11,19 +9,12 @@ export const waLink = (text?: string) =>
 export const generalEnquiry = () =>
   waLink("Hello Shades of Soy!\n\nI would like to know more about your candles.");
 
-export function buildProductMessage(
-  product: Product,
-  opts: { quantity: number; orderType: OrderType; customization?: boolean },
-) {
+export function buildProductMessage(product: Product, opts: { quantity: number; customization?: boolean }) {
   const customization = product.customizable
     ? opts.customization
       ? "Yes"
       : "No"
     : "Not available for this product";
-  const note =
-    opts.orderType === "Bulk" && isQuote(product.bulk)
-      ? "\nI would like a bulk quote."
-      : "";
   return [
     "Hello Shades of Soy!",
     "",
@@ -31,28 +22,18 @@ export function buildProductMessage(
     "",
     `Product: ${product.name}`,
     `Product Code: ${product.code}`,
-    `Quantity: ${formatQty(opts.quantity, product.retail.unit)}`,
-    `Order Type: ${opts.orderType}`,
+    `Quantity: ${formatQty(opts.quantity, product.retail?.unit ?? "piece")}`,
     `Customization: ${customization}`,
-    note,
     "",
     "Please share more details and confirm availability.",
-  ]
-    .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
-    .join("\n");
+  ].join("\n");
 }
 
-/** Quick enquiry from a card: 1 retail unit, or MOQ when bulk. */
+/** Quick enquiry from a card: 1 unit. */
 export const productQuickLink = (product: Product) =>
-  waLink(
-    buildProductMessage(product, {
-      quantity: 1,
-      orderType: "Retail",
-      customization: false,
-    }),
-  );
+  waLink(buildProductMessage(product, { quantity: 1, customization: false }));
 
-type OrderLine = { product: Product; qty: number; customize: boolean; lineTotal: number; box?: string };
+type OrderLine = { product: Product & { retail: Price }; qty: number; customize: boolean; lineTotal: number; box?: string };
 
 /**
  * Retail cart order, sent to the owner on WhatsApp. Delivery and payment are agreed in the chat.
@@ -119,4 +100,40 @@ export function buildFormMessage(
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
   return `Hello Shades of Soy!\n\n${title}\n\n${body}\n\n${footer}`;
+}
+
+/** Bulk enquiry from the Bulk Orders form — the only place bulk enquiries start. Uses the configured WhatsApp number. */
+export function buildBulkMessage(v: {
+  fullName: string;
+  whatsapp: string;
+  requirement: string;
+  quantity: number | string;
+  notes?: string;
+  company?: string;
+  email?: string;
+  occasion?: string;
+  city?: string;
+}) {
+  const extra = [
+    v.company ? `Company: ${v.company}` : "",
+    v.email ? `Email: ${v.email}` : "",
+    v.occasion ? `Occasion: ${v.occasion}` : "",
+    v.city ? `Delivery city: ${v.city}` : "",
+  ].filter(Boolean);
+  return [
+    "Hello Shades of Soy,",
+    "",
+    "I am interested in placing a bulk order.",
+    "",
+    `Name: ${v.fullName}`,
+    `Phone: ${v.whatsapp}`,
+    `Product/Category: ${v.requirement}`,
+    `Required Quantity: ${v.quantity}`,
+    `Additional Requirements: ${v.notes?.trim() || "-"}`,
+    ...(extra.length ? ["", ...extra] : []),
+    "",
+    "Please share the details and pricing.",
+    "",
+    "Thank you.",
+  ].join("\n");
 }

@@ -2,7 +2,7 @@
 
 Candle and gifting brand site built to the Final Website Design Brief. Next.js 15 (App Router) · TypeScript · Tailwind v4 · Framer Motion · React Hook Form + Zod. No backend, database or payment gateway.
 
-**Ordering (hybrid):** retail pieces and Create-Your-Own gift boxes (one or more candles plus add-ons) go into a cart and the order is sent on WhatsApp with an order id (`SOS-WA-2026-001`, `-002` …). Prices are shown "+ delivery charges"; delivery, payment and gift-box packaging are agreed on WhatsApp. Bulk orders and custom requests are WhatsApp enquiries.
+**Ordering (hybrid):** retail pieces and Create-Your-Own gift boxes (one or more candles plus add-ons) go into a cart and the order is sent on WhatsApp with an order id (`SOS-WA-2026-00001`, `-00002` …). Prices are shown "+ delivery charges"; delivery, payment and gift-box packaging are agreed on WhatsApp. **Bulk prices are not shown anywhere**: bulk orders start only from the Bulk Orders page and are quoted on WhatsApp. Products with no price yet (`retail: null`) or marked `launchingSoon` cannot be bought. See `PENDING-CONTENT.md`.
 
 ```bash
 pnpm install
@@ -23,7 +23,7 @@ Requires Node 20.9+ (`.nvmrc` says 22) and pnpm 9.
 
 ## Order ids
 
-`POST /api/order-id` (`src/app/api/order-id/route.ts`) hands out the next id. The counter is stored in **Netlify Blobs** (built in, no keys), updated with a conditional write so two orders never share a number, and restarts at 001 each year (India time). It only works on Netlify: locally, or if the counter is unreachable, the order still goes through with a fallback id like `SOS-WA-2026-X7K2`. To reset or inspect the counter: Netlify dashboard → Blobs → store `orders`.
+`POST /api/order-id` (`src/app/api/order-id/route.ts`) hands out the next id. The counter is stored in **Netlify Blobs** (built in, no keys), updated with a conditional write so two orders never share a number, and restarts at 00001 each year (India time). It only works on Netlify: locally, or if the counter is unreachable, the order still goes through but with **no order number** (the message and the screen say it will be confirmed on WhatsApp) — a random id is never shown. To reset or inspect the counter: Netlify dashboard → Blobs → store `orders`.
 
 ## Colours on every device
 
@@ -40,7 +40,7 @@ The site is light-colour only (`color-scheme: only light`) so phone "dark mode f
 | Make It Yours colours | `src/data/customization.ts` | Curated set only |
 | Gift box candles and add-ons | `src/data/giftBox.ts` | Product codes only; prices come from `products.ts` |
 | Products and prices | `src/data/products.ts` | Single source of truth; `festive: true` = Festive Picks |
-| Shop categories and their placement rules | `src/data/categories.ts` | Jar = amber jars only; Decorative = all candles but amber jars; Custom Gifting = all candles; Festive = diya, urli, wooden bowl; Other = Launching Soon |
+| Shop categories and their placement rules | `src/data/categories.ts` | Jar = amber jars + grid jar; Decorative and Custom Gifting = the same 11 designs (no jars, no diyas); Festive = diya, urli, heart bowl + 3 Christmas (launching soon); Other = Floating Peony, Floating Snowflake, Pillar Candle; Wax Melts incl. Skull and Ghost. Find Your Candle / Build Your Box groups are in `candleGroups` |
 | Phone, WhatsApp, currency, Instagram, email, menu, working hours, delivery time | `src/config/site.ts` | |
 
 ## Where things live

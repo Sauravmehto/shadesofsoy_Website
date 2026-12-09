@@ -159,14 +159,14 @@ export function HeroSlider() {
                 aria-label={`${idx + 1} of ${n}`}
                 aria-hidden={!active}
                 inert={!active}
-                className={`flex flex-col transition-opacity duration-700 [grid-area:1/1] lg:grid lg:h-[clamp(500px,calc(100svh-200px),660px)] lg:grid-cols-[34%_66%] ${
+                className={`flex flex-col transition-opacity duration-700 [grid-area:1/1] lg:grid lg:h-[clamp(500px,calc(100svh-200px),660px)] lg:grid-cols-[40%_60%] ${
                   active ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
               >
-                <div className="relative order-2 flex flex-1 flex-col justify-center px-6 py-10 sm:px-10 lg:order-1 lg:pr-10 lg:pl-20">
+                <div className="relative order-2 flex flex-1 flex-col justify-center px-6 py-10 sm:px-10 lg:order-1 lg:pr-8 lg:pl-12 xl:pl-20">
                   <div className={active ? "fade-up" : ""}>
-                    <p className="eyebrow">{s.eyebrow}</p>
-                    <Title className="mt-4 font-heading text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.05] font-light text-ivory">
+                    <p className="eyebrow eyebrow-lg">{s.eyebrow}</p>
+                    <Title className="mt-4 font-heading text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.05] font-normal text-ivory">
                       {s.title}
                     </Title>
                     <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/85">{s.text}</p>

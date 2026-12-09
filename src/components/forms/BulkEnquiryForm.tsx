@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MessageCircle } from "lucide-react";
 import { bulkSchema, type BulkValues } from "@/lib/schemas";
-import { buildFormMessage, waLink } from "@/lib/whatsapp";
+import { buildBulkMessage, waLink } from "@/lib/whatsapp";
 import { Field, FormSuccess, inputCls, openWhatsApp } from "./Field";
 
 export function BulkEnquiryForm() {
@@ -18,21 +18,7 @@ export function BulkEnquiryForm() {
   } = useForm({ resolver: zodResolver(bulkSchema) });
 
   const onSubmit = (v: BulkValues) => {
-    openWhatsApp(
-      waLink(
-        buildFormMessage("I would like to make a bulk / corporate gifting enquiry:", [
-          ["Name", v.fullName],
-          ["Company", v.company],
-          ["Email", v.email],
-          ["WhatsApp", v.whatsapp],
-          ["Requirement", v.requirement],
-          ["Quantity", v.quantity],
-          ["Occasion", v.occasion],
-          ["Delivery city", v.city],
-          ["Notes", v.notes],
-        ]),
-      ),
-    );
+    openWhatsApp(waLink(buildBulkMessage(v)));
     setSent(true);
   };
 
@@ -57,7 +43,7 @@ export function BulkEnquiryForm() {
       <Field label="WhatsApp number" required error={errors.whatsapp?.message}>
         <input type="tel" inputMode="tel" {...register("whatsapp")} autoComplete="tel" className={inputCls} aria-invalid={!!errors.whatsapp} />
       </Field>
-      <Field label="Product or gifting requirement" required error={errors.requirement?.message} className="sm:col-span-2">
+      <Field label="Product / category" required error={errors.requirement?.message} className="sm:col-span-2">
         <input {...register("requirement")} placeholder="e.g. Golden Urli Bowl Candles as festive hampers" className={inputCls} aria-invalid={!!errors.requirement} />
       </Field>
       <Field label="Quantity" required error={errors.quantity?.message}>

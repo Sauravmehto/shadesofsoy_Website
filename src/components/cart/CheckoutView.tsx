@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MessageCircle, ShoppingBag } from "lucide-react";
@@ -9,7 +9,7 @@ import { Field, inputCls, openWhatsAppWhenReady } from "@/components/forms/Field
 import { site } from "@/config/site";
 import { useCart } from "@/lib/cart";
 import { formatAmount } from "@/lib/format";
-import { requestOrderId } from "@/lib/orderId";
+import { newOrderKey, requestOrderId } from "@/lib/orderId";
 import { orderSchema, type OrderValues } from "@/lib/schemas";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { CartLines } from "./CartLines";
@@ -18,6 +18,9 @@ export function CheckoutView() {
   const { ready, lines, boxes, subtotal, clear } = useCart();
   const [sent, setSent] = useState<{ url: string; id: string } | null>(null);
   const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState(false);
+  // One key per order: a retry after a failure reuses it, so it can never use up a second order number.
+  const orderKey = useRef<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -38,12 +41,21 @@ export function CheckoutView() {
   const place = async (v: OrderValues) => {
     if (placing) return;
     setPlacing(true);
+    setError(false);
     const notes = Object.fromEntries(boxes.map((b) => [b.id, b.note]));
     // Re-sending the same order (e.g. "Open WhatsApp again") keeps its id.
-    const idPromise = sent ? Promise.resolve(sent.id) : requestOrderId();
+    orderKey.current ??= newOrderKey();
+    const key = orderKey.current;
+    const messageUrl: Promise<{ url: string; id: string }> = (sent?.id ? Promise.resolve(sent.id) : requestOrderId(key)).then((id) => {
+      // No order number => nothing is sent and the order is NOT shown as placed.
+      if (!id) throw new Error("no-order-id");
+      return { id, url: waLink(buildOrderMessage(lines, subtotal, v, notes, id)) };
+    });
     try {
-      const url = await openWhatsAppWhenReady(idPromise.then((id) => waLink(buildOrderMessage(lines, subtotal, v, notes, id))));
-      setSent({ url, id: await idPromise });
+      const url = await openWhatsAppWhenReady(messageUrl.then((m) => m.url));
+      setSent({ url, id: (await messageUrl).id });
+    } catch {
+      setError(true);
     } finally {
       setPlacing(false);
     }
@@ -77,6 +89,16 @@ export function CheckoutView() {
       <section aria-labelledby="details-h" className="border border-gold/60 bg-champagne/40 p-5 sm:p-7">
         <h2 id="details-h" className="h2 !text-[2rem] text-forest">Delivery details</h2>
 
+        {error && !sent && (
+          <div role="alert" className="mt-5 border border-[#9b2c2c]/50 bg-ivory p-4 text-sm leading-relaxed" data-testid="order-error">
+            <p className="font-heading text-xl text-[#9b2c2c]">We could not place your order just now</p>
+            <p className="mt-1">
+              We could not get an order number, so nothing was sent and your cart is unchanged. Please check your connection and try
+              again — retrying will not create a duplicate order.
+            </p>
+          </div>
+        )}
+
         {sent && (
           <div role="status" className="mt-5 border border-forest/30 bg-ivory p-4 text-sm leading-relaxed">
             <p className="font-heading text-xl text-forest">Almost done!</p>
@@ -94,6 +116,7 @@ export function CheckoutView() {
                 onClick={() => {
                   clear();
                   setSent(null);
+                  orderKey.current = null;
                 }}
                 className="btn btn-forest !min-h-[40px]"
               >
@@ -124,7 +147,7 @@ export function CheckoutView() {
           </Field>
           <div className="sm:col-span-2">
             <button type="submit" disabled={placing} className="btn btn-forest w-full disabled:opacity-60">
-              <MessageCircle size={16} aria-hidden /> {placing ? "Preparing your order…" : "Place order on WhatsApp"}
+              <MessageCircle size={16} aria-hidden /> {placing ? "Preparing your order…" : error && !sent ? "Try again" : "Place order on WhatsApp"}
             </button>
             <p className="mt-3 text-center text-xs text-charcoal/75">
               Your details are only added to your WhatsApp message. This website does not store them.

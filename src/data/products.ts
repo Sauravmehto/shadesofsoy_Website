@@ -177,8 +177,9 @@ export const products: Product[] = [
     bulk: { amount: 600, unit: "piece" },
     moq: { qty: 10, unit: "piece" },
     customizable: true,
+    festive: true,
     description: null,
-    images: ["/images/products/sos-012.jpg"],
+    images: ["/images/products/sos-012-roses.jpg", "/images/products/sos-012.jpg"],
   },
   {
     code: "SOS-013",
@@ -197,8 +198,8 @@ export const products: Product[] = [
     code: "SOS-014",
     slug: "grid-glass-jar",
     name: "Grid Glass Jar",
-    // Client, 1 Dec 2026: Jar Candles = amber jar candles only; all other candles are Decorative.
-    category: "decorative",
+    // Client, Dec 2026: Grid Jar belongs with the jar candles (Classic Jar).
+    category: "jar",
     retail: { amount: 1050, unit: "piece" },
     bulk: { amount: 420, unit: "piece" },
     moq: { qty: 10, unit: "piece" },
@@ -210,8 +211,8 @@ export const products: Product[] = [
     code: "SOS-015",
     slug: "the-floating-peony",
     name: "The Floating Peony",
-    // Client, 1 Dec 2026: "Other Candles" is Launching Soon; these stay on sale under Decorative.
-    category: "decorative",
+    // Client, Dec 2026: Other Candles = Floating Peony, Floating Snowflake and Pillar Candle.
+    category: "other",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
@@ -223,8 +224,8 @@ export const products: Product[] = [
     code: "SOS-016",
     slug: "the-floating-snowflake",
     name: "The Floating Snowflake",
-    // Client, 1 Dec 2026: "Other Candles" is Launching Soon; these stay on sale under Decorative.
-    category: "decorative",
+    // Client, Dec 2026: Other Candles = Floating Peony, Floating Snowflake and Pillar Candle.
+    category: "other",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
@@ -236,8 +237,8 @@ export const products: Product[] = [
     code: "SOS-017",
     slug: "pillar-candle",
     name: "Pillar Candle",
-    // Client, 1 Dec 2026: "Other Candles" is Launching Soon; these stay on sale under Decorative.
-    category: "decorative",
+    // Client, Dec 2026: Other Candles = Floating Peony, Floating Snowflake and Pillar Candle.
+    category: "other",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
@@ -270,8 +271,68 @@ export const products: Product[] = [
     description: null,
     images: [],
   },
+  // ---- Added Dec 2026 (client feedback). Prices, photos and descriptions are still pending from the client. ----
+  {
+    code: "SOS-020",
+    slug: "the-christmas-boat",
+    name: "The Christmas Boat",
+    category: "diya",
+    retail: null,
+    festive: true,
+    launchingSoon: true,
+    customizable: false,
+    description: null,
+    images: [],
+  },
+  {
+    code: "SOS-021",
+    slug: "the-christmas-bowl",
+    name: "The Christmas Bowl",
+    category: "diya",
+    retail: null,
+    festive: true,
+    launchingSoon: true,
+    customizable: false,
+    description: null,
+    images: [],
+  },
+  {
+    code: "SOS-022",
+    slug: "christmas-tree-candle",
+    name: "Christmas Tree Candle",
+    category: "diya",
+    retail: null,
+    festive: true,
+    launchingSoon: true,
+    customizable: false,
+    description: null,
+    images: [],
+  },
+  {
+    code: "SOS-023",
+    slug: "skull-wax-melts",
+    name: "Skull Wax Melts",
+    category: "wax-melt",
+    group: "skull",
+    retail: null,
+    customizable: false,
+    description: null,
+    images: [],
+  },
+  {
+    code: "SOS-024",
+    slug: "ghost-wax-melts",
+    name: "Ghost Wax Melts",
+    category: "wax-melt",
+    group: "ghost",
+    retail: null,
+    customizable: false,
+    description: null,
+    images: [],
+  },
 ];
 
+export const getProductByCode = (code: string) => products.find((p) => p.code === code);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const getRelated = (p: Product, n = 4) =>
   products.filter((x) => x.category === p.category && x.code !== p.code).slice(0, n);

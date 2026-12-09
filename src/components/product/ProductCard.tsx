@@ -3,6 +3,7 @@ import { MessageCircle } from "lucide-react";
 import { categoryLabel } from "@/data/categories";
 import { productQuickLink } from "@/lib/whatsapp";
 import type { Product } from "@/types/product";
+import { isBuyable } from "@/types/product";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { PriceBlock } from "./PriceBlock";
 import { ProductImage } from "./ProductImage";
@@ -15,6 +16,11 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         <div style={{ viewTransitionName: `p-${product.code}` }}>
           <ProductImage product={product} priority={priority} />
         </div>
+        {product.launchingSoon && (
+          <span className="absolute top-3 right-3 bg-gold px-2.5 py-1 text-[0.58rem] tracking-[0.22em] text-forest-deep uppercase" data-testid="launching-soon-badge">
+            Launching Soon
+          </span>
+        )}
         {product.customizable && (
           <span className="absolute top-3 left-3 bg-forest px-2.5 py-1 text-[0.58rem] tracking-[0.22em] text-gold-light uppercase">
             Customizable
@@ -33,11 +39,18 @@ export function ProductCard({ product, priority = false }: { product: Product; p
 
         <div className="mt-auto">
           <PriceBlock product={product} compact />
-          <AddToCartButton product={product} className="mt-4 w-full" />
+          {isBuyable(product) ? (
+            <AddToCartButton product={product} className="mt-4 w-full" />
+          ) : (
+            <button type="button" disabled className="btn btn-forest mt-4 w-full cursor-not-allowed !px-3 !text-[0.66rem] opacity-60">
+              {product.launchingSoon ? "Launching Soon" : "Price coming soon"}
+            </button>
+          )}
           <div className="mt-2 flex gap-2">
             <Link href={`/shop/${product.slug}`} className="btn btn-outline-forest flex-1 !px-3 !text-[0.66rem]">
               View
             </Link>
+            {!product.launchingSoon && (
             <a
               href={productQuickLink(product)}
               target="_blank"
@@ -48,6 +61,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             >
               <MessageCircle size={17} aria-hidden />
             </a>
+            )}
           </div>
         </div>
       </div>
