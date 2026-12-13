@@ -15,8 +15,9 @@ export function CategoryTiles() {
         </Reveal>
         <Stagger className="mt-12 flex flex-wrap justify-center gap-x-3 gap-y-8 sm:gap-x-5">
           {shopCategories.map((c) => {
-            const count = c.match ? products.filter(c.match).length : 0;
-            const sub = c.soon
+            const items = c.match ? products.filter(c.match) : [];
+            const count = items.length;
+            const sub = c.soon || (count > 0 && items.every((p) => p.launchingSoon))
               ? "Launching soon"
               : c.match
                 ? `${count} ${count === 1 ? "design" : "designs"}`

@@ -70,7 +70,7 @@ export const heroSlides: HeroSlide[] = [
     media: {
       type: "collage",
       items: [
-        { src: "/images/hero/surprise.jpg", alt: "Surprise Jar candle with yellow and white wax flowers", label: "Surprise Jar Collection", href: "/shop/surprise-jar", position: "50% 46%" },
+        { src: "/images/hero/surprise-jar.jpg", alt: "Surprise Jar candle in green, ivory and red wax", label: "Surprise Jar Collection", href: "/shop/surprise-jar", position: "50% 46%" },
         { src: "/images/hero/urli.jpg", alt: "Golden Urli bowl candles with pink lotus flowers", label: "Festive Picks", href: "/shop?category=festive", position: "50% 88%" },
         { src: "/images/hero/lavender.jpg", alt: "Lavender Wellness amber jar candle", label: "Amber Jar Collection", href: "/shop?category=jar", position: "50% 51%" },
       ],

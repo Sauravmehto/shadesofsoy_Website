@@ -36,48 +36,59 @@ const DECORATIVE_CODES = [
   "SOS-019", // Mini Bubble
 ];
 
-/** Festive Picks: diyas, metal urli, heart wooden bowl and the three Christmas designs (launching soon). */
-const FESTIVE_CODES = ["SOS-018", "SOS-002", "SOS-012", "SOS-020", "SOS-021", "SOS-022"];
+/** Festive Picks: diyas, metal urli, heart wooden bowl, Halloween Hamper and the three Christmas designs (launching soon). */
+const FESTIVE_CODES = ["SOS-018", "SOS-002", "SOS-012", "SOS-027", "SOS-020", "SOS-021", "SOS-022"];
+
+/** Jar Candles: amber jars, grid jar and the Pichwai jar (launching soon). */
+const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-014", "SOS-025"];
+
+/** Other Candles: Peony, Snowflake, Pillar, Rose Bud and Mini Bubble. */
+const OTHER_CODES = ["SOS-015", "SOS-016", "SOS-017", "SOS-026", "SOS-019"];
 
 const inList = (codes: string[]) => (p: Product) => codes.includes(p.code);
 
 export const isDecorativeOrCustom = inList(DECORATIVE_CODES);
 export const isFestivePick = inList(FESTIVE_CODES);
 
-/**
- * The four "Find Your Candle" styles, plus Festive Picks (used by Build Your Box).
- * Used by the Find Your Candle quiz and by the Build Your Box "Choose Your Candle" step.
- */
-export type CandleGroupId = "floral" | "jar" | "bowl" | "surprise" | "festive";
-
 export interface CandleGroup {
-  id: CandleGroupId;
+  id: string;
   label: string;
   hint: string;
   codes: string[];
 }
 
-export const candleGroups: CandleGroup[] = [
+/** The four styles of the Find Your Candle quiz. */
+export const finderGroups: CandleGroup[] = [
   {
     id: "floral",
     label: "Floral & Decorative",
-    hint: "Blooms, floating candles and botanical details",
-    codes: ["SOS-009", "SOS-015", "SOS-016", "SOS-019", "SOS-013", "SOS-017"],
+    hint: "Every decorative design: blooms, bowls, floating and sculpted candles",
+    codes: DECORATIVE_CODES,
   },
   {
     id: "jar",
     label: "Classic Jar",
-    hint: "Amber jar and grid jar candles",
-    codes: ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-014"],
+    hint: "Amber, grid and Pichwai jar candles",
+    codes: JAR_CODES,
   },
   {
     id: "bowl",
     label: "Statement Bowl",
-    hint: "Glass garden, wooden and heart bowls",
-    codes: ["SOS-003", "SOS-001", "SOS-012"],
+    hint: "Glass garden, wooden and heart bowls, and the Christmas Boat",
+    codes: ["SOS-003", "SOS-001", "SOS-012", "SOS-020"],
   },
   { id: "surprise", label: "Surprise Jar", hint: "A one-of-a-kind candle every time", codes: ["SOS-008"] },
-  { id: "festive", label: "Festive Picks", hint: "Diyas, urli, heart bowl and Christmas designs", codes: FESTIVE_CODES },
+];
+
+/**
+ * Build Your Box, step 1: the shop's main candle categories. Decorative and Custom Gifting hold the same
+ * designs, so they are one choice here. Wax melts are offered as add-ons (data/giftBox.ts).
+ */
+export const boxGroups: CandleGroup[] = [
+  { id: "jar", label: "Jar Candles", hint: "Amber, grid and Pichwai jars", codes: JAR_CODES },
+  { id: "decorative", label: "Decorative & Custom Gifting", hint: "Florals, bowls and sculpted candles", codes: DECORATIVE_CODES },
+  { id: "festive", label: "Festive Picks", hint: "Diyas, urli, heart bowl, Halloween and Christmas", codes: FESTIVE_CODES },
+  { id: "other", label: "Other Candles", hint: "Peony, snowflake, pillar, rose bud and mini bubble", codes: OTHER_CODES },
 ];
 
 export const productsInGroup = (g: CandleGroup): Product[] =>
@@ -112,11 +123,11 @@ export const shopCategories: ShopCategory[] = [
   {
     id: "jar",
     label: "Jar Candles",
-    blurb: "Amber jars and grid jars, hand-poured in soy wax.",
+    blurb: "Amber, grid and Pichwai jars, hand-poured in soy wax.",
     href: "/shop?category=jar",
     icon: "jar",
     image: "/images/products/sos-007.jpg",
-    match: (p) => p.category === "jar",
+    match: inList(JAR_CODES),
   },
   {
     id: "decorative",
@@ -133,13 +144,13 @@ export const shopCategories: ShopCategory[] = [
     blurb: "Every candle, made around your occasion.",
     href: "/shop?category=custom",
     icon: "custom",
-    image: "/images/products/sos-012-roses.jpg",
+    image: "/images/products/sos-012-ivory.jpg",
     match: isDecorativeOrCustom,
   },
   {
     id: "festive",
     label: "Festive Picks",
-    blurb: "Diyas, metal urli, heart bowl and Christmas designs.",
+    blurb: "Diyas, metal urli, heart bowl, Halloween and Christmas designs.",
     href: "/shop?category=festive",
     icon: "diya",
     image: "/images/products/sos-002.jpg",
@@ -148,10 +159,11 @@ export const shopCategories: ShopCategory[] = [
   {
     id: "other",
     label: "Other Candles",
-    blurb: "Floating Peony, Floating Snowflake and Pillar Candle.",
+    blurb: "Peony, Snowflake, Pillar, Rose Bud and Mini Bubble.",
     href: "/shop?category=other",
     icon: "other",
-    match: (p) => p.category === "other",
+    image: "/images/products/sos-015-peony.jpg",
+    match: inList(OTHER_CODES),
   },
   {
     id: "finder",
@@ -159,7 +171,7 @@ export const shopCategories: ShopCategory[] = [
     blurb: "Pick a style and see the candles that suit it.",
     href: "/shop/find-your-candle",
     icon: "decorative",
-    image: "/images/products/sos-008.jpg",
+    image: "/images/products/sos-008-design.jpg",
   },
   {
     id: "wax-melt",
@@ -167,6 +179,7 @@ export const shopCategories: ShopCategory[] = [
     blurb: "Mini Heart, Big Heart, Skull and Ghost wax melts.",
     href: "/shop?category=wax-melt",
     icon: "wax-melt",
+    image: "/images/products/sos-010-pack.jpg",
     match: (p) => p.category === "wax-melt",
   },
   {
@@ -175,6 +188,7 @@ export const shopCategories: ShopCategory[] = [
     blurb: "A new wax melt collection.",
     href: "/shop?category=skull-melt",
     icon: "wax-melt",
+    image: "/images/products/sos-023-skull.jpg",
     match: (p) => p.group === "skull",
   },
   {

@@ -34,7 +34,7 @@ export function GiftBoxVisual() {
       {/* real candles beside the box */}
       <div className="absolute bottom-[6%] left-0 w-[24%] overflow-hidden border-[4px] border-ivory shadow-soft">
         <div className="relative aspect-[4/5]">
-          <Image src="/images/products/sos-008.jpg" alt="" fill sizes="120px" className="object-cover" />
+          <Image src="/images/products/sos-008-design.jpg" alt="" fill sizes="120px" className="object-cover" />
         </div>
       </div>
       <div className="absolute right-0 bottom-[10%] w-[22%] overflow-hidden border-[4px] border-ivory shadow-soft">

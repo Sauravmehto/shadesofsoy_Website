@@ -4,7 +4,7 @@ import { isBuyable, type Product } from "@/types/product";
 /**
  * "Create Your Own Gift Box" configuration. Only product codes are listed here — names, photos and
  * retail prices always come from products.ts. Step 1 ("Choose Your Candle") is organised by the candle
- * categories in data/categories.ts (candleGroups); this file holds the add-ons and limits.
+ * categories in data/categories.ts (boxGroups); this file holds the add-ons and limits.
  */
 
 /** Step 2 — small extras from the catalogue that pair well with a candle. */

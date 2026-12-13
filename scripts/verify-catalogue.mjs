@@ -1,6 +1,6 @@
 // Sanity-checks src/data/products.ts against the catalogue figures.
 // Run: node scripts/verify-catalogue.mjs
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 // Normalise Windows (CRLF) line endings so the check works on any checkout.
 const src = readFileSync(new URL("../src/data/products.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -32,7 +32,7 @@ let bad = 0;
 const fail = (m) => (console.error("FAIL", m), bad++);
 
 const blocks = src.split(/\n  \{\n    code:/).slice(1);
-if (blocks.length !== 24) fail(`expected 24 products, found ${blocks.length}`);
+if (blocks.length !== 27) fail(`expected 27 products, found ${blocks.length}`);
 
 for (const [code, retail, bulk, moq, custom] of expected) {
   const b = blocks.find((x) => x.trimStart().startsWith(`"${code}"`));
@@ -48,5 +48,9 @@ for (const [code, retail, bulk, moq, custom] of expected) {
 const slugs = [...src.matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
 if (new Set(slugs).size !== slugs.length) fail("duplicate slugs");
 
-console.log(bad ? `\n${bad} problem(s)` : "OK — all 19 catalogue products match; 24 products in total.");
+// Every photo listed in products.ts must exist.
+for (const [, img] of src.matchAll(/"(\/images\/products\/[^"]+)"/g))
+  if (!existsSync(new URL(`../public${img}`, import.meta.url))) fail(`missing photo ${img}`);
+
+console.log(bad ? `\n${bad} problem(s)` : "OK — all 19 catalogue products match; 27 products in total.");
 process.exit(bad ? 1 : 0);

@@ -38,7 +38,7 @@ body {
   background: var(--color-ivory);
   color: var(--color-charcoal);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  /* No -webkit-font-smoothing: it only affects Macs, where it made all text thinner than on Windows / Android. */
 }
 
 h1, h2, h3, h4 {
@@ -79,8 +79,7 @@ h1, h2, h3, h4 {
   letter-spacing: 0.14em;
   font-weight: 600;
 }
-/* Weight 400 (not 300): light Cormorant looks thin and washed out on Mac / iPhone, where the page uses
-   antialiased font smoothing. */
+/* Weight 400 (not 300): light Cormorant looks thin and washed out on Mac / iPhone. */
 .display {
   font-size: clamp(2.6rem, 6.2vw, 5.4rem);
   line-height: 1.02;
@@ -243,6 +242,19 @@ h1, h2, h3, h4 {
   ::view-transition-new(root) {
     animation-duration: 0.35s;
   }
+}
+
+/* Dropdowns and search boxes: same look everywhere instead of the browser's own (iPhone / Mac draw theirs
+   with a grey, rounded style). Outside a layer so it wins over the padding utilities. */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23023a1b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5l4 4 4-4'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.4rem;
+}
+input[type="search"] {
+  appearance: none;
 }
 
 /* Filter chips */

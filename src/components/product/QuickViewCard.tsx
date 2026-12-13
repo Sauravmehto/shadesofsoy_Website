@@ -24,7 +24,9 @@ export function QuickViewCard({ product, priority = false }: { product: Product;
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger
           aria-label={`Quick view: ${product.name}`}
-          className="absolute top-3 right-3 z-10 grid h-10 w-10 place-items-center bg-ivory/95 text-forest shadow-soft transition-colors hover:bg-gold hover:text-forest-deep"
+          className={`absolute right-3 z-10 grid h-10 w-10 place-items-center bg-ivory/95 text-forest shadow-soft transition-colors hover:bg-gold hover:text-forest-deep ${
+            product.launchingSoon ? "top-12" : "top-3" /* keeps clear of the "Launching Soon" badge */
+          }`}
         >
           <Eye size={18} aria-hidden />
         </Dialog.Trigger>

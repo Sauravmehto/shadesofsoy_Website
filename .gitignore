@@ -43,3 +43,11 @@ next-env.d.ts
 
 # user-supplied source assets (catalogue PDF, logo)
 /_source
+
+# client's original photos (only the optimised copies in public/images/products are published)
+/public/images/For Festive Picks
+/public/images/Only for Wax melts
+/public/images/This is only for Jar
+/public/images/Wooden bowl
+/public/images/other candles
+/public/images/surprise jar*.jpeg

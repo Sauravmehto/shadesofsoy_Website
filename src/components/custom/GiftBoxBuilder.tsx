@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, Check, Gift, ShoppingBag, X } from "lucide-react";
 import { CategoryIcon } from "@/components/svg/CategoryIcon";
 import { site } from "@/config/site";
-import { candleGroups, productsInGroup, type CandleGroup } from "@/data/categories";
+import { boxGroups, productsInGroup, type CandleGroup } from "@/data/categories";
 import { boxAddOns, MAX_ADD_ONS, MAX_CANDLES } from "@/data/giftBox";
 import { getProductByCode } from "@/data/products";
 import { MAX_NOTE, useCart } from "@/lib/cart";
@@ -124,8 +124,8 @@ export function GiftBoxBuilder() {
           )}
 
           {!group ? (
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" role="group" aria-label="Candle categories">
-              {candleGroups.map((g) => {
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" role="group" aria-label="Candle categories">
+              {boxGroups.map((g) => {
                 const list = productsInGroup(g);
                 const img = list.find((p) => p.images[0])?.images[0];
                 return (

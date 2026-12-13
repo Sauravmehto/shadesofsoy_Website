@@ -24,7 +24,13 @@ export const products: Product[] = [
     festive: true,
     description:
       "Beautifully handcrafted in rustic wooden bowls, these elegant candles are adorned with delicate wax roses in vibrant colours. The design and colour combinations can be customized to suit your preference, occasion or theme.",
-    images: ["/images/products/sos-001.jpg"],
+    images: [
+      "/images/products/sos-001.jpg",
+      "/images/products/sos-001-pink.jpg",
+      "/images/products/sos-001-yellow.jpg",
+      "/images/products/sos-001-ivory.jpg",
+      "/images/products/sos-001-orange.jpg",
+    ],
   },
   {
     code: "SOS-002",
@@ -39,7 +45,16 @@ export const products: Product[] = [
     festive: true,
     description:
       "Inspired by the beauty and serenity of blooming flowers, these handcrafted decorative candles feature vibrant floral designs, delicate details and elegant golden trays. A perfect addition to festive décor, gifting and special occasions. Colours and designs can be customized to suit your occasion.",
-    images: ["/images/products/sos-002.jpg"],
+    images: [
+      "/images/products/sos-002.jpg",
+      "/images/products/sos-002-lotus-blue.jpg",
+      "/images/products/sos-002-orange.jpg",
+      "/images/products/sos-002-heart.jpg",
+      "/images/products/sos-002-pink.jpg",
+      "/images/products/sos-002-blue-yellow.jpg",
+      "/images/products/sos-002-coral.jpg",
+      "/images/products/sos-002-butterfly.jpg",
+    ],
     instagramUrl: "https://www.instagram.com/p/DdV7B3dTaND/",
   },
   {
@@ -67,7 +82,7 @@ export const products: Product[] = [
     moq: { qty: 50, unit: "piece" },
     customizable: true,
     description: SHARED_JAR_COPY,
-    images: ["/images/products/sos-004.jpg", "/images/products/sos-004-infographic.jpg"],
+    images: ["/images/products/sos-004-jar.jpg", "/images/products/sos-004-jar-infographic.jpg"],
     instagramUrl: "https://www.instagram.com/p/DC08_ugyALx/",
   },
   {
@@ -80,7 +95,7 @@ export const products: Product[] = [
     moq: { qty: 50, unit: "piece" },
     customizable: false,
     description: SHARED_JAR_COPY,
-    images: ["/images/products/sos-005.jpg", "/images/products/sos-005-infographic.jpg"],
+    images: ["/images/products/sos-005-jar.jpg", "/images/products/sos-005-jar-infographic.jpg"],
     instagramUrl: "https://www.instagram.com/p/Db_JGetzyQq/",
   },
   {
@@ -93,7 +108,7 @@ export const products: Product[] = [
     moq: { qty: 50, unit: "piece" },
     customizable: false,
     description: SHARED_JAR_COPY,
-    images: [],
+    images: ["/images/products/sos-006-jar.jpg", "/images/products/sos-006-jar-infographic.jpg"],
   },
   {
     code: "SOS-007",
@@ -105,7 +120,7 @@ export const products: Product[] = [
     moq: { qty: 50, unit: "piece" },
     customizable: false,
     description: SHARED_JAR_COPY,
-    images: ["/images/products/sos-007.jpg"],
+    images: ["/images/products/sos-007.jpg", "/images/products/sos-007-jar-infographic.jpg"],
     instagramUrl: "https://www.instagram.com/p/DUYtSjyjLog/",
   },
   {
@@ -124,7 +139,7 @@ export const products: Product[] = [
       "Minimum 5 jars to qualify for the bulk price discount.",
       "More design ideas on Instagram: @shades_of_soy.",
     ],
-    images: ["/images/products/sos-008.jpg"],
+    images: ["/images/products/sos-008-label.jpg", "/images/products/sos-008-design.jpg"],
     instagramUrl: "https://www.instagram.com/p/DDJLRfbybkH/",
   },
   {
@@ -153,7 +168,7 @@ export const products: Product[] = [
     customizable: false,
     description:
       "A little heart, a beautiful fragrance and a touch of warmth. Lovingly hand-poured for a delightful home-fragrance experience — simply melt, relax and let your space fill with your favourite aroma. Perfect for gifting or adding a little love to everyday moments.",
-    images: [],
+    images: ["/images/products/sos-010-pack.jpg", "/images/products/wax-melts-pouch.jpg"],
   },
   {
     code: "SOS-011",
@@ -166,7 +181,7 @@ export const products: Product[] = [
     customizable: false,
     description:
       "A little heart, a beautiful fragrance and a touch of warmth. Lovingly hand-poured for a delightful home-fragrance experience — simply melt, relax and let your space fill with your favourite aroma. Perfect for gifting or adding a little love to everyday moments.",
-    images: [],
+    images: ["/images/products/sos-011-pack.jpg", "/images/products/wax-melts-pouch.jpg"],
   },
   {
     code: "SOS-012",
@@ -179,7 +194,13 @@ export const products: Product[] = [
     customizable: true,
     festive: true,
     description: null,
-    images: ["/images/products/sos-012-roses.jpg", "/images/products/sos-012.jpg"],
+    images: [
+      "/images/products/sos-012-ivory.jpg",
+      "/images/products/sos-012-violet.jpg",
+      "/images/products/sos-012-pink.jpg",
+      "/images/products/sos-012-purple.jpg",
+      "/images/products/sos-012-blue.jpg",
+    ],
   },
   {
     code: "SOS-013",
@@ -205,46 +226,51 @@ export const products: Product[] = [
     moq: { qty: 10, unit: "piece" },
     customizable: false,
     description: "Available in amber and green colours.",
-    images: [],
+    images: [
+      "/images/products/sos-014-amber.jpg",
+      "/images/products/sos-014-green.jpg",
+      "/images/products/sos-014-amber-infographic.jpg",
+      "/images/products/sos-014-green-infographic.jpg",
+    ],
   },
   {
     code: "SOS-015",
     slug: "the-floating-peony",
     name: "The Floating Peony",
-    // Client, Dec 2026: Other Candles = Floating Peony, Floating Snowflake and Pillar Candle.
+    // Client, Dec 2026: listed under Other Candles.
     category: "other",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: true,
     description: null,
-    images: [],
+    images: ["/images/products/sos-015-peony.jpg"],
   },
   {
     code: "SOS-016",
     slug: "the-floating-snowflake",
     name: "The Floating Snowflake",
-    // Client, Dec 2026: Other Candles = Floating Peony, Floating Snowflake and Pillar Candle.
+    // Client, Dec 2026: listed under Other Candles.
     category: "other",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: true,
     description: null,
-    images: [],
+    images: ["/images/products/sos-016-snowflake.jpg"],
   },
   {
     code: "SOS-017",
     slug: "pillar-candle",
     name: "Pillar Candle",
-    // Client, Dec 2026: Other Candles = Floating Peony, Floating Snowflake and Pillar Candle.
+    // Client, Dec 2026: listed under Other Candles.
     category: "other",
     retail: { amount: 250, unit: "piece" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: true,
     description: null,
-    images: [],
+    images: ["/images/products/sos-017-red-white.jpg", "/images/products/sos-017-orange-red.jpg"],
   },
   {
     code: "SOS-018",
@@ -257,13 +283,14 @@ export const products: Product[] = [
     customizable: false,
     festive: true,
     description: null,
-    images: [],
+    images: ["/images/products/sos-018-blue.jpg", "/images/products/sos-018-pink.jpg"],
   },
   {
     code: "SOS-019",
     slug: "mini-bubble-pack-of-4",
     name: "Mini Bubble Pack of 4",
-    category: "decorative",
+    // Client, 9 Dec 2026: Mini Bubble goes under Other Candles (it is also listed with the decorative designs).
+    category: "other",
     retail: { amount: 320, unit: "box" },
     bulk: { amount: 250, unit: "box" },
     moq: { qty: 50, unit: "box" },
@@ -271,7 +298,7 @@ export const products: Product[] = [
     description: null,
     images: [],
   },
-  // ---- Added Dec 2026 (client feedback). Prices, photos and descriptions are still pending from the client. ----
+  // ---- Added Dec 2026 (client feedback). Prices and descriptions are still pending from the client. ----
   {
     code: "SOS-020",
     slug: "the-christmas-boat",
@@ -282,7 +309,13 @@ export const products: Product[] = [
     launchingSoon: true,
     customizable: false,
     description: null,
-    images: [],
+    images: [
+      "/images/products/sos-020-boat-1.jpg",
+      "/images/products/sos-020-boat-2.jpg",
+      "/images/products/sos-020-boat-3.jpg",
+      "/images/products/sos-020-boat-4.jpg",
+      "/images/products/sos-020-boat-5.jpg",
+    ],
   },
   {
     code: "SOS-021",
@@ -294,7 +327,12 @@ export const products: Product[] = [
     launchingSoon: true,
     customizable: false,
     description: null,
-    images: [],
+    images: [
+      "/images/products/sos-021-wooden-1.jpg",
+      "/images/products/sos-021-wooden-2.jpg",
+      "/images/products/sos-021-glass-1.jpg",
+      "/images/products/sos-021-glass-2.jpg",
+    ],
   },
   {
     code: "SOS-022",
@@ -306,7 +344,12 @@ export const products: Product[] = [
     launchingSoon: true,
     customizable: false,
     description: null,
-    images: [],
+    images: [
+      "/images/products/sos-022-trees.jpg",
+      "/images/products/sos-022-ivory.jpg",
+      "/images/products/sos-022-green.jpg",
+      "/images/products/sos-022-wide.jpg",
+    ],
   },
   {
     code: "SOS-023",
@@ -315,9 +358,10 @@ export const products: Product[] = [
     category: "wax-melt",
     group: "skull",
     retail: null,
+    launchingSoon: true,
     customizable: false,
     description: null,
-    images: [],
+    images: ["/images/products/sos-023-skull.jpg"],
   },
   {
     code: "SOS-024",
@@ -326,9 +370,48 @@ export const products: Product[] = [
     category: "wax-melt",
     group: "ghost",
     retail: null,
+    launchingSoon: true,
     customizable: false,
     description: null,
+    // The "Ghost Melts" photo received on 10 Dec 2026 shows pumpkins; waiting for the right picture.
     images: [],
+  },
+  {
+    code: "SOS-025",
+    slug: "pichwai-jar-candle",
+    name: "Pichwai Jar Candle",
+    category: "jar",
+    retail: null,
+    launchingSoon: true,
+    customizable: false,
+    description: null,
+    images: [
+      "/images/products/sos-025-red.jpg",
+      "/images/products/sos-025-red-open.jpg",
+      "/images/products/sos-025-yellow.jpg",
+      "/images/products/sos-025-yellow-open.jpg",
+    ],
+  },
+  {
+    code: "SOS-026",
+    slug: "rose-bud-candle",
+    name: "Rose Bud Candle",
+    category: "other",
+    retail: null,
+    customizable: false,
+    description: null,
+    images: ["/images/products/sos-026-rose-bud.jpg"],
+  },
+  {
+    code: "SOS-027",
+    slug: "halloween-hamper",
+    name: "Halloween Hamper",
+    category: "diya",
+    retail: null,
+    festive: true,
+    customizable: false,
+    description: null,
+    images: ["/images/products/sos-027-hamper.jpg"],
   },
 ];
 

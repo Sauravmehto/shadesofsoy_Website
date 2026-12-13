@@ -9,7 +9,7 @@ pnpm install
 pnpm dev                              # http://localhost:3000
 pnpm run build && pnpm start          # production build
 pnpm run lint
-node scripts/verify-catalogue.mjs     # checks all 19 products vs. catalogue figures
+node scripts/verify-catalogue.mjs     # checks the 19 catalogue products and that every photo exists
 node scripts/build-images.mjs         # rebuilds photos from _source/media (local only)
 ```
 

@@ -5,19 +5,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { QuickViewCard } from "@/components/product/QuickViewCard";
-import { candleGroups, productsInGroup, type CandleGroupId } from "@/data/categories";
+import { finderGroups, productsInGroup } from "@/data/categories";
 
 type Who = "home" | "gift" | "bulk";
-type Style = Exclude<CandleGroupId, "festive">;
 
 const whoOptions: { id: Who; label: string; hint: string }[] = [
   { id: "home", label: "For my home", hint: "A little warmth for your own space" },
   { id: "gift", label: "A thoughtful gift", hint: "For someone special" },
   { id: "bulk", label: "Bulk or corporate gifting", hint: "Festive, events and teams" },
 ];
-
-/** The four Find Your Candle categories (client, Dec 2026). Each shows every candle in that category. */
-const styleOptions = candleGroups.filter((g): g is (typeof candleGroups)[number] & { id: Style } => g.id !== "festive");
 
 const slide = {
   initial: { opacity: 0, x: 24 },
@@ -28,12 +24,12 @@ const slide = {
 
 export function GiftFinder() {
   const [who, setWho] = useState<Who | null>(null);
-  const [style, setStyle] = useState<Style | null>(null);
+  const [style, setStyle] = useState<string | null>(null);
 
   const step = !who ? 0 : !style ? 1 : 2;
   const results = useMemo(
     () => {
-      const g = styleOptions.find((o) => o.id === style);
+      const g = finderGroups.find((o) => o.id === style);
       return g ? productsInGroup(g) : [];
     },
     [style],
@@ -97,7 +93,7 @@ export function GiftFinder() {
                 <motion.div key="style" {...slide}>
                   <h2 className="text-[1.9rem]">Which style do you love?</h2>
                   <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {styleOptions.map((o) => (
+                    {finderGroups.map((o) => (
                       <button key={o.id} className={optionCls} onClick={() => setStyle(o.id)}>
                         <span className="font-heading text-xl text-gold-light">{o.label}</span>
                         <span className="mt-1 text-sm text-ivory/75">{o.hint}</span>
