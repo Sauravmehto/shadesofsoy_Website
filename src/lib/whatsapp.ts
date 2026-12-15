@@ -25,7 +25,7 @@ export function buildProductMessage(product: Product, opts: { quantity: number; 
     `Quantity: ${formatQty(opts.quantity, product.retail?.unit ?? "piece")}`,
     `Customization: ${customization}`,
     "",
-    "Please share more details and confirm availability.",
+    product.retail ? "Please share more details and confirm availability." : "Please share the price and confirm availability.",
   ].join("\n");
 }
 
@@ -85,7 +85,7 @@ export function buildOrderMessage(
     `PIN code: ${customer.pincode}`,
     ...(customer.notes?.trim() ? [`Notes: ${customer.notes.trim()}`] : []),
     "",
-    "Please confirm availability, delivery charges and payment details.",
+    "Please send the payment details (UPI) to confirm my order.",
   ].join("\n");
 }
 

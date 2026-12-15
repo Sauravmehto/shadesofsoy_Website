@@ -43,7 +43,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             <AddToCartButton product={product} className="mt-4 w-full" />
           ) : (
             <button type="button" disabled className="btn btn-forest mt-4 w-full cursor-not-allowed !px-3 !text-[0.66rem] opacity-60">
-              {product.launchingSoon ? "Launching Soon" : "Price coming soon"}
+              {product.launchingSoon ? "Launching Soon" : "Price on request"}
             </button>
           )}
           <div className="mt-2 flex gap-2">

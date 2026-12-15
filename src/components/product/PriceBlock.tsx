@@ -24,7 +24,7 @@ export function PriceBlock({ product, compact = false }: { product: Product; com
             <p className="mt-0.5 text-xs text-charcoal/70">+ delivery charges</p>
           </>
         ) : (
-          <p className="text-sm text-charcoal/75">Price coming soon</p>
+          <p className="text-sm text-charcoal/75">Price on request</p>
         )}
       </div>
     );
@@ -45,7 +45,7 @@ export function PriceBlock({ product, compact = false }: { product: Product; com
             <p className="mt-1 text-xs text-charcoal/70">+ delivery charges</p>
           </>
         ) : (
-          <p className="mt-2 font-heading text-3xl text-forest">Price coming soon</p>
+          <p className="mt-2 font-heading text-3xl text-forest">Price on request</p>
         )}
       </div>
       {retail && !product.launchingSoon && (

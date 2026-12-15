@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AtSign, Clock, MessageCircle, Phone, Truck } from "lucide-react";
+import { AtSign, Clock, MessageCircle, Phone, Truck, Wallet } from "lucide-react";
 import { site } from "@/config/site";
 import { shopCategories } from "@/data/categories";
 import { generalEnquiry } from "@/lib/whatsapp";
@@ -86,6 +86,13 @@ export function Footer() {
               <div>
                 <dt className="eyebrow !font-sans !text-[0.6rem]">Delivery &amp; shipping</dt>
                 <dd className="mt-1">{site.delivery}</dd>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <Wallet size={16} className="mt-0.5 shrink-0 text-gold" aria-hidden />
+              <div>
+                <dt className="eyebrow !font-sans !text-[0.6rem]">Payment</dt>
+                <dd className="mt-1">{site.payment}</dd>
               </div>
             </div>
           </dl>

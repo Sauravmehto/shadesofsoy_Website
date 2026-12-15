@@ -71,8 +71,11 @@ export const site = {
   /** Client, 1 Dec 2026: minimum delivery & shipping timeline. */
   delivery: "Minimum 4–5 working days",
 
-  /** Delivery charges are not fixed yet, so prices are shown "+ delivery charges" and confirmed on WhatsApp. */
-  deliveryChargeNote: "+ delivery charges (confirmed on WhatsApp as per your PIN code)",
+  /** Client, 15 Dec 2026: delivery charges are not fixed; they depend on the full address and are shared once the order is ready. */
+  deliveryChargeNote: "+ delivery charges (based on your full address, shared on WhatsApp once your order is ready)",
+
+  /** Client, 15 Dec 2026: UPI only (Paytm, Google Pay), no cash on delivery. */
+  payment: "UPI only (Paytm, Google Pay). No cash on delivery.",
 
   /** WhatsApp order ids: SOS-WA-<year>-00001, -00002 … (five digits, restarts at 00001 each year). */
   orderIdPrefix: "SOS-WA",

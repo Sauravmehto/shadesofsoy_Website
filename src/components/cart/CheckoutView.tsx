@@ -74,8 +74,9 @@ export function CheckoutView() {
             <span className="font-heading text-4xl text-forest" data-testid="subtotal">{formatAmount(subtotal)}</span>
           </p>
           <p className="mt-2 text-sm text-charcoal/75">
-            Prices {site.deliveryChargeNote}. Delivery &amp; shipping: {site.delivery.toLowerCase()}. Payment is
-            confirmed with you on WhatsApp — nothing is charged on this website.
+            Prices {site.deliveryChargeNote}. Delivery &amp; shipping: {site.delivery.toLowerCase()}. Payment: {site.payment}{" "}
+            After you send your order on WhatsApp, you will get a message with the payment details; your order is
+            confirmed once it is paid. Nothing is charged on this website.
           </p>
           <p className="mt-2 text-sm text-charcoal/75">
             Buying in quantity or need custom gifting?{" "}

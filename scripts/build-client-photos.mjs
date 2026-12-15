@@ -1,6 +1,7 @@
 // Builds the optimised site copies of the photos the client sent in December 2026.
 // Source: the client's own folders under public/images (git-ignored; originals are only read, never changed).
-// Run:    node scripts/build-client-photos.mjs
+// Run:    node scripts/build-client-photos.mjs            (all photos)
+//         node scripts/build-client-photos.mjs name …     (only the named outputs, e.g. sos-021-wooden-3)
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -69,6 +70,9 @@ const photos = [
   ["sos-021-wooden-2", `${FEST}/Christmas Bowl -1.jpeg`, { pos: 0.75 }],
   ["sos-021-glass-1", `${FEST}/Christmas Glass Bowl-Image 2.jpeg`],
   ["sos-021-glass-2", `${FEST}/Christmas Bowl-Image 1.jpeg`],
+  // Client, 15 Dec 2026 (WhatsApp): Christmas Wonderland in both colours, and the Christmas Village Glass Bowl.
+  ["sos-021-wooden-3", "christmas wonderland wooden bowls (client).png", { pos: 0.6 }],
+  ["sos-021-glass-3", "christmas village glass bowl (client).png", { pos: 0.4 }],
   ["sos-022-trees", `${FEST}/Christmas Tree image 3.jpeg`],
   ["sos-022-ivory", `${FEST}/Christmas Tree image 1.jpeg`, { pos: 0.35 }],
   ["sos-022-green", `${FEST}/Christmas Tree image 2.jpeg`, { pos: 0.4 }],
@@ -88,7 +92,8 @@ const photos = [
 ];
 
 const RATIO = 4 / 5;
-for (const [name, file, o = {}] of photos) {
+const only = process.argv.slice(2);
+for (const [name, file, o = {}] of photos.filter(([n]) => !only.length || only.includes(n))) {
   const input = path.join(images, file);
   const { width: w, height: h } = await sharp(input).metadata();
   let img = sharp(input);
@@ -108,7 +113,8 @@ for (const [name, file, o = {}] of photos) {
     .jpeg({ quality: o.full ? 85 : 84, mozjpeg: true })
     .toFile(path.join(images, "products", `${name}.jpg`));
 }
-console.log(`${photos.length} product photos done`);
+console.log("product photos done");
+if (only.length) process.exit(0);
 
 // Home slider (Featured Candle Collection): the whole frame; the banner crops it itself.
 await sharp(path.join(images, "surprise jar 2.jpeg"))

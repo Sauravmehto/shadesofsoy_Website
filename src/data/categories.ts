@@ -37,8 +37,8 @@ const DECORATIVE_CODES = [
   "SOS-022", // Mini Bubble
 ];
 
-/** Festive Picks: diyas, metal urli, heart wooden bowl, Halloween Hamper and the three Christmas designs (launching soon). */
-const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-029"];
+/** Festive Picks: diyas, metal urli, heart wooden bowl, Halloween Hamper and the four Christmas designs (price on request). */
+const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-032", "SOS-029"];
 
 /** Jar Candles: amber jars, the amber and emerald green grid jars and the Pichwai jar. */
 const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-013", "SOS-014", "SOS-015"];
@@ -75,8 +75,8 @@ export const finderGroups: CandleGroup[] = [
   {
     id: "bowl",
     label: "Statement Bowl",
-    hint: "Glass garden, wooden and heart bowls, and the Christmas Boat",
-    codes: ["SOS-003", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027"],
+    hint: "Glass garden, wooden and heart bowls, and the Christmas bowls",
+    codes: ["SOS-003", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027", "SOS-028", "SOS-032"],
   },
   { id: "surprise", label: "Surprise Jar", hint: "A one-of-a-kind candle every time", codes: ["SOS-008"] },
 ];

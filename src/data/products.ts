@@ -4,6 +4,7 @@ import type { Product } from "@/types/product";
  * SINGLE SOURCE OF TRUTH — the Shades of Soy catalogue ("The Collection", updated December 2026).
  * Codes SOS-001 to SOS-022 are the catalogue's own codes. Products that are not in the catalogue
  * (wooden bowl colours, Christmas designs, Rose Bud, Halloween Hamper) follow from SOS-023.
+ * Descriptions may hold paragraphs separated by a blank line ("\n\n").
  * Photo file names in /public/images/products keep the numbers they were first saved with.
  * To add a photo: put the file in /public/images/products and add its path to `images`.
  * `description: null` means the client has not sent a description yet.
@@ -281,7 +282,7 @@ export const products: Product[] = [
     code: "SOS-015",
     slug: "pichwai-jar-candle",
     name: "The Pichwai Jar",
-    // The catalogue lists it under "Other"; the client's own screenshots show it with the jar candles.
+    // Client, 15 Dec 2026: the Pichwai is a jar candle (the catalogue will be corrected).
     category: "jar",
     retail: { amount: 650, unit: "piece" },
     bulk: { amount: 350, unit: "piece" },
@@ -303,15 +304,16 @@ export const products: Product[] = [
     slug: "ghost-wax-melts",
     name: "The Ghost Wax Melts",
     category: "wax-melt",
-    retail: { amount: 250, unit: "pack" },
-    bulk: { amount: 100, unit: "pack" },
-    moq: { qty: 50, unit: "pack" },
+    // Client, 15 Dec 2026: the Ghost melts come without a pouch, so they are sold as a set (catalogue figures kept).
+    retail: { amount: 250, unit: "set" },
+    bulk: { amount: 100, unit: "set" },
+    moq: { qty: 50, unit: "set" },
     customizable: false,
     fragrance: "Mixed",
     // The catalogue text names the Skull melts here by mistake; "Ghost" is used instead.
     description:
-      "A little scare, a beautiful fragrance, and a touch of spook. Not all things spooky have to be scary! Our Ghost Wax Melts are here to add a wickedly beautiful touch to your Halloween celebrations. 5 pcs of random Ghost wax melts in each pack.",
-    details: ["5 pcs per pack.", "Much bigger in size than our other wax melts."],
+      "A little scare, a beautiful fragrance, and a touch of spook. Not all things spooky have to be scary! Our Ghost Wax Melts are here to add a wickedly beautiful touch to your Halloween celebrations. 5 pcs of random Ghost wax melts in each set.",
+    details: ["5 pcs per set.", "Much bigger in size than our other wax melts."],
     images: ["/images/products/sos-024-pumpkins.jpg", "/images/products/sos-024-bat-skull.jpg"],
   },
   {
@@ -408,9 +410,9 @@ export const products: Product[] = [
     description:
       "A charming set of handcrafted bubble flower candles featuring a playful, sculptural design with smooth, rounded petals. Perfect for adding a modern, aesthetic touch to your décor or as a unique gifting option. Colors and fragrances can be customized as per your preference. The colors shown in the image are for reference purposes only.",
     details: ["4 pcs per pack."],
-    // Photo from the client's own Instagram post, sent on 13 Dec 2026.
+    // Photo from the client's own Instagram post. Client, 15 Dec 2026: the post is old, use it only for the
+    // picture (so it is not linked), and the product is a set of 4 only.
     images: ["/images/products/sos-022-mini-bubble.jpg"],
-    instagramUrl: "https://www.instagram.com/p/CftfUyPvoTT/",
   },
   // ---- Not in the catalogue. Added from the client's WhatsApp messages, December 2026. ----
   woodenBowl("SOS-023", "Pink", "/images/products/sos-028-pink.jpg"),
@@ -419,14 +421,16 @@ export const products: Product[] = [
   woodenBowl("SOS-026", "Ivory", "/images/products/sos-031-ivory.jpg"),
   {
     code: "SOS-027",
-    slug: "the-christmas-boat",
-    name: "The Christmas Boat",
+    // Client, 15 Dec 2026: this design (first sent as "Christmas Boat") is the Christmas Village.
+    slug: "christmas-village",
+    name: "Christmas Village",
     category: "diya",
     retail: null,
     festive: true,
-    launchingSoon: true,
+    // No price from the client yet: shown as "Price on request" with an Ask on WhatsApp button (15 Dec 2026).
     customizable: false,
-    description: null,
+    description:
+      "Bring the magic of Christmas into your home with our beautifully handcrafted Christmas Village, a charming festive creation inspired by the warmth and joy of the holiday season. Featuring adorable little Christmas houses, festive trees, Santa-inspired details and seasonal elements, this piece captures the enchanting spirit of a Christmas village.\n\nPart of our exclusive Christmas Festive Picks, it makes a delightful addition to your Christmas décor and a thoughtful gifting choice for the season. A little piece of Christmas magic, handcrafted with love by Shades of Soy!",
     images: [
       "/images/products/sos-020-boat-1.jpg",
       "/images/products/sos-020-boat-2.jpg",
@@ -437,31 +441,33 @@ export const products: Product[] = [
   },
   {
     code: "SOS-028",
-    slug: "the-christmas-bowl",
-    name: "The Christmas Bowl",
+    // Client, 15 Dec 2026: the wooden bowl design. The glass bowl is its own product (SOS-032).
+    slug: "christmas-wonderland",
+    name: "Christmas Wonderland",
     category: "diya",
     retail: null,
     festive: true,
-    launchingSoon: true,
+    // No price from the client yet: shown as "Price on request" with an Ask on WhatsApp button (15 Dec 2026).
     customizable: false,
-    description: null,
+    description:
+      "Bring home the magic of Christmas with our enchanting Christmas Wonderland Candle Centrepiece. Beautifully handcrafted in a rustic wooden-finish bowl, this festive creation features a stunning Christmas tree, adorable Santa-inspired details, miniature gift boxes and delicate floral accents, all brought together in a charming Christmas village setting.\n\nPerfect as a statement décor piece for your Christmas table, festive celebrations or as a unique gifting option for your loved ones. This creation captures the warmth, joy and sparkle of the holiday season.\n\nA little Christmas wonder, handcrafted with love by Shades of Soy!",
     images: [
       "/images/products/sos-021-wooden-1.jpg",
       "/images/products/sos-021-wooden-2.jpg",
-      "/images/products/sos-021-glass-1.jpg",
-      "/images/products/sos-021-glass-2.jpg",
+      "/images/products/sos-021-wooden-3.jpg",
     ],
   },
   {
     code: "SOS-029",
     slug: "christmas-tree-candle",
-    name: "Christmas Tree Candle",
+    name: "Christmas Tree Candles",
     category: "diya",
     retail: null,
     festive: true,
-    launchingSoon: true,
+    // No price from the client yet: shown as "Price on request" with an Ask on WhatsApp button (15 Dec 2026).
     customizable: false,
-    description: null,
+    description:
+      "Add a touch of festive magic to your celebrations with our beautifully handcrafted Christmas Tree Candles. Inspired by the charm of Christmas evergreens, these intricately layered tree-shaped candles bring warmth, elegance and a cosy holiday feel to any space.\n\nAvailable in beautiful festive shades and artistic colour combinations, they make a perfect addition to your Christmas décor, festive tablescapes and thoughtful holiday gifting.\n\nHandcrafted with love by Shades of Soy – making your Christmas a little more magical, one candle at a time!",
     images: [
       "/images/products/sos-022-trees.jpg",
       "/images/products/sos-022-ivory.jpg",
@@ -475,8 +481,11 @@ export const products: Product[] = [
     name: "Rose Bud Candle",
     category: "other",
     retail: { amount: 250, unit: "piece" },
-    customizable: false,
-    description: null,
+    // Client, 15 Dec 2026: Rose Bud can be customized (the Halloween Hamper cannot).
+    customizable: true,
+    // Written from the photo for the site (15 Dec 2026); to be replaced if the client sends her own text.
+    description:
+      "A single rose bud, sculpted petal by petal and hand-poured with natural soy wax. Elegant on its own or as a sweet little gift for someone you love. The colour can be customized to suit your occasion or theme.\n\nA little bloom of warmth, handcrafted with love by Shades of Soy!",
     images: ["/images/products/sos-026-rose-bud.jpg"],
   },
   {
@@ -489,6 +498,23 @@ export const products: Product[] = [
     customizable: false,
     description: "Includes 1 pumpkin candle and 2 big bubble candles.",
     images: ["/images/products/sos-027-hamper.jpg"],
+  },
+  {
+    code: "SOS-032",
+    slug: "christmas-village-glass-bowl",
+    name: "Christmas Village Glass Bowl",
+    category: "diya",
+    retail: null,
+    festive: true,
+    // No price from the client yet: shown as "Price on request" with an Ask on WhatsApp button (15 Dec 2026).
+    customizable: false,
+    description:
+      "Bring the magic of a winter wonderland into your home with our enchanting Christmas Village Glass Bowl Candle. Beautifully handcrafted in an elegant glass bowl, this festive creation features an adorable miniature Christmas village, complete with charming little houses, Christmas trees, gift boxes and delicate seasonal details.\n\nEvery element is thoughtfully designed to create a magical festive landscape, making it a stunning statement piece for your Christmas décor. Perfect for festive table styling, cosy celebrations and unique Christmas gifting.\n\nA little winter wonderland, beautifully handcrafted with love by Shades of Soy!",
+    images: [
+      "/images/products/sos-021-glass-1.jpg",
+      "/images/products/sos-021-glass-3.jpg",
+      "/images/products/sos-021-glass-2.jpg",
+    ],
   },
 ];
 

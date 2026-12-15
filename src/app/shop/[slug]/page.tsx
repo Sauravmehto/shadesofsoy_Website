@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProduct(slug);
   if (!p) return {};
   const desc =
-    p.description?.slice(0, 155) ??
+    p.description?.replace(/\s+/g, " ").slice(0, 155) ??
     `${p.name} (${p.code}) — handcrafted by Shades of Soy. View price and details.`;
   return {
     title: `${p.name} (${p.code})`,
@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: Props) {
               </p>
             )}
 
-            <p className="mt-6 max-w-prose leading-relaxed text-charcoal/80">
+            <p className="mt-6 max-w-prose whitespace-pre-line leading-relaxed text-charcoal/80">
               {p.description ?? "Full product details are coming soon. Message us on WhatsApp for more information."}
             </p>
 

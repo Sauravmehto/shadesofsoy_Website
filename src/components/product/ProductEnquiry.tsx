@@ -34,7 +34,7 @@ export function ProductEnquiry({ product, onAdded }: { product: Product; onAdded
         <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest w-full">
           <MessageCircle size={16} aria-hidden /> Ask on WhatsApp
         </a>
-        <p className="text-center text-xs text-charcoal/70">Price coming soon. Message us for details.</p>
+        <p className="text-center text-xs text-charcoal/70">Price on request. Message us on WhatsApp for the price and details.</p>
       </div>
     );
 

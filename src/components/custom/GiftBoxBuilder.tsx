@@ -168,7 +168,7 @@ export function GiftBoxBuilder() {
                   const label = p.launchingSoon
                     ? "Launching Soon"
                     : !isBuyable(p)
-                      ? "Price coming soon"
+                      ? "Price on request"
                       : on
                         ? "Added to box"
                         : asAddOn
@@ -187,7 +187,7 @@ export function GiftBoxBuilder() {
                       <span className="block flex-1 p-3">
                         <span className="block font-heading text-lg leading-tight text-forest">{p.name}</span>
                         <span className="mt-1 block text-xs text-charcoal/75">
-                          {p.retail && !p.launchingSoon ? formatAmount(p.retail.amount) : p.launchingSoon ? "Launching Soon" : "Price coming soon"}
+                          {p.retail && !p.launchingSoon ? formatAmount(p.retail.amount) : p.launchingSoon ? "Launching Soon" : "Price on request"}
                         </span>
                       </span>
                       <div className="px-3 pb-3">

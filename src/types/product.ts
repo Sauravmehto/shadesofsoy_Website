@@ -23,7 +23,7 @@ export interface Product {
   slug: string;
   name: string;
   category: CategoryId;
-  /** null => the client has not supplied a price yet ("Price coming soon"); such a product cannot be bought. */
+  /** null => the client has not supplied a price yet ("Price on request", Ask on WhatsApp); such a product cannot be bought. */
   retail: Price | null;
   /**
    * Catalogue bulk figures. Kept as reference data only: the website no longer shows bulk prices
