@@ -8,7 +8,7 @@ import { isBuyable, type Product } from "@/types/product";
  */
 
 /** Step 2 — small extras from the catalogue that pair well with a candle. */
-const ADD_ON_CODES = ["SOS-010", "SOS-011", "SOS-019", "SOS-015", "SOS-016", "SOS-018"];
+const ADD_ON_CODES = ["SOS-010", "SOS-011", "SOS-022", "SOS-017", "SOS-018", "SOS-021"];
 
 export const MAX_CANDLES = 6;
 export const MAX_ADD_ONS = 4;

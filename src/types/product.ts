@@ -1,4 +1,4 @@
-export type Unit = "piece" | "pack" | "box" | "jar";
+export type Unit = "piece" | "pack" | "box" | "jar" | "hamper" | "set";
 
 export type CategoryId =
   | "jar"
@@ -36,6 +36,10 @@ export interface Product {
   priceVariesByDesign?: boolean;
   /** null => the catalogue has no description yet ("ADD PRODUCT"). */
   description: string | null;
+  /** Catalogue fragrance, e.g. "Orchid". */
+  fragrance?: string;
+  /** Catalogue weight, e.g. "350–380 gms". */
+  weight?: string;
   /** Extra catalogue facts shown under "Product information". */
   details?: string[];
   /** Public paths, e.g. "/images/products/sos-002.jpg". [] => placeholder. */
@@ -45,8 +49,6 @@ export interface Product {
   festive?: boolean;
   /** Shown but not purchasable ("Launching Soon"). */
   launchingSoon?: boolean;
-  /** Wax-melt sub-categories (Skull / Ghost wax melts). */
-  group?: "skull" | "ghost";
 }
 
 /** Can be added to the cart / a gift box: it has a price and is not "Launching Soon". */

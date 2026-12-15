@@ -2,12 +2,12 @@
 
 @theme inline {
   /* Approved brand palette (Final Design Brief) */
-  --color-forest: #023a1b; /* brand green, sampled from the official logo background */
+  --color-forest: #052c15; /* brand green: Deep Emerald, chosen by the client (13 Dec 2026) */
   --color-gold: #c6a04a; /* rich gold */
   --color-champagne: #f1e2c9; /* soft champagne */
   --color-ivory: #fffff0; /* ivory white */
   /* Derived shades only: depth/hover, a light gold tint, and AA-contrast gold for small text on light surfaces */
-  --color-forest-deep: #012612;
+  --color-forest-deep: #021c0d;
   --color-gold-light: #ddbf77;
   --color-gold-deep: #73561a;
   --color-charcoal: #171c17;
@@ -248,7 +248,7 @@ h1, h2, h3, h4 {
    with a grey, rounded style). Outside a layer so it wins over the padding utilities. */
 select {
   appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23023a1b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5l4 4 4-4'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23052c15' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5l4 4 4-4'/></svg>");
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
   padding-right: 2.4rem;

@@ -27,7 +27,7 @@ Requires Node 20.9+ (`.nvmrc` says 22) and pnpm 9.
 
 ## Colours on every device
 
-The site is light-colour only (`color-scheme: only light`) so phone "dark mode for websites" cannot re-colour the brand green; all photos and the logo are exported as sRGB (`scripts/build-images.mjs`); the browser bar uses #023A1B on iPhone and Android.
+The site is light-colour only (`color-scheme: only light`) so phone "dark mode for websites" cannot re-colour the brand green; all photos and the logo are exported as sRGB (`scripts/build-images.mjs`); the browser bar uses #052C15 on iPhone and Android.
 
 ## Adding content (no code changes needed)
 
@@ -52,7 +52,7 @@ The site is light-colour only (`color-scheme: only light`) so phone "dark mode f
 
 ## Brand
 
-Brand green `#023A1B` (sampled from the official logo background, so the site matches the logo), gold `#C6A04A`, champagne `#F1E2C9`, ivory `#FFFFF0` (tokens in `src/app/globals.css`). Cormorant Garamond for headings, Montserrat for everything else. The logo is used exactly as supplied.
+Brand green Deep Emerald `#052C15` (chosen by the client, Dec 2026; the logo images get the same background colour in `scripts/build-images.mjs`), gold `#C6A04A`, champagne `#F1E2C9`, ivory `#FFFFF0` (tokens in `src/app/globals.css`). Cormorant Garamond for headings, Montserrat for everything else. The logo artwork is used exactly as supplied; only its green background is shifted to Deep Emerald.
 
 ## Cart notes
 
@@ -68,4 +68,4 @@ The cart keeps only product codes, quantities, the customize flag and gift-box g
 
 ## Still missing from the catalogue
 
-Photos for SOS-006, 010, 011, 013–019; descriptions for SOS-012, 013, 015–019.
+See `PENDING-CONTENT.md`.

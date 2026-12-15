@@ -39,6 +39,7 @@ export function ProductGallery({ product }: { product: Product }) {
                     alt={`${product.name} (${product.code}) enlarged`}
                     fill
                     sizes="100vw"
+                    quality={90}
                     className="object-contain"
                   />
                 </div>

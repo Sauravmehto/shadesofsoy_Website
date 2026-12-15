@@ -21,29 +21,30 @@ export const isCandle = (p: Product) => p.category !== "wax-melt";
  * (no duplicates). Source: client change notes, December 2026.
  */
 
-/** Custom Gifting Candles and Decorative Candles show the same 11 designs — no amber jars, grid jar or diyas. */
+/** The wooden bowl: the catalogue product and its four colour designs. */
+const WOODEN_BOWL_CODES = ["SOS-001", "SOS-023", "SOS-024", "SOS-025", "SOS-026"];
+
+/** Custom Gifting Candles and Decorative Candles show the same designs — no jars, diyas or pillar candle. */
 const DECORATIVE_CODES = [
   "SOS-008", // Surprise Jar
-  "SOS-001", // Wooden Bowl
+  ...WOODEN_BOWL_CODES,
   "SOS-012", // Heart Bowl
   "SOS-003", // Glass Garden Bowl
   "SOS-002", // Metal Urli
   "SOS-009", // Daisy Blossom
-  "SOS-013", // Multi Color Shot Glasses
-  "SOS-015", // Floating Peony
-  "SOS-016", // Floating Snowflake
-  "SOS-017", // Pillar Candle
-  "SOS-019", // Mini Bubble
+  "SOS-017", // Floating Peony
+  "SOS-018", // Floating Snowflake
+  "SOS-022", // Mini Bubble
 ];
 
 /** Festive Picks: diyas, metal urli, heart wooden bowl, Halloween Hamper and the three Christmas designs (launching soon). */
-const FESTIVE_CODES = ["SOS-018", "SOS-002", "SOS-012", "SOS-027", "SOS-020", "SOS-021", "SOS-022"];
+const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-029"];
 
-/** Jar Candles: amber jars, grid jar and the Pichwai jar (launching soon). */
-const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-014", "SOS-025"];
+/** Jar Candles: amber jars, the amber and emerald green grid jars and the Pichwai jar. */
+const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-013", "SOS-014", "SOS-015"];
 
 /** Other Candles: Peony, Snowflake, Pillar, Rose Bud and Mini Bubble. */
-const OTHER_CODES = ["SOS-015", "SOS-016", "SOS-017", "SOS-026", "SOS-019"];
+const OTHER_CODES = ["SOS-017", "SOS-018", "SOS-020", "SOS-030", "SOS-022"];
 
 const inList = (codes: string[]) => (p: Product) => codes.includes(p.code);
 
@@ -75,7 +76,7 @@ export const finderGroups: CandleGroup[] = [
     id: "bowl",
     label: "Statement Bowl",
     hint: "Glass garden, wooden and heart bowls, and the Christmas Boat",
-    codes: ["SOS-003", "SOS-001", "SOS-012", "SOS-020"],
+    codes: ["SOS-003", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027"],
   },
   { id: "surprise", label: "Surprise Jar", hint: "A one-of-a-kind candle every time", codes: ["SOS-008"] },
 ];
@@ -102,9 +103,7 @@ export interface ShopCategory {
     | "festive"
     | "other"
     | "finder"
-    | "wax-melt"
-    | "skull-melt"
-    | "ghost-melt";
+    | "wax-melt";
   label: string;
   blurb: string;
   href: string;
@@ -181,22 +180,5 @@ export const shopCategories: ShopCategory[] = [
     icon: "wax-melt",
     image: "/images/products/sos-010-pack.jpg",
     match: (p) => p.category === "wax-melt",
-  },
-  {
-    id: "skull-melt",
-    label: "Skull Wax Melts",
-    blurb: "A new wax melt collection.",
-    href: "/shop?category=skull-melt",
-    icon: "wax-melt",
-    image: "/images/products/sos-023-skull.jpg",
-    match: (p) => p.group === "skull",
-  },
-  {
-    id: "ghost-melt",
-    label: "Ghost Wax Melts",
-    blurb: "A new wax melt collection.",
-    href: "/shop?category=ghost-melt",
-    icon: "wax-melt",
-    match: (p) => p.group === "ghost",
   },
 ];

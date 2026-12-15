@@ -52,17 +52,36 @@ for (const [code, n] of [["sos-004", 5], ["sos-005", 6]]) {
   console.log("infographic", code);
 }
 
-// Logo: used exactly as supplied (never redrawn).
-await srgb(src(1)).resize(512).jpeg(BRAND_JPEG).toFile(out("brand", "logo.jpg"));
-await srgb(src(1)).resize(256).png().toFile(path.join(root, "src", "app", "icon.png"));
-await srgb(src(1)).resize(180).png().toFile(path.join(root, "src", "app", "apple-icon.png"));
+// Logo: the artwork is used exactly as supplied (never redrawn). Client, 13 Dec 2026: the brand green is
+// Deep Emerald #052C15, so only the logo's green background is shifted to that colour; the gold figure,
+// lettering and frame keep their own pixels.
+const EMERALD = [5, 44, 21];
+const LOGO_GREEN = [1, 58, 26]; // the supplied logo background (#013A1A)
+async function emeraldLogo() {
+  const { data, info } = await sharp(src(1)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 3) {
+    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+    if (g <= r) continue; // gold and its edges
+    const f = (g - r) / g; // 1 on plain green, towards 0 where green blends into gold
+    // Same shade, new hue: scale each channel by Deep Emerald / original green.
+    const to = [r + EMERALD[0] * (g / LOGO_GREEN[1]), (g * EMERALD[1]) / LOGO_GREEN[1], (b * EMERALD[2]) / LOGO_GREEN[2]];
+    data[i] = Math.round(r * (1 - f) + to[0] * f);
+    data[i + 1] = Math.round(g * (1 - f) + to[1] * f);
+    data[i + 2] = Math.round(b * (1 - f) + to[2] * f);
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+}
+const logoSrc = await emeraldLogo();
+await srgb(logoSrc).resize(512).jpeg(BRAND_JPEG).toFile(out("brand", "logo.jpg"));
+await srgb(logoSrc).resize(256).png().toFile(path.join(root, "src", "app", "icon.png"));
+await srgb(logoSrc).resize(180).png().toFile(path.join(root, "src", "app", "apple-icon.png"));
 // Same logo artwork without its decorative gold frame (the frame lines sit 25–51px in from each edge
 // of the 1254px original), for the first hero slide. The artwork itself is untouched.
-await srgb(src(1)).extract({ left: 60, top: 60, width: 1134, height: 1134 }).resize(900).jpeg(BRAND_JPEG).toFile(out("brand", "logo-borderless.jpg"));
+await srgb(logoSrc).extract({ left: 60, top: 60, width: 1134, height: 1134 }).resize(900).jpeg(BRAND_JPEG).toFile(out("brand", "logo-borderless.jpg"));
 
 // Open Graph card 1200x630: brand-green canvas with the logo centred.
-const logo = await sharp(src(1)).resize(560).toBuffer();
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#023A1B" } })
+const logo = await sharp(logoSrc).resize(560).toBuffer();
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#052C15" } })
   .composite([{ input: logo, gravity: "center" }])
   .withIccProfile("srgb")
   .jpeg(BRAND_JPEG)

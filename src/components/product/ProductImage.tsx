@@ -50,6 +50,7 @@ export function ProductImage({
         }
         fill
         sizes={sizes}
+        quality={90}
         priority={priority}
         className={
           poster

@@ -1,14 +1,42 @@
 import type { Product } from "@/types/product";
 
 /**
- * SINGLE SOURCE OF TRUTH — transcribed from the Shades of Soy catalogue.
- * To add a photo: put the file in /public/images/products and add its path
- * to `images`. Products with `images: []` show the "Photo coming soon" card.
- * `description: null` means the catalogue still says "ADD PRODUCT".
+ * SINGLE SOURCE OF TRUTH — the Shades of Soy catalogue ("The Collection", updated December 2026).
+ * Codes SOS-001 to SOS-022 are the catalogue's own codes. Products that are not in the catalogue
+ * (wooden bowl colours, Christmas designs, Rose Bud, Halloween Hamper) follow from SOS-023.
+ * Photo file names in /public/images/products keep the numbers they were first saved with.
+ * To add a photo: put the file in /public/images/products and add its path to `images`.
+ * `description: null` means the client has not sent a description yet.
  */
 
-const SHARED_JAR_COPY =
-  "Light that's better for you, better for the planet. Hand-poured with care using natural soy wax, our candles are designed to create a beautiful ambience while supporting a cleaner, more sustainable lifestyle. Organic. Hand-poured. Made with love in India.";
+const JAR_COPY =
+  "Light that's better for you, better for the planet. Experience the warmth of consciously crafted candles, hand-poured with care using natural soy wax. Our candles are designed to create a beautiful ambience while supporting a cleaner, more sustainable lifestyle. Organic. Hand-poured. Made with love in India. Every Shades of Soy candle is a small choice towards a healthier home, meaningful gifting and a brighter planet.";
+
+const WOODEN_BOWL_COPY =
+  "Beautifully handcrafted in rustic wooden bowls, these elegant candles are adorned with delicate designs in vibrant colors. The candle design and color combinations can be customized to suit your preference, occasion or theme.";
+
+const GRID_COPY = (glass: string) =>
+  `Illuminate your space with our beautifully handcrafted ${glass} glass candle, made with 100% natural soy wax for a cleaner, soothing burn. Eco-conscious, elegant and lovingly hand-poured in India, it's the perfect blend of sustainable luxury and everyday indulgence.`;
+
+const HEART_MELT_COPY = (name: string, extra = "") =>
+  `A little heart, a beautiful fragrance, and a touch of warmth. Our ${name} Wax Melts are lovingly hand-poured to create a delightful home-fragrance experience. Simply melt, relax, and let your space fill with your favorite aroma.${extra} Perfect for gifting or adding a little love to everyday moments.`;
+
+/** One wooden bowl colour design (client, 13 Dec 2026). Price, fragrance and weight are those of SOS-001. */
+const woodenBowl = (code: string, colour: string, image: string): Product => ({
+  code,
+  slug: `wooden-bowl-candle-${colour.toLowerCase()}-roses`,
+  name: `Wooden Bowl Candle – ${colour} Roses`,
+  category: "custom",
+  retail: { amount: 650, unit: "piece" },
+  bulk: { amount: 360, unit: "piece" },
+  moq: { qty: 10, unit: "piece" },
+  customizable: true,
+  priceVariesByDesign: true,
+  fragrance: "Orchid",
+  weight: "350–380 gms",
+  description: WOODEN_BOWL_COPY,
+  images: [image],
+});
 
 export const products: Product[] = [
   {
@@ -22,15 +50,11 @@ export const products: Product[] = [
     customizable: true,
     priceVariesByDesign: true,
     festive: true,
-    description:
-      "Beautifully handcrafted in rustic wooden bowls, these elegant candles are adorned with delicate wax roses in vibrant colours. The design and colour combinations can be customized to suit your preference, occasion or theme.",
-    images: [
-      "/images/products/sos-001.jpg",
-      "/images/products/sos-001-pink.jpg",
-      "/images/products/sos-001-yellow.jpg",
-      "/images/products/sos-001-ivory.jpg",
-      "/images/products/sos-001-orange.jpg",
-    ],
+    fragrance: "Orchid",
+    weight: "350–380 gms",
+    description: WOODEN_BOWL_COPY,
+    // Each colour is also its own product: SOS-023 to SOS-026.
+    images: ["/images/products/sos-001.jpg"],
   },
   {
     code: "SOS-002",
@@ -43,8 +67,10 @@ export const products: Product[] = [
     customizable: true,
     priceVariesByDesign: true,
     festive: true,
+    fragrance: "Pumpkin Spice / Banana Pie",
+    weight: "350–470 gms",
     description:
-      "Inspired by the beauty and serenity of blooming flowers, these handcrafted decorative candles feature vibrant floral designs, delicate details and elegant golden trays. A perfect addition to festive décor, gifting and special occasions. Colours and designs can be customized to suit your occasion.",
+      "Inspired by the beauty and serenity of blooming flowers, these handcrafted decorative candles feature vibrant floral designs, delicate details and elegant golden trays. A perfect addition to festive décor, gifting and special occasions. Customization available in colors and designs to suit your occasion and preferences.",
     images: [
       "/images/products/sos-002.jpg",
       "/images/products/sos-002-lotus-blue.jpg",
@@ -67,8 +93,10 @@ export const products: Product[] = [
     moq: { qty: 10, unit: "piece" },
     customizable: true,
     priceVariesByDesign: true,
+    fragrance: "Pumpkin Spice / Banana Pie",
+    weight: "750–850 gms",
     description:
-      "A stunning handcrafted candle featuring vibrant colour and delicate floral and botanical details. Set in a beautiful glass bowl, this elegant creation brings warmth, beauty and serenity to any space. Perfect for festive décor, thoughtful gifting and special occasions. Colours and designs can be customized.",
+      "A stunning handcrafted candle featuring a vibrant color & delicate floral and botanical details. Set in a beautiful glass bowl, this elegant creation brings a touch of warmth, beauty and serenity to any space. Perfect for festive décor, thoughtful gifting and special occasions. Customization is available in colors, designs to suit your preferences and celebrations.",
     images: ["/images/products/sos-003.jpg"],
     instagramUrl: "https://www.instagram.com/p/DNlOajIzYKF/",
   },
@@ -81,7 +109,9 @@ export const products: Product[] = [
     bulk: { amount: 295, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: true,
-    description: SHARED_JAR_COPY,
+    fragrance: "Coffee",
+    weight: "350–400 gms",
+    description: JAR_COPY,
     images: ["/images/products/sos-004-jar.jpg", "/images/products/sos-004-jar-infographic.jpg"],
     instagramUrl: "https://www.instagram.com/p/DC08_ugyALx/",
   },
@@ -94,7 +124,9 @@ export const products: Product[] = [
     bulk: { amount: 310, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: false,
-    description: SHARED_JAR_COPY,
+    fragrance: "Ocean Mist / Arctic Breeze",
+    weight: "350–400 gms",
+    description: JAR_COPY,
     images: ["/images/products/sos-005-jar.jpg", "/images/products/sos-005-jar-infographic.jpg"],
     instagramUrl: "https://www.instagram.com/p/Db_JGetzyQq/",
   },
@@ -107,7 +139,9 @@ export const products: Product[] = [
     bulk: { amount: 295, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: false,
-    description: SHARED_JAR_COPY,
+    fragrance: "Vanilla",
+    weight: "350–400 gms",
+    description: JAR_COPY,
     images: ["/images/products/sos-006-jar.jpg", "/images/products/sos-006-jar-infographic.jpg"],
   },
   {
@@ -119,7 +153,9 @@ export const products: Product[] = [
     bulk: { amount: 291, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: false,
-    description: SHARED_JAR_COPY,
+    fragrance: "Lavender",
+    weight: "350–400 gms",
+    description: JAR_COPY,
     images: ["/images/products/sos-007.jpg", "/images/products/sos-007-jar-infographic.jpg"],
     instagramUrl: "https://www.instagram.com/p/DUYtSjyjLog/",
   },
@@ -128,15 +164,16 @@ export const products: Product[] = [
     slug: "surprise-jar",
     name: "Surprise Jar",
     category: "decorative",
-    retail: { amount: 850, unit: "piece" },
+    retail: { amount: 950, unit: "piece" },
     bulk: { quote: true },
     moq: { qty: 5, unit: "jar" },
     customizable: true,
+    fragrance: "Pumpkin Spice or Banana Pie",
+    weight: "750 gms",
     description:
-      "A candle as unique as the moment you light it. No two Surprise Jars are ever the same — each is hand-poured and decorated with a unique combination of colours, shapes and designs. The candle shown is one of many possible designs, so yours may feature a different one, making it truly one of a kind.",
+      "A candle that is as unique as the moment you light it! The Surprise Jar Collection is called “Surprise” for a reason — no two candle designs are ever the same. Each jar is thoughtfully hand-poured and decorated with a unique combination of colors, shapes and designs, making every candle a delightful surprise. Please note: the candle shown in the image is one of the many possible designs from our Surprise Jar Collection. Your candle may feature a different design, making it truly one of a kind. Customization available in colors and designs to suit your occasion and preferences.",
     details: [
       "Bulk price depends on the customization requested.",
-      "Minimum 5 jars to qualify for the bulk price discount.",
       "More design ideas on Instagram: @shades_of_soy.",
     ],
     images: ["/images/products/sos-008-label.jpg", "/images/products/sos-008-design.jpg"],
@@ -151,11 +188,13 @@ export const products: Product[] = [
     bulk: { amount: 320, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: false,
+    fragrance: "Cherry Blossom",
+    weight: "350–400 gms",
     description:
-      "Bring the beauty of blooming flowers into your space with handcrafted floral candles. Each candle is designed with vibrant daisy-inspired blooms, making every piece a unique blend of art, fragrance and warmth. Perfect for gifting, home décor or adding a cheerful touch to any corner.",
+      "Bring the beauty of blooming flowers into your space with our handcrafted floral candles. Each candle is thoughtfully designed with vibrant daisy-inspired blooms, making every piece a unique blend of art, fragrance, and warmth. Perfect for gifting, home décor, or adding a cheerful touch to any corner. Hand-poured with love for moments that deserve to bloom.",
     images: ["/images/products/sos-009.jpg"],
-    // NOTE: URL as extracted from the PDF (line-wrapped) — verify it opens.
-    instagramUrl: "https://www.instagram.com/p/CqYuTRSa_g/",
+    // Sent by the client on 13 Dec 2026 (the catalogue's printed link was cut off).
+    instagramUrl: "https://www.instagram.com/p/C-qYuTRSa_g/",
   },
   {
     code: "SOS-010",
@@ -166,8 +205,8 @@ export const products: Product[] = [
     bulk: { amount: 80, unit: "pack" },
     moq: { qty: 50, unit: "pack" },
     customizable: false,
-    description:
-      "A little heart, a beautiful fragrance and a touch of warmth. Lovingly hand-poured for a delightful home-fragrance experience — simply melt, relax and let your space fill with your favourite aroma. Perfect for gifting or adding a little love to everyday moments.",
+    fragrance: "Mixed",
+    description: HEART_MELT_COPY("Big Heart", " 20 pcs of big hearts in one pack."),
     images: ["/images/products/sos-010-pack.jpg", "/images/products/wax-melts-pouch.jpg"],
   },
   {
@@ -179,8 +218,9 @@ export const products: Product[] = [
     bulk: { amount: 70, unit: "pack" },
     moq: { qty: 50, unit: "pack" },
     customizable: false,
-    description:
-      "A little heart, a beautiful fragrance and a touch of warmth. Lovingly hand-poured for a delightful home-fragrance experience — simply melt, relax and let your space fill with your favourite aroma. Perfect for gifting or adding a little love to everyday moments.",
+    fragrance: "Mixed",
+    weight: "100 gms",
+    description: HEART_MELT_COPY("Mini Heart"),
     images: ["/images/products/sos-011-pack.jpg", "/images/products/wax-melts-pouch.jpg"],
   },
   {
@@ -188,12 +228,18 @@ export const products: Product[] = [
     slug: "heart-garden-wooden-candle",
     name: "Heart Garden Wooden Candle",
     category: "custom",
-    retail: { amount: 1250, unit: "piece" },
-    bulk: { amount: 600, unit: "piece" },
+    retail: { amount: 1050, unit: "piece" },
+    bulk: { amount: 450, unit: "piece" },
     moq: { qty: 10, unit: "piece" },
     customizable: true,
     festive: true,
-    description: null,
+    fragrance: "Orchid",
+    weight: "450 gms",
+    description:
+      "A beautiful blend of artistry and elegance, this handcrafted heart-shaped candle features an enchanting arrangement of delicate floral embellishments in shades of pink, complemented by subtle purple accents. Set in a rustic wooden heart-shaped container, its intricate detailing makes it a statement décor piece. Perfect for adding a romantic touch to your interiors or gifting on special occasions, this floral creation brings together craftsmanship, charm and timeless elegance.",
+    details: [
+      "Multiple designs available in stock. Please browse through all the product pictures to explore the available designs and select your favorite before placing your order.",
+    ],
     images: [
       "/images/products/sos-012-ivory.jpg",
       "/images/products/sos-012-violet.jpg",
@@ -204,89 +250,152 @@ export const products: Product[] = [
   },
   {
     code: "SOS-013",
-    slug: "multi-color-shot-glasses",
-    name: "Multi Color Shot Glasses",
-    category: "decorative",
-    retail: { amount: 250, unit: "piece" },
-    bulk: { quote: true },
-    moq: { qty: 50, unit: "piece" },
-    customizable: true,
-    description: null,
-    details: ["Bulk quote depends on customization."],
-    images: [],
-  },
-  {
-    code: "SOS-014",
-    slug: "grid-glass-jar",
-    name: "Grid Glass Jar",
-    // Client, Dec 2026: Grid Jar belongs with the jar candles (Classic Jar).
+    slug: "amber-grid-glass-jar",
+    name: "Amber Grid Glass Jar",
     category: "jar",
     retail: { amount: 1050, unit: "piece" },
     bulk: { amount: 420, unit: "piece" },
     moq: { qty: 10, unit: "piece" },
     customizable: false,
-    description: "Available in amber and green colours.",
-    images: [
-      "/images/products/sos-014-amber.jpg",
-      "/images/products/sos-014-green.jpg",
-      "/images/products/sos-014-amber-infographic.jpg",
-      "/images/products/sos-014-green-infographic.jpg",
-    ],
+    fragrance: "Ocean Mist",
+    weight: "850–950 gms",
+    description: GRID_COPY("amber"),
+    images: ["/images/products/sos-014-amber.jpg", "/images/products/sos-014-amber-infographic.jpg"],
+  },
+  {
+    code: "SOS-014",
+    slug: "emerald-green-grid-glass-jar",
+    name: "Emerald Green Grid Glass Jar",
+    category: "jar",
+    retail: { amount: 1050, unit: "piece" },
+    bulk: { amount: 420, unit: "piece" },
+    moq: { qty: 10, unit: "piece" },
+    customizable: false,
+    fragrance: "Ocean Mist",
+    weight: "850–950 gms",
+    // The catalogue repeats the amber text here; only the glass colour is changed.
+    description: GRID_COPY("emerald green"),
+    images: ["/images/products/sos-014-green.jpg", "/images/products/sos-014-green-infographic.jpg"],
   },
   {
     code: "SOS-015",
-    slug: "the-floating-peony",
-    name: "The Floating Peony",
-    // Client, Dec 2026: listed under Other Candles.
-    category: "other",
-    retail: { amount: 250, unit: "piece" },
-    bulk: { amount: 90, unit: "piece" },
-    moq: { qty: 50, unit: "piece" },
-    customizable: true,
-    description: null,
-    images: ["/images/products/sos-015-peony.jpg"],
+    slug: "pichwai-jar-candle",
+    name: "The Pichwai Jar",
+    // The catalogue lists it under "Other"; the client's own screenshots show it with the jar candles.
+    category: "jar",
+    retail: { amount: 650, unit: "piece" },
+    bulk: { amount: 350, unit: "piece" },
+    moq: { qty: 5, unit: "piece" },
+    customizable: false,
+    fragrance: "Oudh",
+    weight: "500–600 gms",
+    description:
+      "Add a touch of traditional Indian elegance to your space with this beautifully designed red decorative candle jar, featuring intricate cow motifs and a luxurious crystal-finish lid. A perfect blend of ethnic artistry and handcrafted charm, ideal for festive décor, thoughtful gifting and elegant home styling. Available in yellow, red and blue color designs.",
+    images: [
+      "/images/products/sos-025-red.jpg",
+      "/images/products/sos-025-red-open.jpg",
+      "/images/products/sos-025-yellow.jpg",
+      "/images/products/sos-025-yellow-open.jpg",
+    ],
   },
   {
     code: "SOS-016",
-    slug: "the-floating-snowflake",
-    name: "The Floating Snowflake",
-    // Client, Dec 2026: listed under Other Candles.
-    category: "other",
-    retail: { amount: 250, unit: "piece" },
-    bulk: { amount: 90, unit: "piece" },
-    moq: { qty: 50, unit: "piece" },
-    customizable: true,
-    description: null,
-    images: ["/images/products/sos-016-snowflake.jpg"],
+    slug: "ghost-wax-melts",
+    name: "The Ghost Wax Melts",
+    category: "wax-melt",
+    retail: { amount: 250, unit: "pack" },
+    bulk: { amount: 100, unit: "pack" },
+    moq: { qty: 50, unit: "pack" },
+    customizable: false,
+    fragrance: "Mixed",
+    // The catalogue text names the Skull melts here by mistake; "Ghost" is used instead.
+    description:
+      "A little scare, a beautiful fragrance, and a touch of spook. Not all things spooky have to be scary! Our Ghost Wax Melts are here to add a wickedly beautiful touch to your Halloween celebrations. 5 pcs of random Ghost wax melts in each pack.",
+    details: ["5 pcs per pack.", "Much bigger in size than our other wax melts."],
+    images: ["/images/products/sos-024-pumpkins.jpg", "/images/products/sos-024-bat-skull.jpg"],
   },
   {
     code: "SOS-017",
-    slug: "pillar-candle",
-    name: "Pillar Candle",
-    // Client, Dec 2026: listed under Other Candles.
+    slug: "the-floating-peony",
+    name: "The Floating Peony",
     category: "other",
-    retail: { amount: 250, unit: "piece" },
+    retail: { amount: 300, unit: "set" },
     bulk: { amount: 90, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
     customizable: true,
-    description: null,
-    images: ["/images/products/sos-017-red-white.jpg", "/images/products/sos-017-orange-red.jpg"],
+    fragrance: "Mixed",
+    weight: "70 gms",
+    description:
+      "A beautifully handcrafted, multi-layered floral candle featuring intricate rose-inspired petals, adding an elegant and luxurious touch to any space. Perfect for festive décor, special occasions, and thoughtful gifting. Available in customizable colors and fragrances. The color shown in the image is for reference purposes only.",
+    details: ["Set of 2 candles."],
+    images: ["/images/products/sos-015-peony.jpg"],
   },
   {
     code: "SOS-018",
+    slug: "the-floating-snowflake",
+    name: "The Floating Snowflake",
+    category: "other",
+    retail: { amount: 300, unit: "set" },
+    bulk: { amount: 90, unit: "piece" },
+    moq: { qty: 50, unit: "piece" },
+    customizable: true,
+    fragrance: "Mixed",
+    weight: "76 gms per candle",
+    description:
+      "An intricately handcrafted floral candle in a Snowflake Design set of 2 featuring beautiful mandala-inspired detailing and layered designs, perfect for adding an artistic and elegant touch to your home décor or gifting collection. Colors and fragrances can be customized as per your preference. The colors shown in the image are for reference purposes only.",
+    details: ["Set of 2 candles."],
+    images: ["/images/products/sos-016-snowflake.jpg"],
+  },
+  {
+    code: "SOS-019",
+    slug: "skull-wax-melts",
+    name: "Skull Wax Melts",
+    category: "wax-melt",
+    retail: { amount: 180, unit: "pack" },
+    bulk: { amount: 70, unit: "pack" },
+    moq: { qty: 50, unit: "pack" },
+    customizable: false,
+    fragrance: "Mixed",
+    weight: "100 gms",
+    description:
+      "A little scare, a beautiful fragrance, and a touch of spook. Not all things spooky have to be scary! Our black & ivory Skull Wax Melts are here to add a wickedly beautiful touch to your Halloween celebrations.",
+    // Client, 13 Dec 2026: the front of the packet is the thumbnail.
+    images: ["/images/products/sos-023-skull.jpg"],
+  },
+  {
+    code: "SOS-020",
+    slug: "pillar-candle",
+    name: "Pillar Candle",
+    // Client, 13 Dec 2026: only under Other Candles.
+    category: "other",
+    retail: { amount: 250, unit: "piece" },
+    bulk: { amount: 100, unit: "piece" },
+    moq: { qty: 10, unit: "piece" },
+    customizable: true,
+    fragrance: "Mixed",
+    weight: "70 gms",
+    description:
+      "A uniquely handcrafted honeycomb textured pillar candle featuring an eye-catching honeycomb-inspired geometric texture, adding a contemporary and artistic touch to your home décor. Perfect for festive styling, statement décor, and elegant gifting. Colors and fragrances can be customized as per your preference. The colors shown in the image are for reference purposes only.",
+    images: ["/images/products/sos-017-red-white.jpg", "/images/products/sos-017-orange-red.jpg"],
+  },
+  {
+    code: "SOS-021",
     slug: "diya-set-of-6",
     name: "Diya Set of 6",
     category: "diya",
     retail: { amount: 320, unit: "box" },
     bulk: { amount: 250, unit: "box" },
     moq: { qty: 50, unit: "box" },
-    customizable: false,
+    customizable: true,
     festive: true,
-    description: null,
+    fragrance: "Mixed",
+    description:
+      "Add a charming touch to your celebrations with these handcrafted decorative wax diyas, featuring intricate terracotta-style detailing and beautiful pink floral accents. Perfect for festive décor, pooja ceremonies and thoughtful gifting, bringing warmth and elegance to every occasion.",
+    details: ["6 pcs per box."],
     images: ["/images/products/sos-018-blue.jpg", "/images/products/sos-018-pink.jpg"],
   },
   {
-    code: "SOS-019",
+    code: "SOS-022",
     slug: "mini-bubble-pack-of-4",
     name: "Mini Bubble Pack of 4",
     // Client, 9 Dec 2026: Mini Bubble goes under Other Candles (it is also listed with the decorative designs).
@@ -295,12 +404,21 @@ export const products: Product[] = [
     bulk: { amount: 250, unit: "box" },
     moq: { qty: 50, unit: "box" },
     customizable: true,
-    description: null,
-    images: [],
+    fragrance: "Mixed",
+    description:
+      "A charming set of handcrafted bubble flower candles featuring a playful, sculptural design with smooth, rounded petals. Perfect for adding a modern, aesthetic touch to your décor or as a unique gifting option. Colors and fragrances can be customized as per your preference. The colors shown in the image are for reference purposes only.",
+    details: ["4 pcs per pack."],
+    // Photo from the client's own Instagram post, sent on 13 Dec 2026.
+    images: ["/images/products/sos-022-mini-bubble.jpg"],
+    instagramUrl: "https://www.instagram.com/p/CftfUyPvoTT/",
   },
-  // ---- Added Dec 2026 (client feedback). Prices and descriptions are still pending from the client. ----
+  // ---- Not in the catalogue. Added from the client's WhatsApp messages, December 2026. ----
+  woodenBowl("SOS-023", "Pink", "/images/products/sos-028-pink.jpg"),
+  woodenBowl("SOS-024", "Yellow", "/images/products/sos-029-yellow.jpg"),
+  woodenBowl("SOS-025", "Orange", "/images/products/sos-030-orange.jpg"),
+  woodenBowl("SOS-026", "Ivory", "/images/products/sos-031-ivory.jpg"),
   {
-    code: "SOS-020",
+    code: "SOS-027",
     slug: "the-christmas-boat",
     name: "The Christmas Boat",
     category: "diya",
@@ -318,7 +436,7 @@ export const products: Product[] = [
     ],
   },
   {
-    code: "SOS-021",
+    code: "SOS-028",
     slug: "the-christmas-bowl",
     name: "The Christmas Bowl",
     category: "diya",
@@ -335,7 +453,7 @@ export const products: Product[] = [
     ],
   },
   {
-    code: "SOS-022",
+    code: "SOS-029",
     slug: "christmas-tree-candle",
     name: "Christmas Tree Candle",
     category: "diya",
@@ -352,65 +470,24 @@ export const products: Product[] = [
     ],
   },
   {
-    code: "SOS-023",
-    slug: "skull-wax-melts",
-    name: "Skull Wax Melts",
-    category: "wax-melt",
-    group: "skull",
-    retail: null,
-    launchingSoon: true,
-    customizable: false,
-    description: null,
-    images: ["/images/products/sos-023-skull.jpg"],
-  },
-  {
-    code: "SOS-024",
-    slug: "ghost-wax-melts",
-    name: "Ghost Wax Melts",
-    category: "wax-melt",
-    group: "ghost",
-    retail: null,
-    launchingSoon: true,
-    customizable: false,
-    description: null,
-    // The "Ghost Melts" photo received on 10 Dec 2026 shows pumpkins; waiting for the right picture.
-    images: [],
-  },
-  {
-    code: "SOS-025",
-    slug: "pichwai-jar-candle",
-    name: "Pichwai Jar Candle",
-    category: "jar",
-    retail: null,
-    launchingSoon: true,
-    customizable: false,
-    description: null,
-    images: [
-      "/images/products/sos-025-red.jpg",
-      "/images/products/sos-025-red-open.jpg",
-      "/images/products/sos-025-yellow.jpg",
-      "/images/products/sos-025-yellow-open.jpg",
-    ],
-  },
-  {
-    code: "SOS-026",
+    code: "SOS-030",
     slug: "rose-bud-candle",
     name: "Rose Bud Candle",
     category: "other",
-    retail: null,
+    retail: { amount: 250, unit: "piece" },
     customizable: false,
     description: null,
     images: ["/images/products/sos-026-rose-bud.jpg"],
   },
   {
-    code: "SOS-027",
+    code: "SOS-031",
     slug: "halloween-hamper",
     name: "Halloween Hamper",
     category: "diya",
-    retail: null,
+    retail: { amount: 650, unit: "hamper" },
     festive: true,
     customizable: false,
-    description: null,
+    description: "Includes 1 pumpkin candle and 2 big bubble candles.",
     images: ["/images/products/sos-027-hamper.jpg"],
   },
 ];

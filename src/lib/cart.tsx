@@ -34,7 +34,8 @@ export interface GiftBox {
   total: number;
 }
 
-const STORAGE_KEY = "sos-cart-v1";
+// v2: product codes were renumbered to match the December 2026 catalogue, so v1 carts are not reused.
+const STORAGE_KEY = "sos-cart-v2";
 export const MAX_QTY = 999;
 export const MAX_NOTE = 200;
 const BOX_ID = /^box-[a-z0-9]{1,16}$/;

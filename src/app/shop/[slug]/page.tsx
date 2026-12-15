@@ -68,7 +68,7 @@ export default async function ProductPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="text-xs tracking-wider text-charcoal/70">
             <Link href="/shop" className="hover:text-forest">Shop</Link>
             <span className="mx-2">/</span>
-            <Link href={`/shop?category=${p.category === "diya" ? "festive" : p.category === "wax-melt" && p.group ? `${p.group}-melt` : p.category}`} className="hover:text-forest">{categoryLabel(p.category)}</Link>
+            <Link href={`/shop?category=${p.category === "diya" ? "festive" : p.category}`} className="hover:text-forest">{categoryLabel(p.category)}</Link>
             <span className="mx-2">/</span>
             <span aria-current="page" className="text-forest">{p.name}</span>
           </nav>
@@ -86,6 +86,13 @@ export default async function ProductPage({ params }: Props) {
               {categoryLabel(p.category)} ·{" "}
               {p.customizable ? "Customization available" : "Customization not available"}
             </p>
+            {(p.fragrance || p.weight) && (
+              <p className="mt-2 text-sm text-charcoal/75" data-testid="pdp-specs">
+                {p.fragrance && <>Fragrance: <strong className="font-medium text-charcoal">{p.fragrance}</strong></>}
+                {p.fragrance && p.weight && " · "}
+                {p.weight && <>Weight: <strong className="font-medium text-charcoal">{p.weight}</strong></>}
+              </p>
+            )}
 
             <p className="mt-6 max-w-prose leading-relaxed text-charcoal/80">
               {p.description ?? "Full product details are coming soon. Message us on WhatsApp for more information."}
@@ -119,6 +126,8 @@ export default async function ProductPage({ params }: Props) {
                     <ul className="list-disc space-y-1.5 pl-5">
                       <li>Product code: {p.code}</li>
                       <li>Category: {categoryLabel(p.category)}</li>
+                      {p.fragrance && <li>Fragrance: {p.fragrance}</li>}
+                      {p.weight && <li>Weight: {p.weight}</li>}
                       <li>
                         Bulk orders: <Link href="/bulk-gifting#enquiry" className="underline decoration-gold underline-offset-2">send a bulk enquiry</Link>
                       </li>

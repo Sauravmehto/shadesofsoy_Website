@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AtSign } from "lucide-react";
+import { InstagramReels } from "@/components/home/InstagramReels";
 import { StoryPhotoGrid } from "@/components/home/StoryPhotoGrid";
+import { exhibitionReels, highlights } from "@/data/instagram";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { BotanicalLine } from "@/components/svg/BotanicalLine";
@@ -73,6 +76,28 @@ export default function OurStoryPage() {
           <div className="pb-8">
             <StoryPhotoGrid />
           </div>
+        </div>
+      </section>
+
+      <section className="section bg-ivory" aria-labelledby="stall-h">
+        <div className="container-x">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Exhibitions</p>
+            <h2 id="stall-h" className="h2 mt-4 text-forest">From our little candle studio to a stall full of love</h2>
+            <p className="mt-5 leading-relaxed text-charcoal/80">
+              A little glimpse of the Shades of Soy exhibition stall — filled with handcrafted soy wax candles, unique
+              designs, beautiful fragrances, festive vibes and lots of love. From pouring our first candle to
+              showcasing our creations at an exhibition, this journey means the world to us.
+            </p>
+          </Reveal>
+          <Reveal className="mt-12">
+            <InstagramReels reels={exhibitionReels} />
+          </Reveal>
+          <Reveal className="mt-10 text-center">
+            <a href={highlights.nightMarket.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest">
+              <AtSign size={16} aria-hidden /> Night Market 2024 on Instagram
+            </a>
+          </Reveal>
         </div>
       </section>
 

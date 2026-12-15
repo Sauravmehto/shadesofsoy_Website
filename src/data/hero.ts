@@ -26,6 +26,8 @@ export interface HeroSlide {
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
   media: HeroMedia;
+  /** Light slide (client mockups, 13 Dec 2026): dark text on this cream panel colour instead of brand green. */
+  light?: string;
 }
 
 /** Five slides, in the order set by the client (change notes, 1 December 2026). */
@@ -48,7 +50,9 @@ export const heroSlides: HeroSlide[] = [
     text: "Choose your candles, add thoughtful extras and a gift message — we pack it all together in one box.",
     primary: { label: "Build Your Box", href: "/custom-orders#build" },
     secondary: { label: "Custom Gifting", href: "/custom-orders" },
-    media: { type: "giftbox" },
+    // Layout and picture from the client's mockup (13 Dec 2026); the picture is the part without text or header.
+    light: "#efd6bb",
+    media: { type: "image", src: "/images/hero/build-your-box.jpg", alt: "Green Shades of Soy gift box with gold logo, beside a candle and white flowers", position: "40% 50%" },
   },
   {
     // Slide 3 — Bulk & Corporate Orders.
@@ -83,6 +87,8 @@ export const heroSlides: HeroSlide[] = [
     title: "Not sure where to start?",
     text: "Pick a style — Floral & Decorative, Classic Jar, Statement Bowl or Surprise Jar — and see the candles that suit it.",
     primary: { label: "Find Your Candle", href: "/shop/find-your-candle" },
-    media: { type: "image", src: "/images/hero/daisy.jpg", alt: "Daisy Blossom candles in colourful jars" },
+    // Layout and picture from the client's mockup (13 Dec 2026); the site keeps its original logo in the header.
+    light: "#f8e8d6",
+    media: { type: "image", src: "/images/hero/find-your-candle.jpg", alt: "Daisy flower candles in green and cream bowls" },
   },
 ];

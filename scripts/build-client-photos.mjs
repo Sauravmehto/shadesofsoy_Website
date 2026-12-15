@@ -10,7 +10,6 @@ const images = path.join(root, "public", "images");
 const FEST = "For Festive Picks/Festive Picks";
 const JAR = "This is only for Jar/Jar candles";
 const WAX = "Only for Wax melts/Wax melts";
-const BOWL = "Wooden bowl";
 const OTHER = "other candles";
 
 /**
@@ -21,10 +20,10 @@ const OTHER = "other candles";
  *  keep: use only this top fraction of the picture.
  */
 const photos = [
-  ["sos-001-pink", `${BOWL}/image0.png`],
-  ["sos-001-yellow", `${BOWL}/image1.png`],
-  ["sos-001-ivory", `${BOWL}/image2.png`],
-  ["sos-001-orange", `${BOWL}/image3.png`],
+  ["sos-028-pink", "wooden bowls pink.jpeg", { pos: 0.58 }],
+  ["sos-029-yellow", "wooden bowls yellow.jpeg"],
+  ["sos-030-orange", "wooden bowls orange.jpeg"],
+  ["sos-031-ivory", "wooden bowls skin.jpeg"],
   // Urli -4 is the same picture as the existing sos-002.jpg, so it is not repeated.
   ["sos-002-lotus-blue", `${FEST}/Urli-7.jpeg`],
   ["sos-002-orange", `${FEST}/Urli-1.jpeg`],
@@ -74,8 +73,12 @@ const photos = [
   ["sos-022-ivory", `${FEST}/Christmas Tree image 1.jpeg`, { pos: 0.35 }],
   ["sos-022-green", `${FEST}/Christmas Tree image 2.jpeg`, { pos: 0.4 }],
   ["sos-022-wide", `${FEST}/Christmas Tree image 4.jpeg`],
-  ["sos-023-skull", `${WAX}/Skull Melts.jpeg`, { pos: 0.6 }],
-  // "Ghost Melts.jpeg" shows pumpkins, so SOS-024 has no photo until the client sends the right one.
+  // Client, 13 Dec 2026: the front of the packet is the thumbnail, so the crop starts at the top.
+  ["sos-023-skull", `${WAX}/Skull Melts.jpeg`, { pos: 0.03 }],
+  // Mini Bubble: photo from the client's own Instagram post (sent 13 Dec 2026).
+  ["sos-022-mini-bubble", "mini bubble instagram.jpg"],
+  ["sos-024-pumpkins", "wax melts only but a lot bigger in size.jpeg", { pos: 0.45 }],
+  ["sos-024-bat-skull", "wax melts only but a lot bigger in size 2.jpeg"],
   ["sos-025-red", `${JAR}/REd pichwai image 1.jpeg`],
   ["sos-025-red-open", `${JAR}/REd image 2.jpeg`],
   ["sos-025-yellow", `${JAR}/Yelow Image 1.jpeg`],
@@ -113,3 +116,19 @@ await sharp(path.join(images, "surprise jar 2.jpeg"))
   .jpeg({ quality: 84, mozjpeg: true })
   .toFile(path.join(images, "hero", "surprise-jar.jpg"));
 console.log("hero photo done");
+
+// Slides 2 and 5: the client's own mockups (13 Dec 2026). Only the picture part is used: the mockup's
+// header, logo and words are cut off, because the site draws those itself (with the original logo).
+for (const [name, file, left] of [
+  ["build-your-box", "slide 2 build your box (client mockup).png", 690],
+  ["find-your-candle", "slide 5 find your candle (client mockup).png", 615],
+]) {
+  const input = path.join(images, file);
+  const { width, height } = await sharp(input).metadata();
+  await sharp(input)
+    .extract({ left, top: 157, width: width - left, height: height - 157 })
+    .withIccProfile("srgb")
+    .jpeg({ quality: 90, mozjpeg: true })
+    .toFile(path.join(images, "hero", `${name}.jpg`));
+}
+console.log("slide 2 and 5 pictures done");

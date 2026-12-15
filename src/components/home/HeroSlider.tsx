@@ -9,7 +9,7 @@ import { heroSlides, type HeroMedia } from "@/data/hero";
 
 const INTERVAL = 6000;
 
-function Media({ media, active, priority }: { media: HeroMedia; active: boolean; priority: boolean }) {
+function Media({ media, active, priority, light }: { media: HeroMedia; active: boolean; priority: boolean; light?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = video.current;
@@ -82,8 +82,10 @@ function Media({ media, active, priority }: { media: HeroMedia; active: boolean;
       fill
       priority={priority}
       sizes="(min-width:1024px) 68vw, 100vw"
+      quality={90}
       draggable={false}
-      className="object-cover"
+      // On light slides the picture's left edge fades into the cream text panel, as in the client's mockups.
+      className={`object-cover ${light ? "lg:[mask-image:linear-gradient(to_right,transparent,#000_22%)]" : ""}`}
       style={media.position ? { objectPosition: media.position } : undefined}
     />
   );
@@ -162,28 +164,29 @@ export function HeroSlider() {
                 className={`flex flex-col transition-opacity duration-700 [grid-area:1/1] lg:grid lg:h-[clamp(500px,calc(100svh-200px),660px)] lg:grid-cols-[40%_60%] ${
                   active ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
+                style={s.light ? { backgroundColor: s.light } : undefined}
               >
                 <div className="relative order-2 flex flex-1 flex-col justify-center px-6 py-10 sm:px-10 lg:order-1 lg:pr-8 lg:pl-12 xl:pl-20">
                   <div className={active ? "fade-up" : ""}>
-                    <p className="eyebrow eyebrow-lg">{s.eyebrow}</p>
-                    <Title className="mt-4 font-heading text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.05] font-normal text-ivory">
+                    <p className={`eyebrow eyebrow-lg ${s.light ? "!text-forest" : ""}`}>{s.eyebrow}</p>
+                    <Title className={`mt-4 font-heading text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.05] font-normal ${s.light ? "text-forest" : "text-ivory"}`}>
                       {s.title}
                     </Title>
-                    <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/85">{s.text}</p>
+                    <p className={`mt-5 max-w-sm text-sm leading-relaxed ${s.light ? "text-charcoal/85" : "text-ivory/85"}`}>{s.text}</p>
                     <div className="mt-8 flex flex-wrap gap-3">
-                      <Link href={s.primary.href} className="btn btn-gold">{s.primary.label}</Link>
+                      <Link href={s.primary.href} className={`btn ${s.light ? "btn-forest" : "btn-gold"}`}>{s.primary.label}</Link>
                       {s.secondary && (
-                        <Link href={s.secondary.href} className="btn btn-outline-gold">{s.secondary.label}</Link>
+                        <Link href={s.secondary.href} className={`btn ${s.light ? "btn-outline-forest" : "btn-outline-gold"}`}>{s.secondary.label}</Link>
                       )}
                     </div>
                   </div>
                 </div>
                 <div
                   className={`relative order-1 aspect-[4/3] sm:aspect-[16/9] lg:order-2 lg:aspect-auto ${
-                    s.media.type === "image" && s.media.fit === "contain" ? "bg-forest" : "bg-forest-deep"
+                    s.light ? "" : s.media.type === "image" && s.media.fit === "contain" ? "bg-forest" : "bg-forest-deep"
                   }`}
                 >
-                  <Media media={s.media} active={active} priority={idx === 0} />
+                  <Media media={s.media} active={active} priority={idx === 0} light={s.light} />
                 </div>
               </div>
             );
