@@ -22,26 +22,30 @@ const fromCatalogue: InstagramItem[] = products
 export const instagramItems: InstagramItem[] = [...manual, ...fromCatalogue].slice(0, 6);
 
 /**
- * Reels the client chose for the website (WhatsApp, 13 Dec 2026), shown with Instagram's own player.
+ * Reels the client chose for the website (WhatsApp, 13 Dec 2026), shown as cards that open the reel on Instagram.
  * `id` is the code in the reel's address: https://www.instagram.com/reel/<id>/
  */
 export interface InstagramReel {
   id: string;
   title: string;
+  /** Cover picture saved from the reel itself: /public/images/instagram/reel-<id>.jpg */
+  cover: string;
 }
+
+const reel = (id: string, title: string): InstagramReel => ({ id, title, cover: `/images/instagram/reel-${id}.jpg` });
 
 /** Home page, "From our customers": the reviews reel ("Last one has written customer reviews") and repeat customers. */
 export const reviewReels: InstagramReel[] = [
-  { id: "DarnnEMznCS", title: "Love in every word: what our customers say" },
-  { id: "DfplO4CzgSD", title: "Customers who keep coming back" },
-  { id: "DKGrAkWTLnj", title: "Appreciated by every visitor at our stall" },
+  reel("DarnnEMznCS", "Love in every word: what our customers say"),
+  reel("DfplO4CzgSD", "Customers who keep coming back"),
+  reel("DKGrAkWTLnj", "Appreciated by every visitor at our stall"),
 ];
 
 /** Our Story: "the reels that we made for the exhibition we have done so far". */
 export const exhibitionReels: InstagramReel[] = [
-  { id: "DfAGV-Fz4rz", title: "From our little candle studio to a stall full of love" },
-  { id: "DfCrTJxzXSG", title: "Another exhibition this festival season" },
-  { id: "DKGrAkWTLnj", title: "Another night of hard work, appreciated" },
+  reel("DfAGV-Fz4rz", "From our little candle studio to a stall full of love"),
+  reel("DfCrTJxzXSG", "Another exhibition this festival season"),
+  reel("DKGrAkWTLnj", "Another night of hard work, appreciated"),
 ];
 
 /** Instagram story highlights (open on Instagram; they cannot be shown inside a website). */
