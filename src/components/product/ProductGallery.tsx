@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Expand, X } from "lucide-react";
 import type { Product } from "@/types/product";
@@ -9,11 +9,42 @@ import { ProductImage } from "./ProductImage";
 
 export function ProductGallery({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
+  const swipeStartX = useRef<number | null>(null);
   const has = product.images.length > 0;
+  const canSwipe = product.images.length > 1;
+  const last = product.images.length - 1;
+  const go = (delta: number) =>
+    setActive((cur) => {
+      if (!canSwipe) return cur;
+      const next = cur + delta;
+      if (next < 0) return last;
+      if (next > last) return 0;
+      return next;
+    });
 
   return (
     <div>
-      <div className="relative" style={{ viewTransitionName: `p-${product.code}` }}>
+      <div
+        className="relative touch-pan-y"
+        style={{ viewTransitionName: `p-${product.code}` }}
+        onTouchStart={(e) => {
+          if (!canSwipe) return;
+          const x = e.touches[0]?.clientX;
+          if (x === undefined) return;
+          swipeStartX.current = x;
+        }}
+        onTouchEnd={(e) => {
+          if (!canSwipe) return;
+          const start = swipeStartX.current;
+          swipeStartX.current = null;
+          if (start === null) return;
+          const end = e.changedTouches[0]?.clientX;
+          if (end === undefined) return;
+          const dx = end - start;
+          if (Math.abs(dx) < 40) return;
+          go(dx < 0 ? 1 : -1);
+        }}
+      >
         <div className="group hairline">
           <ProductImage product={product} index={active} priority sizes="(min-width:1024px) 50vw, 100vw" />
         </div>
@@ -52,6 +83,27 @@ export function ProductGallery({ product }: { product: Product }) {
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
+        )}
+
+        {canSwipe && (
+          <>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous photo"
+              className="absolute top-1/2 left-3 grid h-10 w-10 -translate-y-1/2 place-items-center bg-forest-deep/78 text-gold-light transition hover:bg-gold hover:text-forest-deep"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next photo"
+              className="absolute top-1/2 right-3 grid h-10 w-10 -translate-y-1/2 place-items-center bg-forest-deep/78 text-gold-light transition hover:bg-gold hover:text-forest-deep"
+            >
+              ›
+            </button>
+          </>
         )}
       </div>
 

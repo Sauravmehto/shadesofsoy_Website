@@ -21,6 +21,12 @@ const GRID_COPY = (glass: string) =>
 
 const HEART_MELT_COPY = (name: string, extra = "") =>
   `A little heart, a beautiful fragrance, and a touch of warmth. Our ${name} Wax Melts are lovingly hand-poured to create a delightful home-fragrance experience. Simply melt, relax, and let your space fill with your favorite aroma.${extra} Perfect for gifting or adding a little love to everyday moments.`;
+const SURPRISE_JAR_COPY =
+  "A candle that is as unique as the moment you light it! The Surprise Jar Collection is called “Surprise” for a reason — no two candle designs are ever the same. Each jar is thoughtfully hand-poured and decorated with a unique combination of colors, shapes and designs, making every candle a delightful surprise. Please note: the candle shown in the image is one of the many possible designs from our Surprise Jar Collection. Your candle may feature a different design, making it truly one of a kind. Customization available in colors and designs to suit your occasion and preferences.";
+const SURPRISE_JAR_DETAILS = [
+  "Bulk price depends on the customization requested.",
+  "More design ideas on Instagram: @shades_of_soy.",
+] as const;
 
 /** One wooden bowl colour design (client, 13 Dec 2026). Price, fragrance and weight are those of SOS-001. */
 const woodenBowl = (code: string, colour: string, image: string): Product => ({
@@ -33,9 +39,25 @@ const woodenBowl = (code: string, colour: string, image: string): Product => ({
   moq: { qty: 10, unit: "piece" },
   customizable: true,
   priceVariesByDesign: true,
-  fragrance: "Orchid",
+  fragrance: "Cherry Blossom",
   weight: "350–380 gms",
   description: WOODEN_BOWL_COPY,
+  images: [image],
+});
+
+const surpriseJarVariant = (code: string, slug: string, name: string, image: string): Product => ({
+  code,
+  slug,
+  name,
+  category: "decorative",
+  retail: { amount: 950, unit: "piece" },
+  bulk: { quote: true },
+  moq: { qty: 5, unit: "jar" },
+  customizable: true,
+  fragrance: "Coffee",
+  weight: "750 gms",
+  description: SURPRISE_JAR_COPY,
+  details: [...SURPRISE_JAR_DETAILS],
   images: [image],
 });
 
@@ -51,11 +73,11 @@ export const products: Product[] = [
     customizable: true,
     priceVariesByDesign: true,
     festive: true,
-    fragrance: "Orchid",
+    fragrance: "Cherry Blossom",
     weight: "350–380 gms",
     description: WOODEN_BOWL_COPY,
     // Each colour is also its own product: SOS-023 to SOS-026.
-    images: ["/images/products/sos-001.jpg"],
+    images: ["/images/products/sos-001.jpg", "/images/products/sos-001-pink-hearts-bowl.jpg"],
   },
   {
     code: "SOS-002",
@@ -109,7 +131,8 @@ export const products: Product[] = [
     retail: { amount: 450, unit: "piece" },
     bulk: { amount: 295, unit: "piece" },
     moq: { qty: 50, unit: "piece" },
-    customizable: true,
+    // Client, 16 Dec 2026: customization removed for all jar candles.
+    customizable: false,
     fragrance: "Coffee",
     weight: "350–400 gms",
     description: JAR_COPY,
@@ -169,14 +192,10 @@ export const products: Product[] = [
     bulk: { quote: true },
     moq: { qty: 5, unit: "jar" },
     customizable: true,
-    fragrance: "Pumpkin Spice or Banana Pie",
+    fragrance: "Coffee",
     weight: "750 gms",
-    description:
-      "A candle that is as unique as the moment you light it! The Surprise Jar Collection is called “Surprise” for a reason — no two candle designs are ever the same. Each jar is thoughtfully hand-poured and decorated with a unique combination of colors, shapes and designs, making every candle a delightful surprise. Please note: the candle shown in the image is one of the many possible designs from our Surprise Jar Collection. Your candle may feature a different design, making it truly one of a kind. Customization available in colors and designs to suit your occasion and preferences.",
-    details: [
-      "Bulk price depends on the customization requested.",
-      "More design ideas on Instagram: @shades_of_soy.",
-    ],
+    description: SURPRISE_JAR_COPY,
+    details: [...SURPRISE_JAR_DETAILS],
     images: ["/images/products/sos-008-label.jpg", "/images/products/sos-008-design.jpg"],
     instagramUrl: "https://www.instagram.com/p/DDJLRfbybkH/",
   },
@@ -276,7 +295,8 @@ export const products: Product[] = [
     weight: "850–950 gms",
     // The catalogue repeats the amber text here; only the glass colour is changed.
     description: GRID_COPY("emerald green"),
-    images: ["/images/products/sos-014-green.jpg", "/images/products/sos-014-green-infographic.jpg"],
+    // Client, 16 Dec 2026: use the latest approved poster as the second image for Emerald Green jar.
+    images: ["/images/products/sos-014-green.jpg", "/images/products/sos-014-green-client-2.jpg"],
   },
   {
     code: "SOS-015",
@@ -297,6 +317,7 @@ export const products: Product[] = [
       "/images/products/sos-025-red-open.jpg",
       "/images/products/sos-025-yellow.jpg",
       "/images/products/sos-025-yellow-open.jpg",
+      "/images/products/sos-025-blue.jpg",
     ],
   },
   {
@@ -455,6 +476,8 @@ export const products: Product[] = [
       "/images/products/sos-021-wooden-1.jpg",
       "/images/products/sos-021-wooden-2.jpg",
       "/images/products/sos-021-wooden-3.jpg",
+      "/images/products/sos-021-wooden-4.jpg",
+      "/images/products/sos-021-wooden-5.jpg",
     ],
   },
   {
@@ -488,6 +511,34 @@ export const products: Product[] = [
       "A single rose bud, sculpted petal by petal and hand-poured with natural soy wax. Elegant on its own or as a sweet little gift for someone you love. The colour can be customized to suit your occasion or theme.\n\nA little bloom of warmth, handcrafted with love by Shades of Soy!",
     images: ["/images/products/sos-026-rose-bud.jpg"],
   },
+  {
+    code: "SOS-033",
+    slug: "evil-eye-hanging-add-on",
+    name: "Evil Eye Hanging (Add-on)",
+    category: "other",
+    retail: { amount: 250, unit: "piece" },
+    customizable: false,
+    description:
+      "A decorative evil-eye hanging add-on for your gift box. Add this piece to make your gifting setup more festive and complete.",
+    // Client, 17 Dec 2026: add-on price fixed at 250 per piece.
+    images: [],
+  },
+  surpriseJarVariant("SOS-034", "surprise-jar-signature-design", "Surprise Jar - Signature Design", "/images/products/sos-034-surprise-coffee-label.jpg"),
+  surpriseJarVariant("SOS-035", "surprise-jar-floral-design", "Surprise Jar - Floral Design", "/images/products/sos-008-design.jpg"),
+  {
+    ...surpriseJarVariant("SOS-036", "surprise-jar-berry-delight-label", "Surprise Jar - Berry Delight (Label)", "/images/products/sos-036-surprise-berry-label.jpg"),
+    fragrance: "Cherry Blossom",
+  },
+  {
+    ...surpriseJarVariant("SOS-037", "surprise-jar-berry-delight-glass", "Surprise Jar - Berry Delight (Glass View)", "/images/products/sos-037-surprise-berry-glass.jpg"),
+    fragrance: "Cherry Blossom",
+  },
+  {
+    ...surpriseJarVariant("SOS-038", "surprise-jar-berry-delight-top", "Surprise Jar - Berry Delight (Top View)", "/images/products/sos-038-surprise-berry-top.jpg"),
+    fragrance: "Cherry Blossom",
+  },
+  surpriseJarVariant("SOS-039", "surprise-jar-classic-label", "Surprise Jar - Classic Label", "/images/products/sos-039-surprise-coffee-back.jpg"),
+  surpriseJarVariant("SOS-040", "surprise-jar-mocha-wave", "Surprise Jar - Mocha Wave", "/images/products/sos-040-surprise-coffee-top.jpg"),
   {
     code: "SOS-031",
     slug: "halloween-hamper",

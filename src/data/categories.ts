@@ -25,8 +25,9 @@ export const isCandle = (p: Product) => p.category !== "wax-melt";
 const WOODEN_BOWL_CODES = ["SOS-001", "SOS-023", "SOS-024", "SOS-025", "SOS-026"];
 
 /** Custom Gifting Candles and Decorative Candles show the same designs — no jars, diyas or pillar candle. */
+const SURPRISE_JAR_CODES = ["SOS-008", "SOS-034", "SOS-035", "SOS-036", "SOS-037", "SOS-038", "SOS-039", "SOS-040"];
 const DECORATIVE_CODES = [
-  "SOS-008", // Surprise Jar
+  ...SURPRISE_JAR_CODES, // Surprise Jar collection
   ...WOODEN_BOWL_CODES,
   "SOS-012", // Heart Bowl
   "SOS-003", // Glass Garden Bowl
@@ -78,7 +79,7 @@ export const finderGroups: CandleGroup[] = [
     hint: "Glass garden, wooden and heart bowls, and the Christmas bowls",
     codes: ["SOS-003", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027", "SOS-028", "SOS-032"],
   },
-  { id: "surprise", label: "Surprise Jar", hint: "A one-of-a-kind candle every time", codes: ["SOS-008"] },
+  { id: "surprise", label: "Surprise Jar", hint: "A one-of-a-kind candle every time", codes: SURPRISE_JAR_CODES },
 ];
 
 /**

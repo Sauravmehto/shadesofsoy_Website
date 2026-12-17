@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 const ideas = ["Festive décor", "Gifting", "Special occasions", "Your own theme"];
 
 export default function CustomGiftingPage() {
-  const customizable = products.filter((p) => p.customizable);
+  // The base wooden bowl design is hidden here because the four colour variants are shown separately.
+  const customizable = products.filter((p) => p.customizable && p.code !== "SOS-001");
 
   return (
     <>

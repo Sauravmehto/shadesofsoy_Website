@@ -14,3 +14,17 @@ export const storyPhotos: StoryPhoto[] = [
   { id: "notes", caption: "Handwritten notes and experiments", image: null },
   { id: "development", caption: "Developing our products", image: null },
 ];
+
+export interface StoryJourneyLink {
+  title: string;
+  url: string;
+}
+
+export const storyJourneyLinks: StoryJourneyLink[] = [
+  {
+    title: "Started from the small cupboard while learning how to make reels",
+    url: "https://www.instagram.com/share/FTsXFhFsH",
+  },
+  { title: "Making candles", url: "https://www.instagram.com/share/_mRM4eQQ2" },
+  { title: "Our first magazine cover featuring", url: "https://www.instagram.com/share/GDvs5Sge7" },
+];

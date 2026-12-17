@@ -5,6 +5,7 @@ import { AtSign } from "lucide-react";
 import { InstagramReels } from "@/components/home/InstagramReels";
 import { StoryPhotoGrid } from "@/components/home/StoryPhotoGrid";
 import { exhibitionReels, highlights } from "@/data/instagram";
+import { storyJourneyLinks } from "@/data/story";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { BotanicalLine } from "@/components/svg/BotanicalLine";
@@ -76,6 +77,23 @@ export default function OurStoryPage() {
           <div className="pb-8">
             <StoryPhotoGrid />
           </div>
+          <Reveal className="mx-auto mt-6 max-w-3xl border border-gold/40 bg-ivory px-6 py-7 sm:px-8">
+            <p className="eyebrow text-center">From our journey</p>
+            <ul className="mt-4 space-y-3 text-center text-sm leading-relaxed">
+              {storyJourneyLinks.map((item) => (
+                <li key={item.url}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-sweep pb-0.5 text-forest hover:text-forest-deep"
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 

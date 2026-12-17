@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
+import { storyJourneyLinks } from "@/data/story";
 import { StoryPhotoGrid } from "./StoryPhotoGrid";
 
 /** Our Story — original logo, catalogue-based introduction and behind-the-scenes photos. No flame graphic. */
@@ -21,6 +22,23 @@ export function StorySection() {
               One little experiment became a passion, and that passion became Shades of Soy. Our logo honours our beloved
               family member, Mojjo, who will always remain a part of our story.
             </p>
+          </div>
+          <div className="mt-6 border-l-2 border-gold/60 pl-4">
+            <p className="eyebrow">From our journey</p>
+            <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+              {storyJourneyLinks.map((item) => (
+                <li key={item.url}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-sweep pb-0.5 text-forest hover:text-forest-deep"
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <Link href="/our-story" className="btn btn-outline-forest mt-8">Read Our Story</Link>
         </Reveal>

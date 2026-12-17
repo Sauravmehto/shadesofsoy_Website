@@ -10,6 +10,7 @@ import { products } from "@/data/products";
 import { ProductCard } from "./ProductCard";
 
 type Sort = "code" | "price-asc" | "price-desc";
+const HIDDEN_PRODUCT_CODES = new Set(["SOS-001"]);
 
 export function ShopBrowser() {
   const router = useRouter();
@@ -33,6 +34,7 @@ export function ShopBrowser() {
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     return products
+      .filter((p) => !HIDDEN_PRODUCT_CODES.has(p.code))
       .filter((p) => !soon && (!category?.match || category.match(p)))
       .filter((p) => !term || p.name.toLowerCase().includes(term) || p.code.toLowerCase().includes(term))
       .sort((a, b) =>
@@ -107,7 +109,7 @@ export function ShopBrowser() {
 
       <h2 className="sr-only">Products</h2>
       <p className="mt-6 text-sm text-charcoal/70" aria-live="polite">
-        Showing {list.length} of {products.length} designs
+        Showing {list.length} of {products.filter((p) => !HIDDEN_PRODUCT_CODES.has(p.code)).length} designs
       </p>
 
       <motion.div layout className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">

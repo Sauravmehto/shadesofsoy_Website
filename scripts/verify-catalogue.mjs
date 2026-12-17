@@ -10,7 +10,7 @@ const expected = [
   ["SOS-001", 650, 360, 10, true],
   ["SOS-002", 650, 320, 10, true],
   ["SOS-003", 1950, 850, 10, true],
-  ["SOS-004", 450, 295, 50, true],
+  ["SOS-004", 450, 295, 50, false],
   ["SOS-005", 450, 310, 50, false],
   ["SOS-006", 450, 295, 50, false],
   ["SOS-007", 450, 291, 50, false],
@@ -37,9 +37,11 @@ const fail = (m) => (console.error("FAIL", m), bad++);
 const blocks = src.split(/\n  \{\n    code:/).slice(1);
 // The four wooden bowl colours (SOS-023 to SOS-026) are made by one helper with the SOS-001 figures.
 const bowls = [...src.matchAll(/woodenBowl\("(SOS-\d+)"/g)].map((m) => m[1]);
+// Surprise Jar variants may be added through a helper for consistency.
+const surprise = [...src.matchAll(/surpriseJarVariant\("(SOS-\d+)"/g)].map((m) => m[1]);
 if (bowls.join() !== "SOS-023,SOS-024,SOS-025,SOS-026") fail(`wooden bowl colours: ${bowls.join()}`);
-const total = blocks.length + bowls.length;
-if (total !== 32) fail(`expected 32 products, found ${total}`);
+const total = blocks.length + bowls.length + surprise.length;
+if (total !== 40) fail(`expected 40 products, found ${total}`);
 
 for (const [code, retail, bulk, moq, custom] of expected) {
   const b = blocks.find((x) => x.trimStart().startsWith(`"${code}"`));
@@ -59,5 +61,5 @@ if (new Set(slugs).size !== slugs.length) fail("duplicate slugs");
 for (const [, img] of src.matchAll(/"(\/images\/products\/[^"]+)"/g))
   if (!existsSync(new URL(`../public${img}`, import.meta.url))) fail(`missing photo ${img}`);
 
-console.log(bad ? `\n${bad} problem(s)` : "OK — all catalogue figures match; 32 products in total.");
+console.log(bad ? `\n${bad} problem(s)` : "OK — all catalogue figures match; 40 products in total.");
 process.exit(bad ? 1 : 0);
