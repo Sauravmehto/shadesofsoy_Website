@@ -523,22 +523,25 @@ export const products: Product[] = [
     // Client, 17 Dec 2026: add-on price fixed at 250 per piece.
     images: [],
   },
-  surpriseJarVariant("SOS-034", "surprise-jar-signature-design", "Surprise Jar - Signature Design", "/images/products/sos-034-surprise-coffee-label.jpg"),
-  surpriseJarVariant("SOS-035", "surprise-jar-floral-design", "Surprise Jar - Floral Design", "/images/products/sos-008-design.jpg"),
+  {
+    ...surpriseJarVariant("SOS-034", "surprise-jar-signature-design", "Surprise Jar - Signature Design", "/images/products/sos-034-surprise-coffee-label.jpg"),
+    // Client, 16 Dec 2026: Signature / Classic / Mocha views are one candle, shown as gallery photos.
+    images: [
+      "/images/products/sos-034-surprise-coffee-label.jpg",
+      "/images/products/sos-039-surprise-coffee-back.jpg",
+      "/images/products/sos-040-surprise-coffee-top.jpg",
+    ],
+  },
   {
     ...surpriseJarVariant("SOS-036", "surprise-jar-berry-delight-label", "Surprise Jar - Berry Delight (Label)", "/images/products/sos-036-surprise-berry-label.jpg"),
     fragrance: "Cherry Blossom",
+    // Client, 16 Dec 2026: Berry Delight is one candle, with label/glass/top as gallery photos (not separate products).
+    images: [
+      "/images/products/sos-036-surprise-berry-label.jpg",
+      "/images/products/sos-037-surprise-berry-glass.jpg",
+      "/images/products/sos-038-surprise-berry-top.jpg",
+    ],
   },
-  {
-    ...surpriseJarVariant("SOS-037", "surprise-jar-berry-delight-glass", "Surprise Jar - Berry Delight (Glass View)", "/images/products/sos-037-surprise-berry-glass.jpg"),
-    fragrance: "Cherry Blossom",
-  },
-  {
-    ...surpriseJarVariant("SOS-038", "surprise-jar-berry-delight-top", "Surprise Jar - Berry Delight (Top View)", "/images/products/sos-038-surprise-berry-top.jpg"),
-    fragrance: "Cherry Blossom",
-  },
-  surpriseJarVariant("SOS-039", "surprise-jar-classic-label", "Surprise Jar - Classic Label", "/images/products/sos-039-surprise-coffee-back.jpg"),
-  surpriseJarVariant("SOS-040", "surprise-jar-mocha-wave", "Surprise Jar - Mocha Wave", "/images/products/sos-040-surprise-coffee-top.jpg"),
   {
     code: "SOS-031",
     slug: "halloween-hamper",

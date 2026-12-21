@@ -138,7 +138,13 @@ export function GiftBoxBuilder() {
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-champagne">
                       {img ? (
-                        <Image src={img} alt="" fill sizes="(min-width:1024px) 200px, 45vw" className="object-cover" />
+                        <Image
+                          src={img}
+                          alt=""
+                          fill
+                          sizes="(min-width:1024px) 200px, 45vw"
+                          className="object-contain p-1.5"
+                        />
                       ) : (
                         <div className="grid h-full place-items-center">
                           <CategoryIcon id={list[0]?.category ?? "decorative"} className="h-10 w-10 text-gold-deep" />

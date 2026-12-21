@@ -16,7 +16,7 @@ import { CartLines } from "./CartLines";
 
 export function CheckoutView() {
   const { ready, lines, boxes, subtotal, clear } = useCart();
-  const [sent, setSent] = useState<{ url: string; id: string } | null>(null);
+  const [sent, setSent] = useState<{ url: string; id: string | null } | null>(null);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState(false);
   // One key per order: a retry after a failure reuses it, so it can never use up a second order number.
@@ -46,14 +46,12 @@ export function CheckoutView() {
     // Re-sending the same order (e.g. "Open WhatsApp again") keeps its id.
     orderKey.current ??= newOrderKey();
     const key = orderKey.current;
-    const messageUrl: Promise<{ url: string; id: string }> = (sent?.id ? Promise.resolve(sent.id) : requestOrderId(key)).then((id) => {
-      // No order number => nothing is sent and the order is NOT shown as placed.
-      if (!id) throw new Error("no-order-id");
-      return { id, url: waLink(buildOrderMessage(lines, subtotal, v, notes, id)) };
-    });
     try {
-      const url = await openWhatsAppWhenReady(messageUrl.then((m) => m.url));
-      setSent({ url, id: (await messageUrl).id });
+      const id = sent?.id ?? (await requestOrderId(key));
+      // If id service is unavailable, the order still goes to WhatsApp without an id.
+      const url = waLink(buildOrderMessage(lines, subtotal, v, notes, id ?? undefined));
+      const opened = await openWhatsAppWhenReady(Promise.resolve(url));
+      setSent({ url: opened, id: id ?? null });
     } catch {
       setError(true);
     } finally {
@@ -94,8 +92,7 @@ export function CheckoutView() {
           <div role="alert" className="mt-5 border border-[#9b2c2c]/50 bg-ivory p-4 text-sm leading-relaxed" data-testid="order-error">
             <p className="font-heading text-xl text-[#9b2c2c]">We could not place your order just now</p>
             <p className="mt-1">
-              We could not get an order number, so nothing was sent and your cart is unchanged. Please check your connection and try
-              again — retrying will not create a duplicate order.
+              We could not open WhatsApp right now. Please check your connection and try again. Your cart is unchanged.
             </p>
           </div>
         )}
@@ -106,9 +103,15 @@ export function CheckoutView() {
             <p className="mt-1">
               Your order has been opened in WhatsApp. Please press <strong>Send</strong> there so we receive it.
             </p>
-            <p className="mt-2">
-              Your order ID: <strong className="font-semibold text-forest" data-testid="order-id">{sent.id}</strong>
-            </p>
+            {sent.id ? (
+              <p className="mt-2">
+                Your order ID: <strong className="font-semibold text-forest" data-testid="order-id">{sent.id}</strong>
+              </p>
+            ) : (
+              <p className="mt-2 text-charcoal/80">
+                We could not generate an order number right now. Please send the WhatsApp message; we&apos;ll confirm your order number there.
+              </p>
+            )}
             <div className="mt-3 flex flex-wrap gap-3">
               <a href={sent.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline-forest !min-h-[40px]">
                 Open WhatsApp again
