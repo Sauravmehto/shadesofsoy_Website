@@ -6,13 +6,35 @@ export interface StoryPhoto {
   id: "founder" | "learning" | "notes" | "development";
   caption: string;
   image: string | null;
+  reelUrl?: string;
+  postUrl?: string;
 }
 
 export const storyPhotos: StoryPhoto[] = [
-  { id: "founder", caption: "Our founder making candles", image: null },
-  { id: "learning", caption: "Learning candle-making on YouTube", image: null },
-  { id: "notes", caption: "Handwritten notes and experiments", image: null },
-  { id: "development", caption: "Developing our products", image: null },
+  {
+    id: "founder",
+    caption: "Our founder making candles",
+    image: "/images/story/founder-making-candles-reel.png",
+    reelUrl: "https://www.instagram.com/reel/CZBsTLmqcJ_/?cnvx=aTVhNTZsZnc5cGMz",
+  },
+  {
+    id: "learning",
+    caption: "Learning candle-making on YouTube",
+    image: "/images/story/learning-candle-making-reel.png",
+    reelUrl: "https://www.instagram.com/reel/CZlmDxnDr5H/?bqrl=MWhtYjM4NHg1aGdicw%3D%3D",
+  },
+  {
+    id: "notes",
+    caption: "Packed with Care, Delivered with Love",
+    image: "/images/story/handwritten-notes-reel.png",
+    reelUrl: "https://www.instagram.com/reel/DYywtT8z1T6/?cnvx=MWQzcWFpaXN1amtxOQ%3D%3D",
+  },
+  {
+    id: "development",
+    caption: "Developing our products",
+    image: "/images/story/developing-products-post.png",
+    postUrl: "https://www.instagram.com/p/C2W0s8oyxg4/?hvrq=MTRqeWxlenVrZGNxNA%3D%3D&img_index=1",
+  },
 ];
 
 export interface StoryJourneyLink {

@@ -41,7 +41,7 @@ const bowls = [...src.matchAll(/woodenBowl\("(SOS-\d+)"/g)].map((m) => m[1]);
 const surprise = [...src.matchAll(/surpriseJarVariant\("(SOS-\d+)"/g)].map((m) => m[1]);
 if (bowls.join() !== "SOS-023,SOS-024,SOS-025,SOS-026") fail(`wooden bowl colours: ${bowls.join()}`);
 const total = blocks.length + bowls.length + surprise.length;
-if (total !== 35) fail(`expected 35 products, found ${total}`);
+if (total !== 36) fail(`expected 36 products, found ${total}`);
 
 for (const [code, retail, bulk, moq, custom] of expected) {
   const b = blocks.find((x) => x.trimStart().startsWith(`"${code}"`));
@@ -61,5 +61,5 @@ if (new Set(slugs).size !== slugs.length) fail("duplicate slugs");
 for (const [, img] of src.matchAll(/"(\/images\/products\/[^"]+)"/g))
   if (!existsSync(new URL(`../public${img}`, import.meta.url))) fail(`missing photo ${img}`);
 
-console.log(bad ? `\n${bad} problem(s)` : "OK — all catalogue figures match; 35 products in total.");
+console.log(bad ? `\n${bad} problem(s)` : "OK — all catalogue figures match; 36 products in total.");
 process.exit(bad ? 1 : 0);

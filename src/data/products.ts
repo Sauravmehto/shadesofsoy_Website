@@ -543,6 +543,13 @@ export const products: Product[] = [
     ],
   },
   {
+    ...surpriseJarVariant("SOS-041", "surprise-jar-classic-wave", "Surprise Jar - Classic Wave", "/images/products/sos-041-surprise-jar-label.jpg"),
+    images: [
+      "/images/products/sos-041-surprise-jar-label.jpg",
+      "/images/products/sos-041-surprise-jar-wave.jpg",
+    ],
+  },
+  {
     code: "SOS-031",
     slug: "halloween-hamper",
     name: "Halloween Hamper",

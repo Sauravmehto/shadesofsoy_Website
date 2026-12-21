@@ -25,7 +25,7 @@ export const isCandle = (p: Product) => p.category !== "wax-melt";
 const WOODEN_BOWL_CODES = ["SOS-001", "SOS-023", "SOS-024", "SOS-025", "SOS-026"];
 
 /** Custom Gifting Candles and Decorative Candles show the same designs — no jars, diyas or pillar candle. */
-const SURPRISE_JAR_CODES = ["SOS-008", "SOS-034", "SOS-036"];
+const SURPRISE_JAR_CODES = ["SOS-008", "SOS-034", "SOS-036", "SOS-041"];
 const DECORATIVE_CODES = [
   ...SURPRISE_JAR_CODES, // Surprise Jar collection
   ...WOODEN_BOWL_CODES,
@@ -171,7 +171,7 @@ export const shopCategories: ShopCategory[] = [
     blurb: "Pick a style and see the candles that suit it.",
     href: "/shop/find-your-candle",
     icon: "decorative",
-    image: "/images/products/sos-008-design.jpg",
+    image: "/images/products/find-your-candle-tile.jpg",
   },
   {
     id: "wax-melt",
