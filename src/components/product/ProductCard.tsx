@@ -16,6 +16,10 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         <div style={{ viewTransitionName: `p-${product.code}` }}>
           <ProductImage product={product} priority={priority} />
         </div>
+        <span
+          className="absolute inset-0 bg-forest-deep/0 transition-colors duration-500 group-hover:bg-forest-deep/20"
+          aria-hidden="true"
+        />
         {product.launchingSoon && (
           <span className="absolute top-3 right-3 bg-gold px-2.5 py-1 text-[0.58rem] tracking-[0.22em] text-forest-deep uppercase" data-testid="launching-soon-badge">
             Launching Soon

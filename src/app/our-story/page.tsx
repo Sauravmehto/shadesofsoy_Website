@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { AtSign } from "lucide-react";
 import { InstagramReels } from "@/components/home/InstagramReels";
+import { StorySidebarSlider } from "@/components/home/StorySidebarSlider";
 import { StoryPhotoGrid } from "@/components/home/StoryPhotoGrid";
 import { exhibitionReels, highlights } from "@/data/instagram";
-import { storyJourneyLinks } from "@/data/story";
+import { storyJourneyLinks, storySidebarSlides } from "@/data/story";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { BotanicalLine } from "@/components/svg/BotanicalLine";
@@ -56,15 +56,7 @@ export default function OurStoryPage() {
             ))}
           </ol>
 
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <Image
-              src="/images/brand/logo.jpg"
-              alt="Shades of Soy logo, honouring Mojjo"
-              width={420}
-              height={420}
-              className="mx-auto w-full max-w-[420px] shadow-soft"
-            />
-          </aside>
+          <StorySidebarSlider slides={storySidebarSlides} />
         </div>
       </section>
 

@@ -34,20 +34,20 @@ const DECORATIVE_CODES = [
   "SOS-003", // Glass Garden Bowl
   "SOS-002", // Metal Urli
   "SOS-009", // Daisy Blossom
-  "SOS-017", // Floating Peony
+  "SOS-043", // Floating Peony
   "SOS-018", // Floating Snowflake
   "SOS-022", // Mini Bubble
 ];
 
 /** Festive Picks: diyas, metal urli, heart wooden bowl, Halloween Hamper and the four Christmas designs (price on request). */
-const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-032", "SOS-029"];
+const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-032", "SOS-044", "SOS-029"];
 
-/** Jar Candles: amber jars, the amber and emerald green grid jars and the Pichwai jar. */
-const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-013", "SOS-014", "SOS-015"];
+/** Jar Candles: amber jars, the amber and emerald green grid jars and Pichwai variants. */
+const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-013", "SOS-014", "SOS-015", "SOS-016", "SOS-017"];
 const ADD_ON_CODES = ["SOS-033"];
 
 /** Other Candles: Peony, Snowflake, Pillar, Rose Bud and Mini Bubble. */
-const OTHER_CODES = ["SOS-017", "SOS-018", "SOS-020", "SOS-030", "SOS-022"];
+const OTHER_CODES = ["SOS-043", "SOS-018", "SOS-020", "SOS-030", "SOS-022"];
 
 const inList = (codes: string[]) => (p: Product) => codes.includes(p.code);
 
@@ -79,7 +79,7 @@ export const finderGroups: CandleGroup[] = [
     id: "bowl",
     label: "Statement Bowl",
     hint: "Glass garden, wooden and heart bowls, and the Christmas bowls",
-    codes: ["SOS-003", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027", "SOS-028", "SOS-032"],
+    codes: ["SOS-003", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027", "SOS-028", "SOS-032", "SOS-044"],
   },
   { id: "surprise", label: "Surprise Jar", hint: "A one-of-a-kind candle every time", codes: SURPRISE_JAR_CODES },
 ];
@@ -174,6 +174,7 @@ export const shopCategories: ShopCategory[] = [
     blurb: "Gift-box extras such as evil-eye hangings.",
     href: "/shop?category=add-ons",
     icon: "add-on",
+    image: "/images/products/sos-033-evil-eye.png",
     match: inList(ADD_ON_CODES),
   },
   {

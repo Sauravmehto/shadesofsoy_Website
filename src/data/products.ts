@@ -105,7 +105,7 @@ export const products: Product[] = [
   {
     code: "SOS-002",
     slug: "golden-urli-bowl-candle",
-    name: "Golden Urli Bowl Candle",
+    name: "Urli Bowl Candle",
     category: "custom",
     retail: { amount: 650, unit: "piece" },
     bulk: { amount: 320, unit: "piece" },
@@ -116,7 +116,7 @@ export const products: Product[] = [
     fragrance: "Pumpkin Spice / Banana Pie",
     weight: "350–470 gms",
     container: CONTAINERS.goldenUrli,
-    imageCodes: ["01", "02", "03", "04", "05", "06"],
+    imageCodes: ["01", "02", "03", "04", "05", "06", "07", "08"],
     description:
       "Inspired by the beauty and serenity of blooming flowers, these handcrafted decorative candles feature vibrant floral designs, delicate details and elegant golden trays. A perfect addition to festive décor, gifting and special occasions. Customization available in colors and designs to suit your occasion and preferences.",
     images: [
@@ -339,8 +339,7 @@ export const products: Product[] = [
   {
     code: "SOS-015",
     slug: "pichwai-jar-candle",
-    name: "The Pichwai Jar",
-    // Client, 15 Dec 2026: the Pichwai is a jar candle (the catalogue will be corrected).
+    name: "Red Pichwai Jar",
     category: "jar",
     retail: { amount: 650, unit: "piece" },
     bulk: { amount: 350, unit: "piece" },
@@ -350,17 +349,49 @@ export const products: Product[] = [
     weight: "500–600 gms",
     container: CONTAINERS.pichwaiJar,
     description:
-      "Add a touch of traditional Indian elegance to your space with this beautifully designed red decorative candle jar, featuring intricate cow motifs and a luxurious crystal-finish lid. A perfect blend of ethnic artistry and handcrafted charm, ideal for festive décor, thoughtful gifting and elegant home styling. Available in yellow, red and blue color designs.",
+      "Add a touch of traditional Indian elegance to your space with this beautifully designed decorative candle jar, featuring intricate cow motifs and a luxurious crystal-finish lid. A perfect blend of ethnic artistry and handcrafted charm, ideal for festive decor, thoughtful gifting and elegant home styling.",
     images: [
-      "/images/products/sos-025-red.jpg",
-      "/images/products/sos-025-red-open.jpg",
-      "/images/products/sos-025-yellow.jpg",
-      "/images/products/sos-025-yellow-open.jpg",
-      "/images/products/sos-025-blue.jpg",
+      "/images/products/sos-015-red-pichwai-1.jpeg",
+      "/images/products/sos-015-red-pichwai-2.jpeg",
     ],
   },
   {
     code: "SOS-016",
+    slug: "yellow-pichwai-jar-candle",
+    name: "Yellow Pichwai Jar",
+    category: "jar",
+    retail: { amount: 650, unit: "piece" },
+    bulk: { amount: 350, unit: "piece" },
+    moq: { qty: 5, unit: "piece" },
+    customizable: false,
+    fragrance: "Oudh",
+    weight: "500–600 gms",
+    container: CONTAINERS.pichwaiJar,
+    description:
+      "Add a touch of traditional Indian elegance to your space with this beautifully designed decorative candle jar, featuring intricate cow motifs and a luxurious crystal-finish lid. A perfect blend of ethnic artistry and handcrafted charm, ideal for festive decor, thoughtful gifting and elegant home styling.",
+    images: [
+      "/images/products/sos-016-yellow-pichwai-1.jpeg",
+      "/images/products/sos-016-yellow-pichwai-2.jpeg",
+    ],
+  },
+  {
+    code: "SOS-017",
+    slug: "blue-pichwai-jar-candle",
+    name: "Blue Pichwai Jar",
+    category: "jar",
+    retail: { amount: 650, unit: "piece" },
+    bulk: { amount: 350, unit: "piece" },
+    moq: { qty: 5, unit: "piece" },
+    customizable: false,
+    fragrance: "Oudh",
+    weight: "500–600 gms",
+    container: CONTAINERS.pichwaiJar,
+    description:
+      "Add a touch of traditional Indian elegance to your space with this beautifully designed decorative candle jar, featuring intricate cow motifs and a luxurious crystal-finish lid. A perfect blend of ethnic artistry and handcrafted charm, ideal for festive decor, thoughtful gifting and elegant home styling.",
+    images: ["/images/products/sos-017-blue-pichwai.jpg"],
+  },
+  {
+    code: "SOS-042",
     slug: "ghost-wax-melts",
     name: "The Ghost Wax Melts",
     category: "wax-melt",
@@ -378,7 +409,7 @@ export const products: Product[] = [
     images: ["/images/products/sos-024-pumpkins.jpg", "/images/products/sos-024-bat-skull.jpg"],
   },
   {
-    code: "SOS-017",
+    code: "SOS-043",
     slug: "the-floating-peony",
     name: "The Floating Peony",
     category: "other",
@@ -522,8 +553,6 @@ export const products: Product[] = [
       "/images/products/sos-021-wooden-1.jpg",
       "/images/products/sos-021-wooden-2.jpg",
       "/images/products/sos-021-wooden-3.jpg",
-      "/images/products/sos-021-wooden-4.jpg",
-      "/images/products/sos-021-wooden-5.jpg",
     ],
   },
   {
@@ -570,7 +599,7 @@ export const products: Product[] = [
     description:
       "A decorative evil-eye hanging add-on for your gift box. Add this piece to make your gifting setup more festive and complete.",
     // Client, 17 Dec 2026: add-on price fixed at 250 per piece.
-    images: [],
+    images: ["/images/products/sos-033-evil-eye.png"],
   },
   {
     ...surpriseJarVariant("SOS-034", "surprise-jar-02", "Surprise Jar 02", "/images/products/sos-034-surprise-coffee-label.jpg"),
@@ -625,9 +654,25 @@ export const products: Product[] = [
     description:
       "Bring the magic of a winter wonderland into your home with our enchanting Christmas Village Glass Bowl Candle. Beautifully handcrafted in an elegant glass bowl, this festive creation features an adorable miniature Christmas village, complete with charming little houses, Christmas trees, gift boxes and delicate seasonal details.\n\nEvery element is thoughtfully designed to create a magical festive landscape, making it a stunning statement piece for your Christmas décor. Perfect for festive table styling, cosy celebrations and unique Christmas gifting.\n\nA little winter wonderland, beautifully handcrafted with love by Shades of Soy!",
     images: [
-      "/images/products/sos-021-glass-1.jpg",
-      "/images/products/sos-021-glass-3.jpg",
-      "/images/products/sos-021-glass-2.jpg",
+      "/images/products/sos-032-glass-1.jpg",
+      "/images/products/sos-032-glass-2.jpg",
+      "/images/products/sos-032-glass-3.jpg",
+    ],
+  },
+  {
+    code: "SOS-044",
+    slug: "christmas-village-glass-bowl-2",
+    name: "Christmas Village Glass Bowl 2",
+    category: "diya",
+    retail: { amount: 1950, unit: "piece" },
+    festive: true,
+    customizable: false,
+    container: CONTAINERS.glassBowl,
+    description:
+      "Bring the magic of a winter wonderland into your home with our enchanting Christmas Village Glass Bowl Candle. Beautifully handcrafted in an elegant glass bowl, this festive creation features an adorable miniature Christmas village, complete with charming little houses, Christmas trees, gift boxes and delicate seasonal details.\n\nEvery element is thoughtfully designed to create a magical festive landscape, making it a stunning statement piece for your Christmas decor. Perfect for festive table styling, cosy celebrations and unique Christmas gifting.\n\nA little winter wonderland, beautifully handcrafted with love by Shades of Soy!",
+    images: [
+      "/images/products/sos-044-christmas-village-glass-bowl-2-1.png",
+      "/images/products/sos-044-christmas-village-glass-bowl-2-2.png",
     ],
   },
 ];

@@ -50,3 +50,12 @@ export const storyJourneyLinks: StoryJourneyLink[] = [
   { title: "Making candles", url: "https://www.instagram.com/share/_mRM4eQQ2" },
   { title: "Our first magazine cover featuring", url: "https://www.instagram.com/share/GDvs5Sge7" },
 ];
+
+export const storySidebarSlides = [
+  "/images/story/our-story-slider-01-ocean-mist.jpeg",
+  "/images/story/our-story-slider-02-vanilla.jpeg",
+  "/images/story/our-story-slider-03-amber-grid.jpeg",
+  "/images/story/our-story-slider-04-coffee.jpeg",
+  "/images/story/our-story-slider-05-emerald-grid.jpeg",
+  "/images/story/our-story-slider-06-lavender.jpeg",
+] as const;
