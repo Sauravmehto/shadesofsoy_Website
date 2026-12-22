@@ -77,6 +77,9 @@ export function CheckoutView() {
             confirmed once it is paid. Nothing is charged on this website.
           </p>
           <p className="mt-2 text-sm text-charcoal/75">
+            Order tracking and delivery updates are shared on WhatsApp. Once shipped, orders cannot be cancelled or refunded.
+          </p>
+          <p className="mt-2 text-sm text-charcoal/75">
             Buying in quantity or need custom gifting?{" "}
             <Link href="/bulk-gifting#enquiry" className="font-semibold text-forest underline underline-offset-2">Bulk enquiry</Link>
             {" · "}

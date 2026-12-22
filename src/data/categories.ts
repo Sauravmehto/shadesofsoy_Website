@@ -7,14 +7,15 @@ const labels: Record<CategoryId, string> = {
   decorative: "Decorative Candles",
   custom: "Custom Gifting Candles",
   "wax-melt": "Wax Melts",
+  "add-on": "Add-ons",
   diya: "Festive Picks",
   other: "Other Candles",
 };
 
 export const categoryLabel = (id: CategoryId) => labels[id];
 
-/** Wax melts are home fragrance, not candles. */
-export const isCandle = (p: Product) => p.category !== "wax-melt";
+/** Wax melts and add-ons are not candles. */
+export const isCandle = (p: Product) => p.category !== "wax-melt" && p.category !== "add-on";
 
 /**
  * Product lists below are by catalogue code, so the same product records are reused everywhere
@@ -43,6 +44,7 @@ const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-012", "SOS-031", "SOS-027", "S
 
 /** Jar Candles: amber jars, the amber and emerald green grid jars and the Pichwai jar. */
 const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-013", "SOS-014", "SOS-015"];
+const ADD_ON_CODES = ["SOS-033"];
 
 /** Other Candles: Peony, Snowflake, Pillar, Rose Bud and Mini Bubble. */
 const OTHER_CODES = ["SOS-017", "SOS-018", "SOS-020", "SOS-030", "SOS-022"];
@@ -104,7 +106,8 @@ export interface ShopCategory {
     | "festive"
     | "other"
     | "finder"
-    | "wax-melt";
+    | "wax-melt"
+    | "add-ons";
   label: string;
   blurb: string;
   href: string;
@@ -164,6 +167,14 @@ export const shopCategories: ShopCategory[] = [
     icon: "other",
     image: "/images/products/sos-015-peony.jpg",
     match: inList(OTHER_CODES),
+  },
+  {
+    id: "add-ons",
+    label: "Add-ons",
+    blurb: "Gift-box extras such as evil-eye hangings.",
+    href: "/shop?category=add-ons",
+    icon: "add-on",
+    match: inList(ADD_ON_CODES),
   },
   {
     id: "finder",

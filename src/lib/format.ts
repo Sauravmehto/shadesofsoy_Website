@@ -13,6 +13,7 @@ export const unitLabel = (unit: Unit, qty = 1) => {
     jar: "jars",
     hamper: "hampers",
     set: "sets",
+    bowl: "bowls",
   };
   return qty === 1 ? unit : plural[unit];
 };

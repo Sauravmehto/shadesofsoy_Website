@@ -22,6 +22,14 @@ const paths: Record<CategoryId, React.ReactNode> = {
   "wax-melt": (
     <path d="M32 54C10 38 8 22 18 14c6-5 12-2 14 4 2-6 8-9 14-4 10 8 8 24-14 40Z" />
   ),
+  "add-on": (
+    <>
+      <path d="M10 26h44v28H10z" />
+      <path d="M10 34h44" />
+      <path d="M22 26c0-6 8-8 10-1M42 26c0-6-8-8-10-1" />
+      <path d="M32 26v28" />
+    </>
+  ),
   diya: (
     <>
       <path d="M8 38h48c-2 10-10 16-24 16S10 48 8 38Z" />

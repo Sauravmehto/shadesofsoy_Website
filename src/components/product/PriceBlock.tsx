@@ -49,9 +49,13 @@ export function PriceBlock({ product, compact = false }: { product: Product; com
         )}
       </div>
       {retail && !product.launchingSoon && (
-        <p className="mt-3 text-sm text-charcoal/75" data-testid="pdp-delivery">
-          Price {site.deliveryChargeNote}. Delivery &amp; shipping: <strong className="font-medium text-charcoal">{site.delivery.toLowerCase()}</strong>.
-        </p>
+        <div className="mt-3 space-y-1 text-sm text-charcoal/75">
+          <p data-testid="pdp-delivery">
+            Price {site.deliveryChargeNote}. Delivery &amp; shipping: <strong className="font-medium text-charcoal">{site.delivery.toLowerCase()}</strong>.
+          </p>
+          <p>Order updates and tracking are shared on WhatsApp.</p>
+          <p>No cancellation or refund once the order is shipped.</p>
+        </div>
       )}
     </div>
   );

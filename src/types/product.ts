@@ -1,10 +1,11 @@
-export type Unit = "piece" | "pack" | "box" | "jar" | "hamper" | "set";
+export type Unit = "piece" | "pack" | "box" | "jar" | "hamper" | "set" | "bowl";
 
 export type CategoryId =
   | "jar"
   | "decorative"
   | "custom"
   | "wax-melt"
+  | "add-on"
   | "diya"
   | "other";
 
@@ -40,6 +41,10 @@ export interface Product {
   fragrance?: string;
   /** Catalogue weight, e.g. "350–380 gms". */
   weight?: string;
+  /** Product container type shown on PDP Product Information. */
+  container?: string;
+  /** Optional image labels shown as Image 01, Image 02... in Product Information. */
+  imageCodes?: string[];
   /** Extra catalogue facts shown under "Product information". */
   details?: string[];
   /** Public paths, e.g. "/images/products/sos-002.jpg". [] => placeholder. */

@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { GiftBoxBuilder } from "@/components/custom/GiftBoxBuilder";
 import { GiftBoxSteps } from "@/components/custom/GiftBoxSteps";
 import { GiftBoxVisual } from "@/components/custom/GiftBoxVisual";
-import { MakeItYours } from "@/components/custom/MakeItYours";
 import { CustomOrderForm } from "@/components/forms/CustomOrderForm";
 import { CustomOrderFormFromLink } from "@/components/forms/CustomOrderFormFromLink";
 import { PageHero } from "@/components/layout/PageHero";
@@ -105,8 +104,6 @@ export default function CustomGiftingPage() {
           </ul>
         </div>
       </section>
-
-      <MakeItYours />
 
       <section id="request" className="section scroll-mt-24 bg-champagne" aria-labelledby="req-h">
         <div className="container-x max-w-3xl">
