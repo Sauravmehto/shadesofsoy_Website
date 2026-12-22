@@ -13,6 +13,12 @@ export function ProductGallery({ product }: { product: Product }) {
   const has = product.images.length > 0;
   const canSwipe = product.images.length > 1;
   const last = product.images.length - 1;
+  const suffixFromIndex = (i: number) => {
+    const fromData = product.imageCodes?.[i];
+    if (fromData) return fromData;
+    return String(i + 1).padStart(2, "0");
+  };
+  const activeDesignCode = canSwipe ? `${product.code}-${suffixFromIndex(active)}` : product.code;
   const go = (delta: number) =>
     setActive((cur) => {
       if (!canSwipe) return cur;
@@ -48,6 +54,9 @@ export function ProductGallery({ product }: { product: Product }) {
         <div className="group hairline">
           <ProductImage product={product} index={active} priority sizes="(min-width:1024px) 50vw, 100vw" />
         </div>
+        <div className="absolute left-3 bottom-3 bg-forest-deep/88 px-2.5 py-1 text-[0.62rem] tracking-[0.16em] text-gold-light uppercase">
+          {activeDesignCode}
+        </div>
 
         {has && (
           <Dialog.Root>
@@ -67,7 +76,7 @@ export function ProductGallery({ product }: { product: Product }) {
                 <div className="relative h-full w-full">
                   <Image
                     src={product.images[active]}
-                    alt={`${product.name} (${product.code}) enlarged`}
+                    alt={`${product.name} (${activeDesignCode}) enlarged`}
                     fill
                     sizes="100vw"
                     quality={90}

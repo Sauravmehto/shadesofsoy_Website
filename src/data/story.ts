@@ -13,25 +13,25 @@ export interface StoryPhoto {
 export const storyPhotos: StoryPhoto[] = [
   {
     id: "founder",
-    caption: "Our founder making candles",
+    caption: "Candle making in process",
     image: "/images/story/founder-making-candles-reel.png",
     reelUrl: "https://www.instagram.com/reel/CZBsTLmqcJ_/?cnvx=aTVhNTZsZnc5cGMz",
   },
   {
     id: "learning",
-    caption: "Learning candle-making on YouTube",
+    caption: "The initial candle designs",
     image: "/images/story/learning-candle-making-reel.png",
     reelUrl: "https://www.instagram.com/reel/CZlmDxnDr5H/?bqrl=MWhtYjM4NHg1aGdicw%3D%3D",
   },
   {
     id: "notes",
-    caption: "Packed with Care, Delivered with Love",
+    caption: "The journey we had in our packaging designs",
     image: "/images/story/handwritten-notes-reel.png",
     reelUrl: "https://www.instagram.com/reel/DYywtT8z1T6/?cnvx=MWQzcWFpaXN1amtxOQ%3D%3D",
   },
   {
     id: "development",
-    caption: "Developing our products",
+    caption: "From where we started and where we are now",
     image: "/images/story/developing-products-post.png",
     postUrl: "https://www.instagram.com/p/C2W0s8oyxg4/?hvrq=MTRqeWxlenVrZGNxNA%3D%3D&img_index=1",
   },

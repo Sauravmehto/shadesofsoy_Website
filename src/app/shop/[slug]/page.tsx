@@ -38,6 +38,9 @@ export default async function ProductPage({ params }: Props) {
   const p = getProduct(slug);
   if (!p) notFound();
   const related = getRelated(p);
+  const designCodes = p.images.length > 1
+    ? p.images.map((_, i) => `${p.code}-${p.imageCodes?.[i] ?? String(i + 1).padStart(2, "0")}`)
+    : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -138,7 +141,7 @@ export default async function ProductPage({ params }: Props) {
                       {p.fragrance && <li>Fragrance: {p.fragrance}</li>}
                       {p.weight && <li>Weight: {p.weight}</li>}
                       {p.container && <li>Container: {p.container}</li>}
-                      {p.imageCodes?.length ? <li>Image codes: {p.imageCodes.join(", ")}</li> : null}
+                      {designCodes.length ? <li>Design codes: {designCodes.join(", ")}</li> : null}
                       <li>
                         Bulk orders: <Link href="/bulk-gifting#enquiry" className="underline decoration-gold underline-offset-2">send a bulk enquiry</Link>
                       </li>
