@@ -117,6 +117,17 @@ export const products: Product[] = [
     weight: "350–470 gms",
     container: CONTAINERS.goldenUrli,
     imageCodes: ["01", "02", "03", "04", "05", "06", "07", "08"],
+    variantCodes: ["SOS-002", "SOS-003", "SOS-004", "SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-008"],
+    variantNames: [
+      "Lotus Glow Urli Bowl",
+      "Blooming Lotus Urli Bowl",
+      "Sunset Bloom Urli Bowl",
+      "Blush Heart Urli Bowl",
+      "Midnight Blossom Urli Bowl",
+      "Bluebell Meadow Urli Bowl",
+      "Coral Blossom Urli Bowl",
+      "Butterfly Blossom Urli Bowl",
+    ],
     description:
       "Inspired by the beauty and serenity of blooming flowers, these handcrafted decorative candles feature vibrant floral designs, delicate details and elegant golden trays. A perfect addition to festive décor, gifting and special occasions. Customization available in colors and designs to suit your occasion and preferences.",
     images: [

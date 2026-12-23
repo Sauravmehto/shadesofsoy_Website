@@ -13,12 +13,15 @@ export function ProductGallery({ product }: { product: Product }) {
   const has = product.images.length > 0;
   const canSwipe = product.images.length > 1;
   const last = product.images.length - 1;
-  const suffixFromIndex = (i: number) => {
+  const designCodeFromIndex = (i: number) => {
+    const full = product.variantCodes?.[i];
+    if (full) return full;
     const fromData = product.imageCodes?.[i];
-    if (fromData) return fromData;
-    return String(i + 1).padStart(2, "0");
+    if (fromData) return `${product.code}-${fromData}`;
+    return `${product.code}-${String(i + 1).padStart(2, "0")}`;
   };
-  const activeDesignCode = canSwipe ? `${product.code}-${suffixFromIndex(active)}` : product.code;
+  const activeDesignCode = canSwipe ? designCodeFromIndex(active) : product.code;
+  const activeDesignName = canSwipe ? product.variantNames?.[active] ?? null : null;
   const go = (delta: number) =>
     setActive((cur) => {
       if (!canSwipe) return cur;
@@ -54,8 +57,9 @@ export function ProductGallery({ product }: { product: Product }) {
         <div className="group hairline">
           <ProductImage product={product} index={active} priority sizes="(min-width:1024px) 50vw, 100vw" />
         </div>
-        <div className="absolute left-3 bottom-3 bg-forest-deep/88 px-2.5 py-1 text-[0.62rem] tracking-[0.16em] text-gold-light uppercase">
-          {activeDesignCode}
+        <div className="absolute left-3 bottom-3 max-w-[80%] bg-forest-deep/88 px-2.5 py-1 text-gold-light">
+          <p className="text-[0.62rem] tracking-[0.16em] uppercase">{activeDesignCode}</p>
+          {activeDesignName ? <p className="mt-0.5 text-[0.68rem] leading-tight">{activeDesignName}</p> : null}
         </div>
 
         {has && (

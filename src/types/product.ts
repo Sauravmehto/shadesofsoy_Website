@@ -45,6 +45,10 @@ export interface Product {
   container?: string;
   /** Optional image labels shown as Image 01, Image 02... in Product Information. */
   imageCodes?: string[];
+  /** Optional per-image full design codes, e.g. SOS-002, SOS-003. */
+  variantCodes?: string[];
+  /** Optional per-image design names used on gallery variants. */
+  variantNames?: string[];
   /** Extra catalogue facts shown under "Product information". */
   details?: string[];
   /** Public paths, e.g. "/images/products/sos-002.jpg". [] => placeholder. */
