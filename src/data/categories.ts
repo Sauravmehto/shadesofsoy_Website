@@ -31,19 +31,26 @@ const DECORATIVE_CODES = [
   ...SURPRISE_JAR_CODES, // Surprise Jar collection
   ...WOODEN_BOWL_CODES,
   "SOS-012", // Heart Bowl
-  "SOS-003", // Glass Garden Bowl
-  "SOS-002", // Metal Urli
-  "SOS-009", // Daisy Blossom
+  "SOS-052", // Glass Garden Bowl
+  "SOS-002", // Urli variant 1
+  "SOS-003", // Urli variant 2
+  "SOS-004", // Urli variant 3
+  "SOS-005", // Urli variant 4
+  "SOS-006", // Urli variant 5
+  "SOS-007", // Urli variant 6
+  "SOS-008", // Urli variant 7
+  "SOS-009", // Urli variant 8
+  "SOS-058", // Daisy Blossom
   "SOS-043", // Floating Peony
   "SOS-018", // Floating Snowflake
   "SOS-022", // Mini Bubble
 ];
 
 /** Festive Picks: diyas, metal urli, heart wooden bowl, Halloween Hamper and the four Christmas designs (price on request). */
-const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-032", "SOS-044", "SOS-029"];
+const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-003", "SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-008", "SOS-009", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-032", "SOS-044", "SOS-029"];
 
 /** Jar Candles: amber jars, the amber and emerald green grid jars and Pichwai variants. */
-const JAR_CODES = ["SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-013", "SOS-014", "SOS-015", "SOS-016", "SOS-017"];
+const JAR_CODES = ["SOS-053", "SOS-054", "SOS-055", "SOS-056", "SOS-013", "SOS-014", "SOS-015", "SOS-016", "SOS-017"];
 const ADD_ON_CODES = ["SOS-033"];
 
 /** Other Candles: Peony, Snowflake, Pillar, Rose Bud and Mini Bubble. */
@@ -79,7 +86,7 @@ export const finderGroups: CandleGroup[] = [
     id: "bowl",
     label: "Statement Bowl",
     hint: "Glass garden, wooden and heart bowls, and the Christmas bowls",
-    codes: ["SOS-003", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027", "SOS-028", "SOS-032", "SOS-044"],
+    codes: ["SOS-052", ...WOODEN_BOWL_CODES, "SOS-012", "SOS-027", "SOS-028", "SOS-032", "SOS-044"],
   },
   { id: "surprise", label: "Surprise Jar", hint: "A one-of-a-kind candle every time", codes: SURPRISE_JAR_CODES },
 ];
