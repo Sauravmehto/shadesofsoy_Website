@@ -413,7 +413,15 @@ export const products: Product[] = [
     fragrance: "Orchid",
     weight: "450 gms",
     container: CONTAINERS.heartBowl,
-    imageCodes: ["01", "02", "03", "04"],
+    imageCodes: ["01", "02", "03", "04", "05"],
+    variantCodes: ["SOS-012", "SOS-013", "SOS-014", "SOS-015", "SOS-016"],
+    variantNames: [
+      "The Heart",
+      "The Heart - Golden Romance",
+      "The Heart - Blush Love",
+      "The Heart - Royal Violet",
+      "The Heart - Ocean Pearl",
+    ],
     description:
       "A beautiful blend of artistry and elegance, this handcrafted heart-shaped candle features an enchanting arrangement of delicate floral embellishments in shades of pink, complemented by subtle purple accents. Set in a rustic wooden heart-shaped container, its intricate detailing makes it a statement décor piece. Perfect for adding a romantic touch to your interiors or gifting on special occasions, this floral creation brings together craftsmanship, charm and timeless elegance.",
     details: [
@@ -428,7 +436,7 @@ export const products: Product[] = [
     ],
   },
   {
-    code: "SOS-013",
+    code: "SOS-059",
     slug: "amber-grid-glass-jar",
     name: "Amber Grid Glass Jar",
     category: "jar",
@@ -443,7 +451,7 @@ export const products: Product[] = [
     images: ["/images/products/sos-014-amber.jpg", "/images/products/sos-014-amber-infographic.jpg"],
   },
   {
-    code: "SOS-014",
+    code: "SOS-060",
     slug: "emerald-green-grid-glass-jar",
     name: "Emerald Green Grid Glass Jar",
     category: "jar",
@@ -460,7 +468,7 @@ export const products: Product[] = [
     images: ["/images/products/sos-014-green.jpg", "/images/products/sos-014-green-client-2.jpg"],
   },
   {
-    code: "SOS-015",
+    code: "SOS-061",
     slug: "pichwai-jar-candle",
     name: "Red Pichwai Jar",
     category: "jar",
@@ -479,7 +487,7 @@ export const products: Product[] = [
     ],
   },
   {
-    code: "SOS-016",
+    code: "SOS-062",
     slug: "yellow-pichwai-jar-candle",
     name: "Yellow Pichwai Jar",
     category: "jar",
@@ -498,7 +506,7 @@ export const products: Product[] = [
     ],
   },
   {
-    code: "SOS-017",
+    code: "SOS-063",
     slug: "blue-pichwai-jar-candle",
     name: "Blue Pichwai Jar",
     category: "jar",

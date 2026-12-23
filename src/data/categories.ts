@@ -50,7 +50,7 @@ const DECORATIVE_CODES = [
 const FESTIVE_CODES = ["SOS-021", "SOS-002", "SOS-003", "SOS-004", "SOS-005", "SOS-006", "SOS-007", "SOS-008", "SOS-009", "SOS-012", "SOS-031", "SOS-027", "SOS-028", "SOS-032", "SOS-044", "SOS-029"];
 
 /** Jar Candles: amber jars, the amber and emerald green grid jars and Pichwai variants. */
-const JAR_CODES = ["SOS-053", "SOS-054", "SOS-055", "SOS-056", "SOS-013", "SOS-014", "SOS-015", "SOS-016", "SOS-017"];
+const JAR_CODES = ["SOS-053", "SOS-054", "SOS-055", "SOS-056", "SOS-059", "SOS-060", "SOS-061", "SOS-062", "SOS-063"];
 const ADD_ON_CODES = ["SOS-033"];
 
 /** Other Candles: Peony, Snowflake, Pillar, Rose Bud and Mini Bubble. */
