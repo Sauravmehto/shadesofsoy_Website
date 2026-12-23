@@ -26,7 +26,7 @@ export const isCandle = (p: Product) => p.category !== "wax-melt" && p.category 
 const WOODEN_BOWL_CODES = ["SOS-001", "SOS-023", "SOS-024", "SOS-025", "SOS-026"];
 
 /** Custom Gifting Candles and Decorative Candles show the same designs — no jars, diyas or pillar candle. */
-const SURPRISE_JAR_CODES = ["SOS-008", "SOS-034", "SOS-036", "SOS-041"];
+const SURPRISE_JAR_CODES = ["SOS-057", "SOS-034", "SOS-036", "SOS-041"];
 const DECORATIVE_CODES = [
   ...SURPRISE_JAR_CODES, // Surprise Jar collection
   ...WOODEN_BOWL_CODES,

@@ -39,9 +39,8 @@ export default async function ProductPage({ params }: Props) {
   if (!p) notFound();
   const related = getRelated(p);
   const designCodes = p.images.length > 1
-    ? p.images.map((_, i) => p.variantCodes?.[i] ?? `${p.code}-${p.imageCodes?.[i] ?? String(i + 1).padStart(2, "0")}`)
+    ? p.images.map((_, i) => `${p.code}-${p.imageCodes?.[i] ?? String(i + 1).padStart(2, "0")}`)
     : [];
-  const designNames = p.images.length > 1 ? p.variantNames ?? [] : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -143,12 +142,6 @@ export default async function ProductPage({ params }: Props) {
                       {p.weight && <li>Weight: {p.weight}</li>}
                       {p.container && <li>Container: {p.container}</li>}
                       {designCodes.length ? <li>Design codes: {designCodes.join(", ")}</li> : null}
-                      {designNames.length ? (
-                        <li>
-                          Design names:{" "}
-                          {designNames.map((name, i) => `${designCodes[i] ?? `${p.code}-${String(i + 1).padStart(2, "0")}`} (${name})`).join(", ")}
-                        </li>
-                      ) : null}
                       <li>
                         Bulk orders: <Link href="/bulk-gifting#enquiry" className="underline decoration-gold underline-offset-2">send a bulk enquiry</Link>
                       </li>
